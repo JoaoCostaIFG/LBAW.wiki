@@ -1,29 +1,37 @@
 # ER: Requirements Specification Component
 
-> Project vision
+Assembling a community driven database of knowledge by asking and answering questions.
 
-## A1: Project Name
+## A1: Segmentation Fault
 
-> Goals, business context and environment.  
-> Motivation.  
-> Main features.  
-> User profiles.
+### Goals, business context and environment
 
+We want users to be able to ask questions from a variety of themes and have
+the rest of the community answer them. This knowledge exchange would accumulate
+into a knowledge database available to everyone on the web.
+
+### Motivation
+
+Many times, asking a question is the fastest path to get help with a problem, and
+teaching is known to be an outstanding way to learn more about a topic. We decided
+to aggregate these qualities into a web service that grows overtime and promotes
+sharing knowledge.
+
+### Main features
+
+### User profiles
 
 ---
-
 
 ## A2: Actors and User stories
 
 > Brief presentation of the product.  
 > Brief presentation of the artefact goals.
 
-
 ### 1. Actors
 
 > Diagram identifying actors and their relationships.  
 > Table identifying actors, including a brief description and examples.
-
 
 ### 2. User Stories
 
@@ -36,7 +44,6 @@
 
 #### 2.N. Actor n
 
-
 ### 3. Supplementary Requirements
 
 > Annex including business rules, technical requirements, and restrictions.  
@@ -48,20 +55,16 @@
 
 #### 3.3. Restrictions
 
-
 ---
-
 
 ## A3: User Interface Prototype
 
 > Brief presentation of the product.  
 > Brief presentation of the artefact goals.
 
-
 ### 1. Interface and common features
 
 > Screenshots highlighting the main elements of the interface, for desktop and mobile.
-
 
 ### 2. Sitemap
 
@@ -69,12 +72,10 @@
 > Each screen must be identified in the sitemap.  
 > Multiple pages of the same screen (e.g. student profile in SIGARRA) are presented as page stacks.
 
-
 ### 3. Storyboards
 
 > Storyboards for the main use cases of the system.  
 > Do not include trivial use cases.
-
 
 ### 4. Interfaces
 
@@ -84,24 +85,23 @@
 
 #### UI02: About
 
-
 ### 4. Hand-made materials
 
-> Include digitization of the hand-made materials, particularly the wireflows. 
-
+> Include digitization of the hand-made materials, particularly the wireflows.
 
 ---
-
 
 ## Revision history
 
 Changes made to the first submission:
+
 1. Item 1
 1. ...
 
-***
+---
+
 GROUP21gg, DD/MM/2021
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+- Group member 1 name, email (Editor)
+- Group member 2 name, email
+- ...

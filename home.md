@@ -1,6 +1,6 @@
 # Segmentation Fault
 
-> Assembling a community driven database of knowledge by asking and answering questions.
+Assembling a community driven database of knowledge by asking and answering questions.
 
 ## Project Components
 
