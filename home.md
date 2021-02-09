@@ -16,11 +16,11 @@
 
 ## Team
 
-- Group member 1 name, email
-- Group member 2 name, email
-- Group member 3 name, email
-- Group member 4 name, email
+- Ana Inês Oliveira de Barros, up201806593@fe.up.pt
+- João de Jesus Costa, up201806560@fe.up.pt
+- João Lucas Silva Martins, up201806436@fe.up.pt
+- Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
 
 ---
 
-GROUP21gg, DD/MM/2021
+GROUP2113, 09/02/2021
