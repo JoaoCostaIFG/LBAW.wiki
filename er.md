@@ -19,6 +19,19 @@ sharing knowledge.
 
 ### Main features
 
+The site will have a multi criteria search tool, where users or guests can find
+questions filtered by tags/communities. Users will also be able to answer, vote
+for answers/questions, earn or set bounties for a question and create new
+communities through a moderated process. We will also implement a leader-board
+(for each community?) with the most active/helpful users. Users considered most
+helpful may be assigned to moderators.
+
+Users can also be moderators, which grants them permissions to remove questions
+(marking them as duplicates or inappropriate), moderate users or accept edits
+requested by users. Moderators can only operate within a community while an
+administrator can moderate the entire site. Administrators are responsible
+for approving newly submitted communities.
+
 ### User profiles
 
 ---
