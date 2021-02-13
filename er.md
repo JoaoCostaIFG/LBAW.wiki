@@ -22,15 +22,11 @@ sharing knowledge.
 The site will have a multi criteria search tool, where users or guests can find
 questions filtered by tags/communities. Users will also be able to answer, vote
 for answers/questions, earn or set bounties for a question and create new
-communities through a moderated process. We will also implement a leader-board
-(for each community?) with the most active/helpful users. Users considered most
-helpful may be assigned to moderators.
+communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking te most active and helpful users on top of the leaderboards.
 
-Users can also be moderators, which grants them permissions to remove questions
-(marking them as duplicates or inappropriate), moderate users or accept edits
-requested by users. Moderators can only operate within a community while an
-administrator can moderate the entire site. Administrators are responsible
-for approving newly submitted communities.
+Users can also be moderators, which grants them permissions to: remove questions
+(marking them as duplicates or inappropriate), moderate users, and accept/reject edits requested by users. A user becomes a moderator by aquiring a certain quantity of achievements, thus showing his value as a community member.  
+Moderators can only operate within a community while an administrator can moderate the entire site. Administrators are responsible for approving newly submitted communities.
 
 ### User profiles
 
