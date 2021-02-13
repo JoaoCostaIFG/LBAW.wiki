@@ -24,10 +24,16 @@ for answers/questions, earn or set bounties for a question and create new
 communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking te most active and helpful users on top of the leaderboards.
 
 Users can also be moderators, which grants them permissions to: remove questions
-(marking them as duplicates or inappropriate), moderate users, and accept/reject edits requested by users. A user becomes a moderator by aquiring a certain quantity of achievements, thus showing his value as a community member.  
+(marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by aquiring a certain quantity of achievements, thus showing his value as a community member.  
 Moderators can only operate within a community while an administrator can moderate the entire site. Administrators are responsible for approving newly submitted communities.
 
 ### User profiles
+
+Users are separated into groups with different permissions:
+- **Administrators** - have all the privileges of access and modification in all communities (site wide).
+- **Moderators** - have the privilege of deleting question and comments, closing questions (by marking them as duplicates or inappropriate), and accept/reject edits suggested by other users.
+- **Registered users** - can ask and answer questions, comment, and vote (up and down) on answers and comments.
+- **Guests** - can search and consult all questions, answers and comments in all communities (site wide).
 
 ---
 
