@@ -19,8 +19,7 @@ sharing knowledge.
 
 ### Main features
 
-The site will have a multi criteria search tool, where users or guests can find
-questions filtered by tags/communities. Users will also be able to answer, vote
+The site will have a multi criteria search tool, where users or guests (no account needed) can find questions filtered by tags/communities. Users will also be able to answer, vote
 for answers/questions, earn or set bounties for a question and create new
 communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking te most active and helpful users on top of the leaderboards.
 
