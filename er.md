@@ -21,10 +21,10 @@ sharing knowledge.
 
 The site will have a multi criteria search tool, where users or guests (no account needed) can find questions filtered by tags/communities. Users will also be able to answer, vote
 for answers/questions, earn or set bounties for a question and create new
-communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking te most active and helpful users on top of the leaderboards.
+communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking the most active and helpful users on top of the leaderboards.
 
 Users can also be moderators, which grants them permissions to: remove questions
-(marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by aquiring a certain quantity of achievements, thus showing his value as a community member.  
+(marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by acquiring a certain quantity of achievements, thus showing one's value as a community member.  
 Moderators can only operate within a community while an administrator can moderate the entire site. Administrators are responsible for approving newly submitted communities.
 
 ### User profiles
