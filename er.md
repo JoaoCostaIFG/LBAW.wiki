@@ -66,7 +66,7 @@ Users are separated into groups with different permissions:
 
 |Identifier | Name  | Priority| Description |
  --- | ---              | --- | ---
-|US01|Register          |**high**|As a guest, I want to be able to register a new account so that i can benefit from being an user|
+|US01|Register          |**high**|As a guest, I want to be able to register a new account so that I can benefit from being an user|
 |US02|Login             |**high**|As a guest, I want to be able to login to my registered account|
 
 #### User
@@ -77,24 +77,24 @@ Users are separated into groups with different permissions:
 |US12|View Communities  |Prio|As a user, I want to be able to see all communities|
 |US13|View Leaderboard  |Prio|As a user, I want to be able to see a community's achievement leaderboard|
 |US14|View Profile      |**high**|As a user, I want to be able to see a user's profile|
-|US15|Filter Question   |Prio|As a user, I want to be able to filter questions so that i can find one that interests me|
-|US16|Filter Communities|Prio|As a user, I want to be able to filter communities so that i can find one that interests me|
+|US15|Filter Question   |Prio|As a user, I want to be able to filter questions so that I can find one that interests me|
+|US16|Filter Communities|Prio|As a user, I want to be able to filter communities so that I can find one that interests me|
 
 #### Member
 
 |Identifier | Name              | Priority| Description |
  --- | ---              | --- | ---
 |US21|Edit Profile              |Prio|As a member, I want to be able to edit my profile|
-|US22|Ask Question              |**high**|As a member, I want to be able to ask a question so that i can be answered|
-|US23|Add Comment               |Prio|As a member, I want to be able to add a comment to a question or an answer|
+|US22|Ask Question              |**high**|As a member, I want to be able to ask a question so that it can be answered|
+|US23|Add Comment               |Prio|As a member, I want to be able to add a comment to a question or to an answer|
 |US24|Answer Question           |**high**|As a member, I want to be able to answer a question|
-|US25|Upvote Question/Answer    |Prio|As a member, I want to be able to upvote a question/answer that i find relevant|
-|US26|Downvote Question/Answer  |Prio|As a member, I want to be able to downvote a question/answer that i find irrelevant|
+|US25|Upvote Question/Answer    |Prio|As a member, I want to be able to upvote a question/answer that I find relevant|
+|US26|Downvote Question/Answer  |Prio|As a member, I want to be able to downvote a question/answer that I find irrelevant|
 |US27|Add Bounty                |Prio|As a member, I want to be able to add a bounty to **any** question|
 |US28|Propose Answer Edit       |Prio|As a member, I want to be able to propose an edit to one of my answers|
 |US29|Propose Comment Edit      |Prio|As a member, I want to be able to propose an edit to one of my comments|
-|US210|See Notification          |Prio|As a member, I want to be able to see my notifications so that i can be informed of relevant events|
-|US211|Report user               |Prio|As a member, I want to be able to report a missbehaved user|
+|US210|See Notification          |Prio|As a member, I want to be able to see my notifications so that I can be informed of relevant events|
+|US211|Report user               |Prio|As a member, I want to be able to report a misbehaved user|
 
 #### Owner
 
