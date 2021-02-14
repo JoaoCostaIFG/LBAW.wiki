@@ -50,8 +50,8 @@ Users are separated into groups with different permissions:
 | Identifier    | Description                                                                                                                                     | Examples |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | User          | Generic user that has access to public information, such as questions, answers, comments and communities                                        | n/a      |
-| Visitor       | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                               | n/a      |
-| Member        | Authenticated user that can ask question, answer questions, post comments and suggest edits                                                     | ifg      |
+| Guest         | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                               | n/a      |
+| Member        | Authenticated user that can ask questions, answer questions, post comments and suggest edits                                                     | ifg      |
 | Owner         | Authenticated user that posted a question. This user can edit his question and select an answer has "accepted", closing the question            | nachos   |
 | Administrator | Authenticated user that is responsible for various user/post moderation tasks such as accepting edits, closing questions, and deleting comments | admin    |
 | OAuth API     | External OAuth API that can be used to register (sign-up)/authenticate (sign-in) into the system                                                | Gitlab   |
@@ -65,36 +65,43 @@ Users are separated into groups with different permissions:
 
 |Identifier | Name  | Priority| Description |
  --- | ---              | --- | ---
-|US01|View Questions    |**high**|As a guest, i want to be able to see all questions|
-|US02|View Communities  |Prio|As a guest, i want to be able to see all communities|
-|US03|View Leaderbord   |Prio|As a guest, i want to be able to see a community's achievement leaderboard|
-|US04|Filter Question   |Prio|As a guest, i want to be able to filter questions so that i can find one that interests me|
-|US05|Filter Communities|Prio|As a guest, i want to be able to filter communities so that i can find one that interests me|
 |US06|Register          |**high**|As a guest, i want to be able to register a new account so that i can benefit from being an user|
 |US07|Login             |**high**|As a guest, i want to be able to login to my registered account|
-|US07|View Profile      |**high**|As a guest, i want to be able to see a user's profile|
-
 
 #### User
 
 |Identifier | Name              | Priority| Description |
+|US01|View Questions    |**high**|As a user, i want to be able to see all questions|
+|US02|View Communities  |Prio|As a user, i want to be able to see all communities|
+|US03|View Leaderbord   |Prio|As a user, i want to be able to see a community's achievement leaderboard|
+|US07|View Profile      |**high**|As a user, i want to be able to see a user's profile|
+|US04|Filter Question   |Prio|As a user, i want to be able to filter questions so that i can find one that interests me|
+|US05|Filter Communities|Prio|As a user, i want to be able to filter communities so that i can find one that interests me|
  --- | ---                      | --- | ---
-|US11|Ask Question              |**high**|As a user, i want to be able to ask a question so that i can be answered|
-|US12|Close Question            |Prio|As a user, i want to be able to mark an answer as correct so that the question thread can be closed|
-|US12|Add Comment               |Prio|As a user, i want to be able to add a comment to a question or an answer|
-|US14|Answer Question           |**high**|As a user, i want to be able to answer a question|
-|US15|Upvote Question/Answer    |Prio|As a user, i want to be able to upvote a question/answer that i find relevant|
-|US16|Downvote Question/Answer  |Prio|As a user, i want to be able to downvote a question/answer that i find irrelevant|
-|US17|Add Bounty                |Prio|As a user, i want to be able to add a bounty to **any** question|
-|US18|See Notification          |Prio|As a user, i want to be able to see my notifications so that i can be informed of relevant events|
-|US18|Edit Profile              |Prio|As a user, i want to be able to edit my profile|
-|US18|Propose Answer Edit       |Prio|As a , i want to be able to propose an edit to one of my answers|
-|US18|Propose Question Edit       |Prio|As a , i want to be able to propose an edit to one of my questions|
-|US18|Propose Comment Edit       |Prio|As a , i want to be able to propose an edit to one of my comments|
-|US18|Edit Questions            |Prio|As a , i want to be able to edit my posted questions|
-|US18|Edit Comments             |Prio|As a , i want to be able to edit my posted comments|
-|US18|Report user               |Prio|As a user, i want to be able to report a missbehaved user|
-|US18|Submit commynity proposal |Prio|As a user, i want to be able to submit a community proposal so that a missing community can be created|
+
+#### Member
+
+|Identifier | Name              | Priority| Description |
+|US18|Edit Profile              |Prio|As a member, i want to be able to edit my profile|
+|US11|Ask Question              |**high**|As a member, i want to be able to ask a question so that i can be answered|
+|US12|Add Comment               |Prio|As a member, i want to be able to add a comment to a question or an answer|
+|US14|Answer Question           |**high**|As a member, i want to be able to answer a question|
+|US15|Upvote Question/Answer    |Prio|As a member, i want to be able to upvote a question/answer that i find relevant|
+|US16|Downvote Question/Answer  |Prio|As a member, i want to be able to downvote a question/answer that i find irrelevant|
+|US17|Add Bounty                |Prio|As a member, i want to be able to add a bounty to **any** question|
+|US18|Propose Answer Edit       |Prio|As a member, i want to be able to propose an edit to one of my answers|
+|US18|Propose Comment Edit      |Prio|As a member, i want to be able to propose an edit to one of my comments|
+|US18|See Notification          |Prio|As a member, i want to be able to see my notifications so that i can be informed of relevant events|
+|US18|Report user               |Prio|As a member, i want to be able to report a missbehaved user|
+ --- | ---                      | --- | ---
+
+#### Owner
+
+|Identifier | Name              | Priority| Description |
+ --- | ---                      | --- | ---
+|US12|Close Question            |Prio|As an owner, i want to be able to mark an answer to one of my questions as correct so that the question thread can be closed|
+|US18|Propose Question Edit     |Prio|As an owner, i want to be able to propose an edit to one of my questions|
+|US18|Submit community proposal |Prio|As an owner, i want to be able to submit a community proposal so that a missing community can be created|
 
 #### Moderator
 
@@ -106,8 +113,8 @@ Users are separated into groups with different permissions:
 
 #### Admin
 
-|US18|Ban User  |Prio|As an admin, i want to be able to ban a user|
-|US18|View community proposals |Prio|As an admin, i want to be able to view all community proposals|
+|US18|Ban User                   |Prio|As an admin, i want to be able to ban a user|
+|US18|View community proposals   |Prio|As an admin, i want to be able to view all community proposals|
 |US18|Accept community proposals |Prio|As an admin, i want to be able to accept community proposals|
 
 #### 2.1. Actor 1
