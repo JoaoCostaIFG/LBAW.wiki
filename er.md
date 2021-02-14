@@ -24,7 +24,7 @@ for answers/questions, earn or set bounties for a question and create new
 communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking the most active and helpful users on top of the leaderboards.
 
 Users can also be moderators, which grants them permissions to: remove questions
-(marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by aquiring a certain quantity of achievements, thus showing his value as a community member.  
+(marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by acquiring a certain quantity of achievements, thus showing one's value as a community member.  
 Moderators can only operate within a community while an administrator can moderate the entire site. Administrators are responsible for approving newly submitted communities.
 
 ### User profiles
@@ -44,7 +44,8 @@ Users are separated into groups with different permissions:
 
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
+![Actors diagram](/static/actors_diagram.png)
+
 > Table identifying actors, including a brief description and examples.
 
 ### 2. User Stories
