@@ -72,6 +72,7 @@ Users are separated into groups with different permissions:
 #### User
 
 |Identifier | Name              | Priority| Description |
+ --- | ---              | --- | ---
 |US11|View Questions    |**high**|As a user, I want to be able to see all questions|
 |US12|View Communities  |Prio|As a user, I want to be able to see all communities|
 |US13|View Leaderboard  |Prio|As a user, I want to be able to see a community's achievement leaderboard|
@@ -82,6 +83,7 @@ Users are separated into groups with different permissions:
 #### Member
 
 |Identifier | Name              | Priority| Description |
+ --- | ---              | --- | ---
 |US21|Edit Profile              |Prio|As a member, I want to be able to edit my profile|
 |US22|Ask Question              |**high**|As a member, I want to be able to ask a question so that i can be answered|
 |US23|Add Comment               |Prio|As a member, I want to be able to add a comment to a question or an answer|
