@@ -44,7 +44,8 @@ Users are separated into groups with different permissions:
 
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
+[Actors diagram](/static/actors_diagram.png)
+
 > Table identifying actors, including a brief description and examples.
 
 ### 2. User Stories
