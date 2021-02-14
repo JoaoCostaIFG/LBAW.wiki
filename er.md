@@ -66,65 +66,59 @@ Users are separated into groups with different permissions:
 
 |Identifier | Name  | Priority| Description |
  --- | ---              | --- | ---
-|US06|Register          |**high**|As a guest, I want to be able to register a new account so that i can benefit from being an user|
-|US07|Login             |**high**|As a guest, I want to be able to login to my registered account|
- --- | ---                      | --- | ---
+|US01|Register          |**high**|As a guest, I want to be able to register a new account so that i can benefit from being an user|
+|US02|Login             |**high**|As a guest, I want to be able to login to my registered account|
 
 #### User
 
 |Identifier | Name              | Priority| Description |
-|US01|View Questions    |**high**|As a user, I want to be able to see all questions|
-|US02|View Communities  |Prio|As a user, I want to be able to see all communities|
-|US03|View Leaderboard  |Prio|As a user, I want to be able to see a community's achievement leaderboard|
-|US07|View Profile      |**high**|As a user, I want to be able to see a user's profile|
-|US04|Filter Question   |Prio|As a user, I want to be able to filter questions so that i can find one that interests me|
-|US05|Filter Communities|Prio|As a user, I want to be able to filter communities so that i can find one that interests me|
- --- | ---                      | --- | ---
+|US11|View Questions    |**high**|As a user, I want to be able to see all questions|
+|US12|View Communities  |Prio|As a user, I want to be able to see all communities|
+|US13|View Leaderboard  |Prio|As a user, I want to be able to see a community's achievement leaderboard|
+|US14|View Profile      |**high**|As a user, I want to be able to see a user's profile|
+|US15|Filter Question   |Prio|As a user, I want to be able to filter questions so that i can find one that interests me|
+|US16|Filter Communities|Prio|As a user, I want to be able to filter communities so that i can find one that interests me|
 
 #### Member
 
 |Identifier | Name              | Priority| Description |
-|US18|Edit Profile              |Prio|As a member, I want to be able to edit my profile|
-|US11|Ask Question              |**high**|As a member, I want to be able to ask a question so that i can be answered|
-|US12|Add Comment               |Prio|As a member, I want to be able to add a comment to a question or an answer|
-|US14|Answer Question           |**high**|As a member, I want to be able to answer a question|
-|US15|Upvote Question/Answer    |Prio|As a member, I want to be able to upvote a question/answer that i find relevant|
-|US16|Downvote Question/Answer  |Prio|As a member, I want to be able to downvote a question/answer that i find irrelevant|
-|US17|Add Bounty                |Prio|As a member, I want to be able to add a bounty to **any** question|
-|US18|Propose Answer Edit       |Prio|As a member, I want to be able to propose an edit to one of my answers|
-|US18|Propose Comment Edit      |Prio|As a member, I want to be able to propose an edit to one of my comments|
-|US18|See Notification          |Prio|As a member, I want to be able to see my notifications so that i can be informed of relevant events|
-|US18|Report user               |Prio|As a member, I want to be able to report a missbehaved user|
- --- | ---                      | --- | ---
+|US21|Edit Profile              |Prio|As a member, I want to be able to edit my profile|
+|US22|Ask Question              |**high**|As a member, I want to be able to ask a question so that i can be answered|
+|US23|Add Comment               |Prio|As a member, I want to be able to add a comment to a question or an answer|
+|US24|Answer Question           |**high**|As a member, I want to be able to answer a question|
+|US25|Upvote Question/Answer    |Prio|As a member, I want to be able to upvote a question/answer that i find relevant|
+|US26|Downvote Question/Answer  |Prio|As a member, I want to be able to downvote a question/answer that i find irrelevant|
+|US27|Add Bounty                |Prio|As a member, I want to be able to add a bounty to **any** question|
+|US28|Propose Answer Edit       |Prio|As a member, I want to be able to propose an edit to one of my answers|
+|US29|Propose Comment Edit      |Prio|As a member, I want to be able to propose an edit to one of my comments|
+|US210|See Notification          |Prio|As a member, I want to be able to see my notifications so that i can be informed of relevant events|
+|US211|Report user               |Prio|As a member, I want to be able to report a missbehaved user|
 
 #### Owner
 
 |Identifier | Name              | Priority| Description |
  --- | ---                      | --- | ---
-|US12|Close Question            |Prio|As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed|
-|US18|Propose Question Edit     |Prio|As an owner, I want to be able to propose an edit to one of my questions|
-|US18|Submit community proposal |Prio|As an owner, I want to be able to submit a community proposal so that a missing community can be created|
- --- | ---                      | --- | ---
+|US31|Close Question            |Prio|As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed|
+|US32|Propose Question Edit     |Prio|As an owner, I want to be able to propose an edit to one of my questions|
+|US33|Submit community proposal |Prio|As an owner, I want to be able to submit a community proposal so that a missing community can be created|
 
 #### Moderator
 
 |Identifier | Name              | Priority| Description |
  --- | ---                      | --- | ---
-|US18|Edit Answers |Prio|As a moderator, I want to be able to edit a user's answer from my community|
-|US18|Edit Questions |Prio|As a moderator, I want to be able to edit a user's question from my community|
-|US18|Edit Comments |Prio|As a moderator, I want to be able to edit a user's comment from my community|
-|US18|Accept/Reject Edit |Prio|As a moderator, I want to be able to accept or reject a user's edit proposal from my community|
-|US18|Close Question |Prio|As a moderator, I want to be able to edit a user's comment from my community, marking it as duplicate or deleting it if inappropriate|
- --- | ---                      | --- | ---
+|US41|Edit Answers |Prio|As a moderator, I want to be able to edit a user's answer from my community|
+|US42|Edit Questions |Prio|As a moderator, I want to be able to edit a user's question from my community|
+|US43|Edit Comments |Prio|As a moderator, I want to be able to edit a user's comment from my community|
+|US44|Accept/Reject Edit |Prio|As a moderator, I want to be able to accept or reject a user's edit proposal from my community|
+|US45|Close Question |Prio|As a moderator, I want to be able to edit a user's comment from my community, marking it as duplicate or deleting it if inappropriate|
 
 #### Admin
 
 |Identifier | Name              | Priority| Description |
  --- | ---                      | --- | ---
-|US18|Ban User                   |Prio|As an admin, I want to be able to ban a user|
-|US18|View community proposals   |Prio|As an admin, I want to be able to view all community proposals|
-|US18|Accept community proposals |Prio|As an admin, I want to be able to accept community proposals|
- --- | ---                      | --- | ---
+|US51|Ban User                   |Prio|As an admin, I want to be able to ban a user|
+|US52|View community proposals   |Prio|As an admin, I want to be able to view all community proposals|
+|US53|Accept community proposals |Prio|As an admin, I want to be able to accept community proposals|
 
 #### 2.1. Actor 1
 
