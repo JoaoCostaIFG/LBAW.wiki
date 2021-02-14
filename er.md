@@ -122,12 +122,6 @@ Users are separated into groups with different permissions:
 |US52|View community proposals   |Prio|As an admin, I want to be able to view all community proposals|
 |US53|Accept community proposals |Prio|As an admin, I want to be able to accept community proposals|
 
-#### 2.1. Actor 1
-
-#### 2.2. Actor 2
-
-#### 2.N. Actor n
-
 ### 3. Supplementary Requirements
 
 > Annex including business rules, technical requirements, and restrictions.  
