@@ -44,7 +44,7 @@ Users are separated into groups with different permissions:
 
 ### 1. Actors
 
-[Actors diagram](/static/actors_diagram.png)
+![Actors diagram](/static/actors_diagram.png)
 
 > Table identifying actors, including a brief description and examples.
 
