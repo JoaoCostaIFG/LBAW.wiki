@@ -30,6 +30,7 @@ Moderators can only operate within a community while an administrator can modera
 ### User profiles
 
 Users are separated into groups with different permissions:
+
 - **Administrators** - have all the privileges of access and modification in all communities (site wide).
 - **Moderators** - have the privilege of deleting question and comments, closing questions (by marking them as duplicates or inappropriate), and accept/reject edits suggested by other users.
 - **Registered users** - can ask and answer questions, comment, and vote (up and down) on answers and comments.
@@ -46,7 +47,14 @@ Users are separated into groups with different permissions:
 
 ![Actors diagram](/static/actors_diagram.png)
 
-> Table identifying actors, including a brief description and examples.
+| Identifier    | Description                                                                                                                                     | Examples |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| User          | Generic user that has access to public information, such as questions, answers, comments and communities                                        | n/a      |
+| Visitor       | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                               | n/a      |
+| Member        | Authenticated user that can ask question, answer questions, post comments and suggest edits                                                     | ifg      |
+| Owner         | Authenticated user that posted a question. This user can edit his question and select an answer has "accepted", closing the question            | nachos   |
+| Administrator | Authenticated user that is responsible for various user/post moderation tasks such as accepting edits, closing questions, and deleting comments | admin    |
+| OAuth API     | External OAuth API that can be used to register (sign-up)/authenticate (sign-in) into the system                                                | Gitlab   |
 
 ### 2. User Stories
 
