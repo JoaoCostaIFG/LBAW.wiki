@@ -135,6 +135,7 @@ A business rule defines or constrains one aspect of the business, with the inten
  --- | --- | --- |
 | BR01  | Ownership  | Only the user who posted a question can mark an answer for that question as the correct answer  |
 | BR02  | Closing question | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate |
+| BR03  | Single accepted answer | A question can only have one accepted answer |
 
 #### 3.2. Technical requirements
 
@@ -160,13 +161,7 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 | Identifier | Name  | Description |
  --- | --- | --- |
-| C01  | Deadline   | The system should be ready to be used at the beginning of the Summer holidays to be able to register the loans of the season | 
-
-
-
-
-
-
+| C01  | Deadline   | The system should be ready to be used at the end of the second semester | 
 
 ---
 
