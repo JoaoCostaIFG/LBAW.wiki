@@ -119,6 +119,8 @@ A business rule defines or constrains one aspect of the business, with the inten
 | BR01  | Ownership  | Only the user who posted a question can mark an answer for that question as the correct answer  |
 | BR02  | Closing question | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate |
 | BR03  | Single accepted answer | A question can only have one accepted answer |
+| BR04  | Account deletion | When a user deletes its account, its questions, answers and comments are still kept in the system and publicly available. Only his profile and other information is deleted |
+| BR05  | Date progression | Exit/end dates need to be greater than or equal to entry/start dates |
 
 #### 3.2. Technical requirements
 
