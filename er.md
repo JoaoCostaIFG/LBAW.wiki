@@ -80,6 +80,7 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 |US29|Propose Comment Edit      |Prio|As a member, I want to be able to propose an edit to one of my comments|
 |US210|See Notification          |Prio|As a member, I want to be able to see my notifications so that I can be informed of relevant events|
 |US211|Report user               |Prio|As a member, I want to be able to report a misbehaved user|
+|US212|Log out                   |**high**|As a member, I want to be able to log out from my account|
 
 #### Owner
 
