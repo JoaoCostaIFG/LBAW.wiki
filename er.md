@@ -99,7 +99,7 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 |US44|Accept/Reject Edit |Prio|As a moderator, I want to be able to accept or reject a user's edit proposal from my community|
 |US45|Close Question |Prio|As a moderator, I want to be able to edit a user's comment from my community, marking it as duplicate or deleting it if inappropriate|
 
-#### Admin
+#### Administrator
 
 |Identifier | Name              | Priority| Description |
  --- | ---                      | --- | ---
