@@ -4,20 +4,14 @@ Assembling a community driven database of knowledge by asking and answering ques
 
 ## A1: Segmentation Fault
 
-### Goals, business context and environment
-
 We want users to be able to ask questions from a variety of themes and have
 the rest of the community answer them. This knowledge exchange would accumulate
 into a knowledge database available to everyone on the web.
-
-### Motivation
 
 Many times, asking a question is the fastest path to get help with a problem, and
 teaching is known to be an outstanding way to learn more about a topic. We decided
 to aggregate these qualities into a web service that grows overtime and promotes
 sharing knowledge.
-
-### Main features
 
 The site will have a multi criteria search tool, where users or guests (no account needed) can find questions filtered by tags/communities. Users will also be able to answer, vote
 for answers/questions, earn or set bounties for a question and create new
@@ -27,21 +21,13 @@ Users can also be moderators, which grants them permissions to: remove questions
 (marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by acquiring a certain quantity of achievements, thus showing one's value as a community member.  
 Moderators can only operate within a community while an administrator can moderate the entire site. Administrators are responsible for approving newly submitted communities.
 
-### User profiles
-
-Users are separated into groups with different permissions:
-
-- **Administrators** - have all the privileges of access and modification in all communities (site wide).
-- **Moderators** - have the privilege of deleting question and comments, closing questions (by marking them as duplicates or inappropriate), and accept/reject edits suggested by other users.
-- **Registered users** - can ask and answer questions, comment, and vote (up and down) on answers and comments.
-- **Guests** - can search and consult all questions, answers and comments in all communities (site wide).
+Users are separated into groups with different permissions. **Moderators** have the privilege of deleting question and comments, closing questions (by marking them as duplicates or inappropriate), and accept/reject edits suggested by other users while **Administrators** have all the privileges of access and modification in all communities (site wide). **Registered users** can ask and answer questions, comment, and vote (up and down) on answers and comments. **Guests** can search and consult all questions, answers and comments in all communities (site wide).
 
 ---
 
 ## A2: Actors and User stories
 
-> Brief presentation of the product.  
-> Brief presentation of the artefact goals.
+This section contextualizes the different actors that will access our system and the funcionalities they'll have access to. The business rules, techinical requirements and restrictions of the project are also described in this section.
 
 ### 1. Actors
 
@@ -59,8 +45,7 @@ Users are separated into groups with different permissions:
 
 ### 2. User Stories
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended structure).
+Here are presented detailed descriptions of the planned funcionalities for each actor alongside it's priority for the end product.
 
 #### Guest
 
@@ -124,9 +109,6 @@ Users are separated into groups with different permissions:
 
 ### 3. Supplementary Requirements
 
-> Annex including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
-
 #### 3.1. Business rules
 
 A business rule defines or constrains one aspect of the business, with the intention of asserting business structure or influencing business behaviour.
@@ -157,7 +139,7 @@ Technical requirements are concerned with the technical aspects that the system 
 
 #### 3.3. Restrictions
 
-A restriction on the design limits the degree of freedom in the search for a solution [Ambler04].
+A restriction on the design limits the degree of freedom in the search for a solution.
 
 | Identifier | Name  | Description |
  --- | --- | --- |
