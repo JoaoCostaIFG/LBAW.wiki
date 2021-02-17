@@ -39,7 +39,7 @@ This section contextualizes the different actors that will access our system and
 | Guest         | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                                                  | n/a      |
 | Member        | Authenticated user that can ask question, answer questions, post comments and suggest edits                                                                        | ifg      |
 | Owner         | Authenticated user that posted a question. This user can edit his question and select an answer has "accepted", closing the question                               | nachos   |
-| Moderator     | Authenticated user that is responsible for various user/post moderation tasks such as accepting edits, closing questions, and deleting comments inside a community | admin    |
+| Moderator     | Authenticated user that is responsible for various user/post moderation tasks such as accepting edits, closing questions, and deleting comments inside a community | fogao    |
 | Administrator | Authenticated user that can perform all moderation activities in all communities                                                                                   | admin    |
 | OAuth API     | External OAuth API that can be used to register (sign-up)/authenticate (sign-in) into the system                                                                   | Gitlab   |
 
