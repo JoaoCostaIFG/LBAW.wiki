@@ -49,64 +49,64 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 
 #### Guest
 
-|Identifier | Name  | Priority| Description |
- --- | ---              | --- | ---
-|US01|Register          |**high**|As a guest, I want to be able to register a new account so that I can benefit from being an user|
-|US02|Login             |**high**|As a guest, I want to be able to login to my registered account|
+| Identifier | Name     | Priority | Description                                                                                      |
+| ---------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
+| US01       | Register | **high** | As a guest, I want to be able to register a new account so that I can benefit from being an user |
+| US02       | Login    | **high** | As a guest, I want to be able to login to my registered account                                  |
 
 #### User
 
-|Identifier | Name              | Priority| Description |
- --- | ---              | --- | ---
-|US11|View Questions    |**high**|As a user, I want to be able to see all questions|
-|US12|View Communities  |Prio|As a user, I want to be able to see all communities|
-|US13|View Leaderboard  |Prio|As a user, I want to be able to see a community's achievement leaderboard|
-|US14|View Profile      |**high**|As a user, I want to be able to see a user's profile|
-|US15|Filter Question   |Prio|As a user, I want to be able to filter questions so that I can find one that interests me|
-|US16|Filter Communities|Prio|As a user, I want to be able to filter communities so that I can find one that interests me|
+| Identifier | Name               | Priority | Description                                                                                 |
+| ---------- | ------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| US11       | View Questions     | **high** | As a user, I want to be able to see all questions                                           |
+| US12       | View Communities   | Prio     | As a user, I want to be able to see all communities                                         |
+| US13       | View Leaderboard   | Prio     | As a user, I want to be able to see a community's achievement leaderboard                   |
+| US14       | View Profile       | **high** | As a user, I want to be able to see a user's profile                                        |
+| US15       | Filter Question    | Prio     | As a user, I want to be able to filter questions so that I can find one that interests me   |
+| US16       | Filter Communities | Prio     | As a user, I want to be able to filter communities so that I can find one that interests me |
 
 #### Member
 
-|Identifier | Name              | Priority| Description |
- --- | ---              | --- | ---
-|US21|Edit Profile              |Prio|As a member, I want to be able to edit my profile|
-|US22|Ask Question              |**high**|As a member, I want to be able to ask a question so that it can be answered|
-|US23|Add Comment               |Prio|As a member, I want to be able to add a comment to a question or to an answer|
-|US24|Answer Question           |**high**|As a member, I want to be able to answer a question|
-|US25|Upvote Question/Answer    |Prio|As a member, I want to be able to upvote a question/answer that I find relevant|
-|US26|Downvote Question/Answer  |Prio|As a member, I want to be able to downvote a question/answer that I find irrelevant|
-|US27|Add Bounty                |Prio|As a member, I want to be able to add a bounty to **any** question|
-|US28|Propose Answer Edit       |Prio|As a member, I want to be able to propose an edit to one of my answers|
-|US29|Propose Comment Edit      |Prio|As a member, I want to be able to propose an edit to one of my comments|
-|US210|See Notification          |Prio|As a member, I want to be able to see my notifications so that I can be informed of relevant events|
-|US211|Report user               |Prio|As a member, I want to be able to report a misbehaved user|
-|US212|Log out                   |**high**|As a member, I want to be able to log out from my account|
+| Identifier | Name                     | Priority | Description                                                                                         |
+| ---------- | ------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
+| US21       | Edit Profile             | Prio     | As a member, I want to be able to edit my profile                                                   |
+| US22       | Ask Question             | **high** | As a member, I want to be able to ask a question so that it can be answered                         |
+| US23       | Add Comment              | Prio     | As a member, I want to be able to add a comment to a question or to an answer                       |
+| US24       | Answer Question          | **high** | As a member, I want to be able to answer a question                                                 |
+| US25       | Upvote Question/Answer   | Prio     | As a member, I want to be able to upvote a question/answer that I find relevant                     |
+| US26       | Downvote Question/Answer | Prio     | As a member, I want to be able to downvote a question/answer that I find irrelevant                 |
+| US27       | Add Bounty               | Prio     | As a member, I want to be able to add a bounty to **any** question                                  |
+| US28       | Propose Answer Edit      | Prio     | As a member, I want to be able to propose an edit to one of my answers                              |
+| US29       | Propose Comment Edit     | Prio     | As a member, I want to be able to propose an edit to one of my comments                             |
+| US210      | See Notification         | Prio     | As a member, I want to be able to see my notifications so that I can be informed of relevant events |
+| US211      | Report user              | Prio     | As a member, I want to be able to report a misbehaved user                                          |
+| US212      | Log out                  | **high** | As a member, I want to be able to log out from my account                                           |
 
 #### Owner
 
-|Identifier | Name              | Priority| Description |
- --- | ---                      | --- | ---
-|US31|Close Question            |Prio|As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed|
-|US32|Propose Question Edit     |Prio|As an owner, I want to be able to propose an edit to one of my questions|
-|US33|Submit community proposal |Prio|As an owner, I want to be able to submit a community proposal so that a missing community can be created|
+| Identifier | Name                      | Priority | Description                                                                                                                  |
+| ---------- | ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| US31       | Close Question            | Prio     | As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed |
+| US32       | Propose Question Edit     | Prio     | As an owner, I want to be able to propose an edit to one of my questions                                                     |
+| US33       | Submit community proposal | Prio     | As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
 
 #### Moderator
 
-|Identifier | Name              | Priority| Description |
- --- | ---                      | --- | ---
-|US41|Edit Answers |Prio|As a moderator, I want to be able to edit a user's answer from my community|
-|US42|Edit Questions |Prio|As a moderator, I want to be able to edit a user's question from my community|
-|US43|Edit Comments |Prio|As a moderator, I want to be able to edit a user's comment from my community|
-|US44|Accept/Reject Edit |Prio|As a moderator, I want to be able to accept or reject a user's edit proposal from my community|
-|US45|Close Question |Prio|As a moderator, I want to be able to edit a user's comment from my community, marking it as duplicate or deleting it if inappropriate|
+| Identifier | Name               | Priority | Description                                                                                                                           |
+| ---------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| US41       | Edit Answers       | Prio     | As a moderator, I want to be able to edit a user's answer from my community                                                           |
+| US42       | Edit Questions     | Prio     | As a moderator, I want to be able to edit a user's question from my community                                                         |
+| US43       | Edit Comments      | Prio     | As a moderator, I want to be able to edit a user's comment from my community                                                          |
+| US44       | Accept/Reject Edit | Prio     | As a moderator, I want to be able to accept or reject a user's edit proposal from my community                                        |
+| US45       | Close Question     | Prio     | As a moderator, I want to be able to edit a user's comment from my community, marking it as duplicate or deleting it if inappropriate |
 
 #### Administrator
 
-|Identifier | Name              | Priority| Description |
- --- | ---                      | --- | ---
-|US51|Ban User                   |Prio|As an admin, I want to be able to ban a user|
-|US52|View community proposals   |Prio|As an admin, I want to be able to view all community proposals|
-|US53|Accept community proposals |Prio|As an admin, I want to be able to accept community proposals|
+| Identifier | Name                       | Priority | Description                                                    |
+| ---------- | -------------------------- | -------- | -------------------------------------------------------------- |
+| US51       | Ban User                   | Prio     | As an admin, I want to be able to ban a user                   |
+| US52       | View community proposals   | Prio     | As an admin, I want to be able to view all community proposals |
+| US53       | Accept community proposals | Prio     | As an admin, I want to be able to accept community proposals   |
 
 ### 3. Supplementary Requirements
 
@@ -114,41 +114,41 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 
 A business rule defines or constrains one aspect of the business, with the intention of asserting business structure or influencing business behaviour.
 
-| Identifier | Name  | Description  |
- --- | --- | --- |
-| BR01  | Ownership  | Only the user who posted a question can mark an answer for that question as the correct answer  |
-| BR02  | Closing question | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate |
-| BR03  | Single accepted answer | A question can only have one accepted answer |
-| BR04  | Account deletion | When a user deletes its account, its questions, answers and comments are still kept in the system and publicly available. Only his profile and other information is deleted |
-| BR05  | Date progression | Exit/end dates need to be greater than or equal to entry/start dates |
-| BR06 | Self voting | A user cannot vote on its own questions, answers or comments |
-| BR07 | Self moderation | A user cannot perform moderation activities on its own questions. |
+| Identifier | Name                   | Description                                                                                                                                                                 |
+| ---------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BR01       | Ownership              | Only the user who posted a question can mark an answer for that question as the correct answer                                                                              |
+| BR02       | Closing question       | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate                                  |
+| BR03       | Single accepted answer | A question can only have one accepted answer                                                                                                                                |
+| BR04       | Account deletion       | When a user deletes its account, its questions, answers and comments are still kept in the system and publicly available. Only his profile and other information is deleted |
+| BR05       | Date progression       | Exit/end dates need to be greater than or equal to entry/start dates                                                                                                        |
+| BR06       | Self voting            | A user cannot vote on its own questions, answers or comments                                                                                                                |
+| BR07       | Self moderation        | A user cannot perform moderation activities on its own questions.                                                                                                           |
 
 #### 3.2. Technical requirements
 
 Technical requirements are concerned with the technical aspects that the system must meet, such as performance-related issues, reliability issues and availability issues.
 
-| Identifier | Name | Description |
- --- | --- | --- |
-| TR01  | Availability  | The system must be available 99 percent of the time in each 24-hour period  |
-| TR02  | Accessibility  | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use  |
-| TR03  | Usability  | The system should be simple and easy to use  | 
-| TR04  | Performance  | The system should have response times shorter than 2s to ensure the user's attention  |
-| TR05  | Web application  | The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP)  |
-| TR06  | Portability  | The server-side system should work across multiple platforms (Linux, Mac OS, etc.)  |
-| TR07  | Database  | The PostgreSQL database management system must be used  |
-| TR08  | Security  | The system shall protect information from unauthorised access through the use of an authentication and verification system  |
-| TR09  | Robustness  | The system must be prepared to handle and continue operating when runtime errors occur  |
-| TR10  | Scalability  | The system must be prepared to deal with the growth in the number of users and their actions |
-| TR11  | Ethics  | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it)  |
+| Identifier | Name            | Description                                                                                                                                                        |
+| ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TR01       | Availability    | The system must be available 99 percent of the time in each 24-hour period                                                                                         |
+| TR02       | Accessibility   | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use                        |
+| TR03       | Usability       | The system should be simple and easy to use                                                                                                                        |
+| TR04       | Performance     | The system should have response times shorter than 2s to ensure the user's attention                                                                               |
+| TR05       | Web application | The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP)                                                         |
+| TR06       | Portability     | The server-side system should work across multiple platforms (Linux, Mac OS, etc.)                                                                                 |
+| TR07       | Database        | The PostgreSQL database management system must be used                                                                                                             |
+| TR08       | Security        | The system shall protect information from unauthorised access through the use of an authentication and verification system                                         |
+| TR09       | Robustness      | The system must be prepared to handle and continue operating when runtime errors occur                                                                             |
+| TR10       | Scalability     | The system must be prepared to deal with the growth in the number of users and their actions                                                                       |
+| TR11       | Ethics          | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it) |
 
 #### 3.3. Restrictions
 
 A restriction on the design limits the degree of freedom in the search for a solution.
 
-| Identifier | Name  | Description |
- --- | --- | --- |
-| C01  | Deadline   | The system should be ready to be used at the end of the second semester | 
+| Identifier | Name     | Description                                                             |
+| ---------- | -------- | ----------------------------------------------------------------------- |
+| C01        | Deadline | The system should be ready to be used at the end of the second semester |
 
 ---
 
