@@ -59,54 +59,55 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 | Identifier | Name               | Priority | Description                                                                                 |
 | ---------- | ------------------ | -------- | ------------------------------------------------------------------------------------------- |
 | US11       | View Questions     | **high** | As a user, I want to be able to see all questions                                           |
-| US12       | View Communities   | Prio     | As a user, I want to be able to see all communities                                         |
-| US13       | View Leaderboard   | Prio     | As a user, I want to be able to see a community's achievement leaderboard                   |
+| US12       | View Communities   |**medium**| As a user, I want to be able to see all communities                                         |
+| US13       | View Leaderboard   |**medium**| As a user, I want to be able to see a community's achievement leaderboard                   |
 | US14       | View Profile       | **high** | As a user, I want to be able to see a user's profile                                        |
-| US15       | Filter Question    | Prio     | As a user, I want to be able to filter questions so that I can find one that interests me   |
-| US16       | Filter Communities | Prio     | As a user, I want to be able to filter communities so that I can find one that interests me |
+| US15       | Filter Question    | **high** | As a user, I want to be able to filter questions so that I can find one that interests me   |
+| US16       | Filter Communities |**medium**| As a user, I want to be able to filter communities so that I can find one that interests me |
 
 #### Member
 
-| Identifier | Name                     | Priority | Description                                                                                         |
-| ---------- | ------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
-| US21       | Edit Profile             | Prio     | As a member, I want to be able to edit my profile                                                   |
-| US22       | Ask Question             | **high** | As a member, I want to be able to ask a question so that it can be answered                         |
-| US23       | Add Comment              | Prio     | As a member, I want to be able to add a comment to a question or to an answer                       |
-| US24       | Answer Question          | **high** | As a member, I want to be able to answer a question                                                 |
-| US25       | Upvote Question/Answer   | Prio     | As a member, I want to be able to upvote a question/answer that I find relevant                     |
-| US26       | Downvote Question/Answer | Prio     | As a member, I want to be able to downvote a question/answer that I find irrelevant                 |
-| US27       | Add Bounty               | Prio     | As a member, I want to be able to add a bounty to **any** question                                  |
-| US28       | Propose Answer Edit      | Prio     | As a member, I want to be able to propose an edit to one of my answers                              |
-| US29       | Propose Comment Edit     | Prio     | As a member, I want to be able to propose an edit to one of my comments                             |
-| US210      | See Notification         | Prio     | As a member, I want to be able to see my notifications so that I can be informed of relevant events |
-| US211      | Report user              | Prio     | As a member, I want to be able to report a misbehaved user                                          |
-| US212      | Log out                  | **high** | As a member, I want to be able to log out from my account                                           |
+| Identifier | Name                      | Priority | Description                                                                                         |
+| ---------- | ------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| US21       | Edit Profile              | **high** | As a member, I want to be able to edit my profile                                                   |
+| US22       | Ask Question              | **high** | As a member, I want to be able to ask a question so that it can be answered                         |
+| US23       | Add Comment               | **high** | As a member, I want to be able to add a comment to a question or to an answer                       |
+| US24       | Answer Question           | **high** | As a member, I want to be able to answer a question                                                 |
+| US25       | Upvote Question/Answer    | **high** | As a member, I want to be able to upvote a question/answer that I find relevant                     |
+| US26       | Downvote Question/Answer  | **high** | As a member, I want to be able to downvote a question/answer that I find irrelevant                 |
+| US27       | Add Bounty                | **low**  | As a member, I want to be able to add a bounty to **any** question                                  |
+| US28       | Propose Answer Edit       | **low**  | As a member, I want to be able to propose an edit to one of my answers                              |
+| US29       | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to one of my comments                             |
+| US210      | See Notification          |**medium**| As a member, I want to be able to see my notifications so that I can be informed of relevant events |
+| US211      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
+| US212      | Log out                   | **high** | As a member, I want to be able to log out from my account                                           |
+| US33       | Submit community proposal |**medium**| As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
 
 #### Owner
 
 | Identifier | Name                      | Priority | Description                                                                                                                  |
 | ---------- | ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| US31       | Close Question            | Prio     | As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed |
-| US32       | Propose Question Edit     | Prio     | As an owner, I want to be able to propose an edit to one of my questions                                                     |
-| US33       | Submit community proposal | Prio     | As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
+| US31       | Close Question            | **high** | As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed |
+| US32       | Edit Questions            | **low**  | As an owner, I want to be able to edit my questions                                                     |
+
 
 #### Moderator
 
 | Identifier | Name               | Priority | Description                                                                                                                           |
 | ---------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| US41       | Edit Answers       | Prio     | As a moderator, I want to be able to edit a user's answer from my community                                                           |
-| US42       | Edit Questions     | Prio     | As a moderator, I want to be able to edit a user's question from my community                                                         |
-| US43       | Edit Comments      | Prio     | As a moderator, I want to be able to edit a user's comment from my community                                                          |
-| US44       | Accept/Reject Edit | Prio     | As a moderator, I want to be able to accept or reject a user's edit proposal from my community                                        |
-| US45       | Close Question     | Prio     | As a moderator, I want to be able to edit a user's comment from my community, marking it as duplicate or deleting it if inappropriate |
+| US41       | Edit Answers       |**medium**| As a moderator, I want to be able to edit a user's answer from my community                                                           |
+| US42       | Edit Questions     |**medium**| As a moderator, I want to be able to edit a user's question from my community                                                         |
+| US43       | Edit Comments      |**medium**| As a moderator, I want to be able to edit a user's comment from my community                                                          |
+| US44       | Accept/Reject Edit |**medium**| As a moderator, I want to be able to accept or reject a user's edit proposal from my community                                        |
+| US45       | Close Question     |**medium**| As a moderator, I want to close a user's question from my community, marking it as duplicate or deleting it if inappropriate |
 
 #### Administrator
 
 | Identifier | Name                       | Priority | Description                                                    |
 | ---------- | -------------------------- | -------- | -------------------------------------------------------------- |
-| US51       | Ban User                   | Prio     | As an admin, I want to be able to ban a user                   |
-| US52       | View community proposals   | Prio     | As an admin, I want to be able to view all community proposals |
-| US53       | Accept community proposals | Prio     | As an admin, I want to be able to accept community proposals   |
+| US51       | Ban User                   | **low**  | As an admin, I want to be able to ban a user                   |
+| US52       | View community proposals   |**medium**| As an admin, I want to be able to view all community proposals |
+| US53       | Accept community proposals |**medium**| As an admin, I want to be able to accept community proposals   |
 
 ### 3. Supplementary Requirements
 
