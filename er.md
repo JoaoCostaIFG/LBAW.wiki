@@ -59,10 +59,10 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 | Identifier | Name               | Priority | Description                                                                                 |
 | ---------- | ------------------ | -------- | ------------------------------------------------------------------------------------------- |
 | US11       | View Questions     | **high** | As a user, I want to be able to see all questions                                           |
-| US12       | View Communities   |**medium**| As a user, I want to be able to see all communities                                         |
-| US13       | View Leaderboard   |**medium**| As a user, I want to be able to see a community's achievement leaderboard                   |
-| US14       | View Profile       | **high** | As a user, I want to be able to see a user's profile                                        |
-| US15       | Filter Question    | **high** | As a user, I want to be able to filter questions so that I can find one that interests me   |
+| US12       | View Profile       | **high** | As a user, I want to be able to see a user's profile                                        |
+| US13       | Filter Question    | **high** | As a user, I want to be able to filter questions so that I can find one that interests me   |
+| US14       | View Communities   |**medium**| As a user, I want to be able to see all communities                                         |
+| US15       | View Leaderboard   |**medium**| As a user, I want to be able to see a community's achievement leaderboard                   |
 | US16       | Filter Communities |**medium**| As a user, I want to be able to filter communities so that I can find one that interests me |
 
 #### Member
@@ -75,13 +75,13 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 | US24       | Answer Question           | **high** | As a member, I want to be able to answer a question                                                 |
 | US25       | Upvote Question/Answer    | **high** | As a member, I want to be able to upvote a question/answer that I find relevant                     |
 | US26       | Downvote Question/Answer  | **high** | As a member, I want to be able to downvote a question/answer that I find irrelevant                 |
-| US27       | Add Bounty                | **low**  | As a member, I want to be able to add a bounty to **any** question                                  |
-| US28       | Propose Answer Edit       | **low**  | As a member, I want to be able to propose an edit to one of my answers                              |
-| US29       | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to one of my comments                             |
-| US210      | See Notification          |**medium**| As a member, I want to be able to see my notifications so that I can be informed of relevant events |
-| US211      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
-| US212      | Log out                   | **high** | As a member, I want to be able to log out from my account                                           |
-| US33       | Submit community proposal |**medium**| As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
+| US27       | Log out                   | **high** | As a member, I want to be able to log out from my account                                           |
+| US28       | See Notification          |**medium**| As a member, I want to be able to see my notifications so that I can be informed of relevant events |
+| US29       | Submit community proposal |**medium**| As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
+| US210      | Add Bounty                | **low**  | As a member, I want to be able to add a bounty to **any** question                                  |
+| US211      | Propose Answer Edit       | **low**  | As a member, I want to be able to propose an edit to one of my answers                              |
+| US212      | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to one of my comments                             |
+| US213      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
 
 #### Owner
 
@@ -105,9 +105,9 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 
 | Identifier | Name                       | Priority | Description                                                    |
 | ---------- | -------------------------- | -------- | -------------------------------------------------------------- |
-| US51       | Ban User                   | **low**  | As an admin, I want to be able to ban a user                   |
-| US52       | View community proposals   |**medium**| As an admin, I want to be able to view all community proposals |
-| US53       | Accept community proposals |**medium**| As an admin, I want to be able to accept community proposals   |
+| US51       | View community proposals   |**medium**| As an admin, I want to be able to view all community proposals |
+| US52       | Accept community proposals |**medium**| As an admin, I want to be able to accept community proposals   |
+| US53       | Ban User                   | **low**  | As an admin, I want to be able to ban a user                   |
 
 ### 3. Supplementary Requirements
 
