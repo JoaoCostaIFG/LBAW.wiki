@@ -73,8 +73,8 @@ Here are presented detailed descriptions of the planned functionalities for each
 | US22       | Ask Question              | **high** | As a member, I want to be able to ask a question so that it can be answered                         |
 | US23       | Add Comment               | **high** | As a member, I want to be able to add a comment to a question or to an answer                       |
 | US24       | Answer Question           | **high** | As a member, I want to be able to answer a question                                                 |
-| US25       | Upvote Question/Answer    | **high** | As a member, I want to be able to upvote a question/answer that I find relevant                     |
-| US26       | Downvote Question/Answer  | **high** | As a member, I want to be able to downvote a question/answer that I find irrelevant                 |
+| US25       | Upvote Question/Answer/Comment    | **high** | As a member, I want to be able to upvote a question/answer/comment that I find relevant                     |
+| US26       | Downvote Question/Answer/Comment  | **high** | As a member, I want to be able to downvote a question/answer/comment that I find irrelevant                 |
 | US27       | Log out                   | **high** | As a member, I want to be able to log out from my account                                           |
 | US28       | See Notification          |**medium**| As a member, I want to be able to see my notifications so that I can be informed of relevant events |
 | US29       | Submit community proposal |**medium**| As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
