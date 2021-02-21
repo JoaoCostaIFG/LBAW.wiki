@@ -80,10 +80,9 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 | US29       | Submit community proposal |**medium**| As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
 | US210      | Add Bounty                | **low**  | As a member, I want to be able to add a bounty to **any** question                                  |
 | US211      | Propose Answer Edit       | **low**  | As a member, I want to be able to propose an edit to another user's answer                              |
-| US212      | Edit Own Answers          | **low**  | As a member, I want to be able edit my own answers                              |
-| US213      | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to another user's comment                            |
-| US214      | Edit Own Comments         | **low**  | As a member, I want to edit my own comments                             |
-| US215      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
+| US212      | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to another user's comment                            |
+| US213      | Edit Own Comments         | **low**  | As a member, I want to edit my own comments                             |
+| US214      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
 
 #### Owner
 
