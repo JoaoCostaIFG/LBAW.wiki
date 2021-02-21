@@ -87,8 +87,8 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 
 | Identifier | Name                      | Priority | Description                                                                                                                  |
 | ---------- | ------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| US31       | Close Question            | **high** | As an owner, I want to be able to mark an answer to one of my questions as correct so that the question thread can be closed |
-| US32       | Edit Questions            | **low**  | As an owner, I want to be able to edit my questions                                                     |
+| US31       | Close Question            | **high** | As an owner, I want to be able to mark an answer as accepted so that the question thread can be closed |
+| US32       | Edit Questions            | **low**  | As an owner, I want to be able to freely edit my questions                                                     |
 
 
 #### Moderator
