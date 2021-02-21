@@ -142,6 +142,9 @@ Technical requirements are concerned with the technical aspects that the system 
 | TR09       | Robustness      | The system must be prepared to handle and continue operating when runtime errors occur                                                                             |
 | TR10       | Scalability     | The system must be prepared to deal with the growth in the number of users and their actions                                                                       |
 | TR11       | Ethics          | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it) |
+| TR12       | Delivery        | The product shall be delivered in a pre configured Docker image |
+
+Of these, the most important are: Accessibility (TR02), Usability (TR03), and Scalability (TR10). We should focus on these, because the web app should be accessible to everyone in spite of any disabilities they might have. The web app will grow faster the more users we have, so we need to be able to keep up with the growth.
 
 #### 3.3. Restrictions
 
