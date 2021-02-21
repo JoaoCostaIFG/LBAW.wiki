@@ -78,11 +78,12 @@ Here are presented detailed descriptions of the planned funcionalities for each 
 | US27       | Log out                   | **high** | As a member, I want to be able to log out from my account                                           |
 | US28       | See Notification          |**medium**| As a member, I want to be able to see my notifications so that I can be informed of relevant events |
 | US29       | Submit community proposal |**medium**| As an owner, I want to be able to submit a community proposal so that a missing community can be created                     |
-| US210      | Add Bounty                | **low**  | As a member, I want to be able to add a bounty to **any** question                                  |
-| US211      | Propose Answer Edit       | **low**  | As a member, I want to be able to propose an edit to another user's answer                              |
-| US212      | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to another user's comment                            |
-| US213      | Edit Own Comments         | **low**  | As a member, I want to edit my own comments                             |
-| US214      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
+| US210      | Delete account            | **medium** | As a member, I want to be able to delete my account  
+| US211      | Add Bounty                | **low**  | As a member, I want to be able to add a bounty to **any** question                                  |
+| US212      | Propose Answer Edit       | **low**  | As a member, I want to be able to propose an edit to another user's answer                              |
+| US213      | Propose Comment Edit      | **low**  | As a member, I want to be able to propose an edit to another user's comment                            |
+| US214      | Edit Own Comments         | **low**  | As a member, I want to edit my own comments                             |
+| US215      | Report user               | **low**  | As a member, I want to be able to report a misbehaved user                                          |
 
 #### Owner
 
