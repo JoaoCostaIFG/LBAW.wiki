@@ -49,21 +49,21 @@ Here are presented detailed descriptions of the planned functionalities for each
 
 #### Guest
 
-| Identifier | Name     | Priority | Description                                                                                      |
-| ---------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
-| US01       | Register | **high** | As a guest, I want to be able to register a new account so that I can benefit from being a user |
-| US02       | Login    | **high** | As a guest, I want to be able to login to my registered account                                  |
-
 #### User
 
 | Identifier | Name               | Priority | Description                                                                                 |
 | ---------- | ------------------ | -------- | ------------------------------------------------------------------------------------------- |
-| US11       | View Questions     | **high** | As a user, I want to be able to see all questions                                           |
-| US12       | View Profile       | **high** | As a user, I want to be able to see a user's profile                                        |
-| US13       | Filter Question    | **high** | As a user, I want to be able to filter questions so that I can find one that interests me   |
-| US14       | View Communities   |**medium**| As a user, I want to be able to see all communities                                         |
-| US15       | View Leaderboard   |**medium**| As a user, I want to be able to see a community's achievement leaderboard                   |
-| US16       | Filter Communities |**medium**| As a user, I want to be able to filter communities so that I can find one that interests me |
+| US01       | View Questions     | **high** | As a user, I want to be able to see all questions                                       |
+| US02       | View Profile       | **high** | As a user, I want to be able to see a user's profile                                        |
+| US03       | Filter Question    | **high** | As a user, I want to be able to filter questions so that I can find one that interests me   |
+| US04       | View Communities   |**medium**| As a user, I want to be able to see all communities                                         |
+| US05       | View Leaderboard   |**medium**| As a user, I want to be able to see a community's achievement leaderboard                   |
+| US06       | Filter Communities |**medium**| As a user, I want to be able to filter communities so that I can find one that interests me |
+
+| Identifier | Name     | Priority | Description                                                                                      |
+| ---------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
+| US11       | Register | **high** | As a guest, I want to be able to register a new account so that I can benefit from being a user |
+| US12       | Login    | **high** | As a guest, I want to be able to login to my registered account                                  |
 
 #### Member
 
