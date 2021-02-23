@@ -102,6 +102,7 @@ actor alongside its priority for the end product.
 | US214      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
 | US215      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
 | US216      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
+| US217      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones           |
 
 #### Author
 
