@@ -98,10 +98,10 @@ actor alongside its priority for the end product.
 | US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events |
 | US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topid proposal so that a missing topic can be created    |
 | US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                 |
-| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question                                  |
-| US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
-| US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
-| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
+| US213      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question                                  |
+| US214      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
+| US215      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
+| US216      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
 
 #### Author
 
