@@ -13,102 +13,124 @@ teaching is known to be an outstanding way to learn more about a topic. We decid
 to aggregate these qualities into a web service that grows over time and promotes
 sharing knowledge.
 
-The site will have a multi-criteria search tool, where users or guests (no account needed) can find questions filtered by tags/communities. Users will also be able to answer, vote
-for answers/questions, earn or set bounties for a question and create new
-communities through a moderated process. User participation and good conduct will be rewarded through an "achievement" system ranking the most active and helpful users on top of the leaderboards.
+The site will have a multi-criteria search tool, where users or guests (no account
+needed) can find questions filtered by topics. Users will also be able
+to answer, vote for answers/questions, earn or set bounties for a question and
+create new topics through a moderated process. User participation and good
+conduct will be rewarded through an “achievement“ system ranking the most active
+and helpful users on top of the leaderboards.
 
-Users can also be moderators, which grants them permissions to: remove questions
-(marking them as duplicates or inappropriate), moderate users, and accept/reject edits suggested by users. A user becomes a moderator by acquiring a certain quantity of achievements, thus showing one's value as a community member.  
-Moderators can only operate within a community while an administrator can moderate the entire site. Administrators are responsible for approving newly submitted communities.
+Users can also become moderators, which grants them permissions to: remove questions
+(marking them as duplicates or inappropriate), moderate users, and accept/reject
+edits suggested by users. A user becomes a moderator by acquiring a certain
+quantity of achievements, thus showing one's value as a community member.  
+On top of the moderator's privileges, administrators are also responsible for
+approving newly submitted topics, banning users and removing moderator's privileges
+from misbehaving users.
 
-Users are separated into groups with different permissions. **Moderators** have the privilege of deleting questions and comments, closing questions (by marking them as duplicates or inappropriate), and accept/reject edits suggested by other users while **Administrators** have all the privileges of access and modification in all communities (site-wide). **Registered users** can ask and answer questions, comment, and vote (up and down) on answers and comments. **Guests** can search and consult all questions, answers, and comments in all communities (site-wide).
+Users are separated into groups with different permissions. **Moderators** have
+the privilege of deleting questions and comments, closing questions (by marking
+them as duplicates or inappropriate), and accept/reject edits suggested by other
+users while **Administrators** have all the privileges of access and modification
+site-wide. **Registered users** can ask and answer questions, comment, and vote
+(up and down) on answers and comments. **Guests** can search and consult all
+questions, answers, comments, and topics.
 
 ---
 
 ## A2: Actors and User stories
 
-This section contextualizes the different actors that will access our system and the functionalities they'll have access to. The business rules, technical requirements, and restrictions of the project are also described in this section.
+This section contextualizes the different actors that will access our system and
+the functionalities they'll have access to. The business rules, technical
+requirements, and restrictions of the project are also described in this section.
 
 ### 1. Actors
 
 ![Actors diagram](/static/actors_diagram.png)
 
-| Identifier    | Description                                                                                                                                                        | Examples |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| User          | Generic user that has access to public information, such as questions, answers, comments, and communities                                                          | n/a      |
-| Guest         | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                                                  | n/a      |
-| Member        | Authenticated user that can ask questions, answer questions, post comments, and suggest edits                                                                      | ifg      |
-| Owner         | Authenticated user that posted a question. This user can edit his question and select an answer that has "accepted", closing the question                          | nachos   |
-| Moderator     | Authenticated user that is responsible for various user/post moderation tasks such as accepting edits, closing questions, and deleting comments inside a community | fogao    |
-| Administrator | Authenticated user that can perform all moderation activities in all communities                                                                                   | admin    |
-| OAuth API     | External OAuth API that can be used to register (sign-up)/authenticate (sign-in) into the system                                                                   | Gitlab   |
+| Identifier    | Description                                                                                                                                     | Examples |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| User          | Generic user that has access to public information, such as questions, answers, comments, and topics                                            | n/a      |
+| Guest         | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                               | n/a      |
+| Authenticated | Authenticated user that can ask questions, answer questions, post comments, and suggest edits                                                   | ifg      |
+| Author        | Authenticated user that posted a question. This user can edit his question and select an answer that has "accepted", closing the question       | nachos   |
+| Moderator     | Authenticated user that is responsible for various user/post moderation tasks such as accepting edits, closing questions, and deleting comments | fogao    |
+| Administrator | Authenticated user that can perform all website administration activities                                                                       | admin    |
+| OAuth API     | External OAuth API that can be used to register (sign-up)/authenticate (sign-in) into the system                                                | Gitlab   |
 
 ### 2. User Stories
 
-Here are presented detailed descriptions of the planned functionalities for each actor alongside its priority for the end product.
+Here are presented detailed descriptions of the planned functionalities for each
+actor alongside its priority for the end product.
 
 #### User
 
-| Identifier | Name               | Priority   | Description                                                                                 |
-| ---------- | ------------------ | ---------- | ------------------------------------------------------------------------------------------- |
-| US01       | View Questions     | **high**   | As a user, I want to be able to see all questions                                           |
-| US02       | View Profile       | **high**   | As a user, I want to be able to see members' profiles                                       |
-| US03       | Filter Question    | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me   |
-| US04       | View Communities   | **medium** | As a user, I want to be able to see all communities                                         |
-| US05       | View Leaderboard   | **medium** | As a user, I want to be able to see a community's achievements leaderboard                  |
-| US06       | Filter Communities | **medium** | As a user, I want to be able to filter communities so that I can find one that interests me |
+| Identifier | Name             | Priority   | Description                                                                               |
+| ---------- | ---------------- | ---------- | ----------------------------------------------------------------------------------------- |
+| US01       | View questions   | **high**   | As a user, I want to be able to see all questions                                         |
+| US02       | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
+| US03       | Search           | **high**   | As a user, I want to be able to search for questions, users and topics                    |
+| US04       | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
+| US05       | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
+| US06       | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
+| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's achievements leaderboard                   |
 
 #### Guest
 
-| Identifier | Name     | Priority | Description                                                                           |
-| ---------- | -------- | -------- | ------------------------------------------------------------------------------------- |
-| US11       | Register | **high** | As a guest, I want to be able to register a new account so that I can become a member |
-| US12       | Login    | **high** | As a guest, I want to be able to login to my registered account                       |
+| Identifier | Name     | Priority | Description                                                                                        |
+| ---------- | -------- | -------- | -------------------------------------------------------------------------------------------------- |
+| US11       | Register | **high** | As a guest, I want to be able to register a new account so that I can become an authenticated user |
+| US12       | Login    | **high** | As a guest, I want to be able to login to my registered account                                    |
 
-#### Member
+#### Authenticated
 
-| Identifier | Name                             | Priority   | Description                                                                                              |
-| ---------- | -------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------- |
-| US21       | Edit Profile                     | **high**   | As a member, I want to be able to edit my profile                                                        |
-| US22       | Ask Question                     | **high**   | As a member, I want to be able to ask a question so that it can be answered                              |
-| US23       | Add Comment                      | **high**   | As a member, I want to be able to add a comment to a question or to an answer                            |
-| US24       | Answer Question                  | **high**   | As a member, I want to be able to answer a question                                                      |
-| US25       | Upvote Question/Answer/Comment   | **high**   | As a member, I want to be able to upvote a question/answer/comment that I find relevant                  |
-| US26       | Downvote Question/Answer/Comment | **high**   | As a member, I want to be able to downvote a question/answer/comment that I find irrelevant              |
-| US27       | Log out                          | **high**   | As a member, I want to be able to log out from my account                                                |
-| US28       | See Notification                 | **medium** | As a member, I want to be able to see my notifications so that I can be informed of relevant events      |
-| US29       | Submit community proposal        | **medium** | As an owner, I want to be able to submit a community proposal so that a missing community can be created |
-| US210      | Delete account                   | **medium** | As a member, I want to be able to delete my account                                                      |
-| US211      | Add Bounty                       | **low**    | As a member, I want to be able to add a bounty to **any** question                                       |
-| US212      | Propose Answer Edit              | **low**    | As a member, I want to be able to propose an edit to another user's answer                               |
-| US213      | Propose Comment Edit             | **low**    | As a member, I want to be able to propose an edit to another user's comment                              |
-| US214      | Edit Own Comments                | **low**    | As a member, I want to edit my own comments                                                              |
-| US215      | Report user                      | **low**    | As a member, I want to be able to report a misbehaved user                                               |
+| Identifier | Name                  | Priority   | Description                                                                                                      |
+| ---------- | --------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| US21       | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                   |
+| US22       | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                         |
+| US23       | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                 |
+| US24       | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                    |
+| US25       | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                     |
+| US26       | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                           |
+| US27       | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or to an answer                       |
+| US28       | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                     |
+| US29       | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                         |
+| US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events |
+| US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topid proposal so that a missing topic can be created    |
+| US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                 |
+| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question                                  |
+| US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
+| US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
+| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
 
-#### Owner
+#### Author
 
-| Identifier | Name           | Priority | Description                                                                                              |
-| ---------- | -------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| US31       | Close Question | **high** | As an owner, I want to be able to mark an answer to my question as accepted, closing the question thread |
-| US32       | Edit Questions | **low**  | As an owner, I want to be able to edit my questions                                                      |
+| Identifier | Name           | Priority   | Description                                                                                               |
+| ---------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
+| US31       | Close question | **high**   | As an author, I want to be able to mark an answer to my question as accepted, closing the question thread |
+| US22       | Tag questions  | **high**   | As an author, I want to be able to tag my questions with topics                                           |
+| US33       | Edit questions | **medium** | As an author, I want to be able to edit my questions                                                      |
+| US34       | Edit tags      | **medium** | As an author, I want to be able to edit my question's tags                                                |
 
 #### Moderator
 
-| Identifier | Name               | Priority   | Description                                                                                                                  |
-| ---------- | ------------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| US41       | Edit Answers       | **medium** | As a moderator, I want to be able to edit a user's answer from my community                                                  |
-| US42       | Edit Questions     | **medium** | As a moderator, I want to be able to edit a user's question from my community                                                |
-| US43       | Edit Comments      | **medium** | As a moderator, I want to be able to edit a user's comment from my community                                                 |
-| US44       | Accept/Reject Edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal from my community                               |
-| US45       | Close Question     | **medium** | As a moderator, I want to close a user's question from my community, marking it as duplicate or deleting it if inappropriate |
+| Identifier | Name               | Priority   | Description                                                                                                |
+| ---------- | ------------------ | ---------- | ---------------------------------------------------------------------------------------------------------- |
+| US41       | Edit answers       | **medium** | As a moderator, I want to be able to edit a user's answer                                                  |
+| US42       | Edit questions     | **medium** | As a moderator, I want to be able to edit a user's question                                                |
+| US43       | Edit comments      | **medium** | As a moderator, I want to be able to edit a user's comment                                                 |
+| US43       | Edit question tags | **medium** | As a moderator, I want to be able to edit a question's tags (topics)                                       |
+| US44       | Accept/Reject edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal                               |
+| US45       | Close question     | **medium** | As a moderator, I want to close a user's question, marking it as duplicate or deleting it if inappropriate |
 
 #### Administrator
 
-| Identifier | Name                       | Priority   | Description                                                    |
-| ---------- | -------------------------- | ---------- | -------------------------------------------------------------- |
-| US51       | View community proposals   | **medium** | As an admin, I want to be able to view all community proposals |
-| US52       | Accept community proposals | **medium** | As an admin, I want to be able to accept community proposals   |
-| US53       | Ban User                   | **low**    | As an admin, I want to be able to ban a user                   |
+| Identifier | Name                           | Priority   | Description                                                              |
+| ---------- | ------------------------------ | ---------- | ------------------------------------------------------------------------ |
+| US51       | View reported users            | **high**   | As an administrator, I want to be see a list of reported users           |
+| US52       | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user            |
+| US53       | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals       |
+| US54       | Accept/decline topic proposals | **medium** | As an administrator, I want to be able to accept/decline topic proposals |
 
 ### 3. Supplementary Requirements
 
@@ -122,28 +144,27 @@ A business rule defines or constrains one aspect of the business, with the inten
 | BR02       | Closing question       | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate                                       |
 | BR03       | Single accepted answer | A question can only have one accepted answer                                                                                                                                     |
 | BR04       | Account deletion       | When a user deletes its account, its questions, answers, and comments are still kept in the system and publicly available. Only his profile and personal information are deleted |
-| BR05       | Date progression       | Exit/end dates need to be greater than or equal to entry/start dates                                                                                                             |
-| BR06       | Self voting            | A user cannot vote on its own questions, answers, or comments                                                                                                                    |
-| BR07       | Self-moderation        | A user cannot perform moderation activities on its own questions.                                                                                                                |
+| BR05       | Self voting            | A authenticated user cannot vote on its own questions, answers, or comments                                                                                                      |
+| BR06       | Self-moderation        | A moderator cannot perform moderation activities on its own questions.                                                                                                           |
 
 #### 3.2. Technical requirements
 
 Technical requirements are concerned with the technical aspects that the system must meet, such as performance-related issues, reliability issues, and availability issues.
 
-| Identifier | Name            | Description                                                                                                                                                        |
-| ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| TR01       | Availability    | The system must be available 99 percent of the time in each 24-hour period                                                                                         |
-| TR02       | Accessibility   | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use                        |
-| TR03       | Usability       | The system should be simple and easy to use                                                                                                                        |
-| TR04       | Performance     | The system should have response times shorter than 2s to ensure the user's attention                                                                               |
-| TR05       | Web application | The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3, and PHP)                                                        |
-| TR06       | Portability     | The server-side system should work across multiple platforms (Linux, Mac OS, etc.)                                                                                 |
-| TR07       | Database        | The PostgreSQL database management system must be used                                                                                                             |
-| TR08       | Security        | The system shall protect information from unauthorized access through the use of an authentication and verification system                                         |
-| TR09       | Robustness      | The system must be prepared to handle and continue operating when runtime errors occur                                                                             |
-| TR10       | Scalability     | The system must be prepared to deal with the growth in the number of users and their actions                                                                       |
-| TR11       | Ethics          | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it) |
-| TR12       | Delivery        | The product shall be delivered in a pre-configured Docker image                                                                                                    |
+| Identifier | Name              | Description                                                                                                                                                        |
+| ---------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TR01       | Availability      | The system must be available 99 percent of the time in each 24-hour period                                                                                         |
+| TR02       | **Accessibility** | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use                        |
+| TR03       | **Usability**     | The system should be simple and easy to use                                                                                                                        |
+| TR04       | Performance       | The system should have response times shorter than 2s to ensure the user's attention                                                                               |
+| TR05       | Web application   | The system should be implemented as a Web application with dynamic pages (HTML5, JavaScript, CSS3, and PHP)                                                        |
+| TR06       | Portability       | The server-side system should work across multiple platforms (Linux, Mac OS, etc.)                                                                                 |
+| TR07       | Database          | The PostgreSQL database management system must be used                                                                                                             |
+| TR08       | Security          | The system shall protect information from unauthorized access through the use of an authentication and verification system                                         |
+| TR09       | Robustness        | The system must be prepared to handle and continue operating when runtime errors occur                                                                             |
+| TR10       | **Scalability**   | The system must be prepared to deal with the growth in the number of users and their actions                                                                       |
+| TR11       | Ethics            | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it) |
+| TR12       | Delivery          | The product shall be delivered in a pre-configured Docker image                                                                                                    |
 
 Of these, the most important are: Accessibility (TR02), Usability (TR03), and Scalability (TR10).
 We should focus on these because the web app should be accessible to everyone in spite of any
@@ -203,8 +224,9 @@ Changes made to the first submission:
 
 ---
 
-GROUP21gg, DD/MM/2021
+GROUP2113, DD/MM/2021
 
-- Group member 1 name, email (Editor)
-- Group member 2 name, email
-- ...
+- Ana Inês Oliveira de Barros, up201806593@fe.up.pt (Editor)
+- João de Jesus Costa, up201806560@fe.up.pt
+- João Lucas Silva Martins, up201806436@fe.up.pt
+- Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
