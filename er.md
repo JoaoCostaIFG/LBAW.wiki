@@ -132,7 +132,7 @@ actor alongside its priority for the end product.
 | US52       | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user             |
 | US53       | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals        |
 | US54       | Accept/decline topic proposals | **medium** | As an administrator, I want to be able to accept/decline topic proposals  |
-| US55       | Remove moderator status        | **low** | As an administrator, I want to be able to remove moderator status from a authenticated user if needed |
+| US55       | Remove moderator status        | **low** | As an administrator, I want to be able to remove moderator status from an authenticated user if needed |
 
 ### 3. Supplementary Requirements
 
