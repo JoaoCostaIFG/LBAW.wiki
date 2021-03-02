@@ -194,9 +194,7 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 ### 2. Sitemap
 
-> Sitemap presenting the overall structure of the web application.  
-> Each screen must be identified in the sitemap.  
-> Multiple pages of the same screen (e.g. student profile in SIGARRA) are presented as page stacks.
+[!Sitemap](/static/sitemap.png)
 
 ### 3. Storyboards
 
