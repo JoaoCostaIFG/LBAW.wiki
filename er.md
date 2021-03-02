@@ -189,6 +189,8 @@ A restriction on the design limits the degree of freedom in the search for a sol
 > Brief presentation of the product.  
 > Brief presentation of the artefact goals.
 
+This artefact aims to prototype the user interfaces and show how they interact with each other.
+
 ### 1. Interface and common features
 
 > Screenshots highlighting the main elements of the interface, for desktop and mobile.
