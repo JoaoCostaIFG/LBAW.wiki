@@ -194,12 +194,13 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 ### 2. Sitemap
 
-[!Sitemap](/static/sitemap.png)
+This is a visual representation of the relationship between the different pages of a website.
 
-### 3. Storyboards
+![Sitemap](/static/sitemap.png)
 
-> Storyboards for the main use cases of the system.  
-> Do not include trivial use cases.
+### 3. Wireflows
+
+The wireflows were designed in [InVision](https://projects.invisionapp.com/freehand/document/bUAqJAeLm?).
 
 ### 4. Interfaces
 
