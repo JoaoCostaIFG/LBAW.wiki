@@ -149,6 +149,7 @@ A business rule defines or constrains one aspect of the business, with the inten
 | BR05       | Self voting            | A authenticated user cannot vote on its own questions, answers, or comments                                                                                                      |
 | BR06       | Self-moderation        | A moderator cannot perform moderation activities on its own questions.                                                                                                           |
 | BR07       | Single bounty          | A question can only have 1 bounty.                         |
+| BR08       | No reopening questions | Closed questions can't be re-opened.                    |
 
 #### 3.2. Technical requirements
 
