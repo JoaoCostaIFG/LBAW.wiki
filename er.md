@@ -148,6 +148,7 @@ A business rule defines or constrains one aspect of the business, with the inten
 | BR04       | Account deletion       | When a user deletes its account, its questions, answers, and comments are still kept in the system and publicly available. Only his profile and personal information are deleted |
 | BR05       | Self voting            | A authenticated user cannot vote on its own questions, answers, or comments                                                                                                      |
 | BR06       | Self-moderation        | A moderator cannot perform moderation activities on its own questions.                                                                                                           |
+| BR07       | Single bounty          | A question can only have 1 bounty.                         |
 
 #### 3.2. Technical requirements
 
