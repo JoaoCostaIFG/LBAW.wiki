@@ -120,9 +120,9 @@ actor alongside its priority for the end product.
 | US41       | Edit answers       | **medium** | As a moderator, I want to be able to edit a user's answer                                                  |
 | US42       | Edit questions     | **medium** | As a moderator, I want to be able to edit a user's question                                                |
 | US43       | Edit comments      | **medium** | As a moderator, I want to be able to edit a user's comment                                                 |
-| US43       | Edit question tags | **medium** | As a moderator, I want to be able to edit a question's tags (topics)                                       |
-| US44       | Accept/Reject edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal                               |
-| US45       | Close question     | **medium** | As a moderator, I want to close a user's question, marking it as duplicate or deleting it if inappropriate |
+| US44       | Edit question tags | **medium** | As a moderator, I want to be able to edit a question's tags (topics)                                       |
+| US45       | Accept/Reject edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal                               |
+| US46       | Close question     | **medium** | As a moderator, I want to close a user's question, marking it as duplicate or deleting it if inappropriate |
 
 #### Administrator
 
