@@ -189,14 +189,26 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 ## A3: User Interface Prototype
 
-> Brief presentation of the product.  
-> Brief presentation of the artefact goals.
+Segmentation fault is a community for sharing knowledge online. People are encouraged to ask and answer questions, thus sharing what they know and leaving behind information to help others in the future.
 
-This artefact aims to prototype the user interfaces and show how they interact with each other.
+This artefact aims to prototype the user interfaces and show how they interact with each other. It provides an overview of the interface elements and features, the sitemap and wireflows.
 
 ### 1. Interface and common features
 
-> Screenshots highlighting the main elements of the interface, for desktop and mobile.
+**Segmentation fault** is a web application based on HTML5, JavaScript and CSS. The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
+
+![Interface Guidelines](/static/interface_guidelines.png)
+
+1. Logo 
+2. Navbar
+3. Content
+4. Footer
+
+Figure 1: Interface's guidelines.
+
+In these pictures, we highlighted the common characteristics to all pages.
+
+TODO: Descrever a interface
 
 ### 2. Sitemap
 
@@ -212,11 +224,87 @@ The wireflows were designed in [InVision](https://projects.invisionapp.com/freeh
 
 > Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
 
+**Page inventary:**
+  - UI01: Home
+  - UI02: About
+  - UI03: News
+  - UI04: Profile
+  - UI05: Leaderboard
+  - UI06: Question
+  - UI07: Add Question
+  - UI09: Administration
+
 #### UI01: Home
+
+![Home Page](/static/home_page.png)
+
+**Description:**
+The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
 
 #### UI02: About
 
-### 4. Hand-made materials
+![About Page](/static/about_page.png)
+
+**Description:**
+The about page contains more detailed information about the website and its developer team.
+
+#### UI03: News
+
+![News Page](/static/news_page.png)
+
+**Description:**
+The news page is a way for users to keep up with latest news related to the website.
+
+#### UI04: Profile
+
+![Profile Page](/static/profile_page.png)
+
+**Description:**
+The profile page presents the public information (about, activity, achievements) about an user in an organized way.
+
+#### UI05: Leaderboard
+
+![Leaderboard](/static/leaderboard_page.png)
+
+**Description:**
+The leaderboard shows the current top users and questions on the website.
+
+#### UI06: Question
+
+![Question](/static/question_page.png)
+
+**Description:**
+A question's page shows the information about a question:
+ - Title
+ - Description
+ - Topics
+ - Bounty
+ - Author
+ - Replies
+ - Comments
+
+#### UI07: Add Question
+
+![Add Question](/static/add_question_page.png)
+
+**Description:**
+The add questions page is the page where the user inputs the question information (title, description, bounty and topics) in other for other users to reply.
+
+#### UI08: Search Results
+
+![Search Results](/static/search_results.png)
+
+**Description:**
+The search results page presents the users and questions that match a user's input on the website search bar. 
+
+#### UI09: Administration
+
+![Administration](/static/administration_page.png)
+
+**Description:**
+The administration page represents an area where an admin user can apply consult topic proposals, user reports and moderator reports.
+
+### 5. Hand-made materials
 
 > Include digitization of the hand-made materials, particularly the wireflows.
 
