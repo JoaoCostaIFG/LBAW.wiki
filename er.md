@@ -23,7 +23,8 @@ and helpful users on top of the leaderboards.
 Users can also become moderators, which grants them permissions to: remove questions
 (marking them as duplicates or inappropriate), moderate users, and accept/reject
 edits suggested by users. A user becomes a moderator by acquiring a certain
-quantity of achievements, thus showing one's value as a community member.  
+quantity of reputation, thus showing one's value as a community member. User's can
+also earn achievements for performing various taks/reaching certain milestones.
 On top of the moderator's privileges, administrators are also responsible for
 approving newly submitted topics, banning users and removing moderator's privileges
 from misbehaving users.
@@ -73,7 +74,7 @@ actor alongside its priority for the end product.
 | US04       | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
 | US05       | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
 | US06       | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
-| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's achievements leaderboard                   |
+| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                   |
 
 #### Guest
 
@@ -98,11 +99,12 @@ actor alongside its priority for the end product.
 | US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events |
 | US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topid proposal so that a missing topic can be created    |
 | US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                 |
-| US213      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question                                  |
-| US214      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
-| US215      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
-| US216      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
-| US217      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones           |
+| US213      | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive reputation for participating in question threads and getting my content upvoted |
+| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation              |
+| US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
+| US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
+| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
+| US218      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones           |
 
 #### Author
 
