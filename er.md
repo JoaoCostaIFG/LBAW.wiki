@@ -23,7 +23,8 @@ and helpful users on top of the leaderboards.
 Users can also become moderators, which grants them permissions to: remove questions
 (marking them as duplicates or inappropriate), moderate users, and accept/reject
 edits suggested by users. A user becomes a moderator by acquiring a certain
-quantity of achievements, thus showing one's value as a community member.  
+quantity of reputation, thus showing one's value as a community member. User's can
+also earn achievements for performing various taks/reaching certain milestones.
 On top of the moderator's privileges, administrators are also responsible for
 approving newly submitted topics, banning users and removing moderator's privileges
 from misbehaving users.
@@ -73,7 +74,7 @@ actor alongside its priority for the end product.
 | US04       | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
 | US05       | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
 | US06       | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
-| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's achievements leaderboard                   |
+| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                   |
 
 #### Guest
 
@@ -98,11 +99,12 @@ actor alongside its priority for the end product.
 | US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events |
 | US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topid proposal so that a missing topic can be created    |
 | US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                 |
-| US213      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question                                  |
-| US214      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
-| US215      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
-| US216      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
-| US217      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones           |
+| US213      | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive reputation for participating in question threads and getting my content upvoted |
+| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation              |
+| US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
+| US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
+| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
+| US218      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones           |
 
 #### Author
 
@@ -120,9 +122,9 @@ actor alongside its priority for the end product.
 | US41       | Edit answers       | **medium** | As a moderator, I want to be able to edit a user's answer                                                  |
 | US42       | Edit questions     | **medium** | As a moderator, I want to be able to edit a user's question                                                |
 | US43       | Edit comments      | **medium** | As a moderator, I want to be able to edit a user's comment                                                 |
-| US43       | Edit question tags | **medium** | As a moderator, I want to be able to edit a question's tags (topics)                                       |
-| US44       | Accept/Reject edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal                               |
-| US45       | Close question     | **medium** | As a moderator, I want to close a user's question, marking it as duplicate or deleting it if inappropriate |
+| US44       | Edit question tags | **medium** | As a moderator, I want to be able to edit a question's tags (topics)                                       |
+| US45       | Accept/Reject edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal                               |
+| US46       | Close question     | **medium** | As a moderator, I want to close a user's question, marking it as duplicate or deleting it if inappropriate |
 
 #### Administrator
 
@@ -148,6 +150,8 @@ A business rule defines or constrains one aspect of the business, with the inten
 | BR04       | Account deletion       | When a user deletes its account, its questions, answers, and comments are still kept in the system and publicly available. Only his profile and personal information are deleted |
 | BR05       | Self voting            | A authenticated user cannot vote on its own questions, answers, or comments                                                                                                      |
 | BR06       | Self-moderation        | A moderator cannot perform moderation activities on its own questions.                                                                                                           |
+| BR07       | Single bounty          | A question can only have 1 bounty.                         |
+| BR08       | No reopening questions | Closed questions can't be re-opened.                    |
 
 #### 3.2. Technical requirements
 
@@ -185,12 +189,26 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 ## A3: User Interface Prototype
 
-> Brief presentation of the product.  
-> Brief presentation of the artefact goals.
+Segmentation fault is a community for sharing knowledge online. People are encouraged to ask and answer questions, thus sharing what they know and leaving behind information to help others in the future.
+
+This artefact aims to prototype the user interfaces and show how they interact with each other. It provides an overview of the interface elements and features, the sitemap and wireflows.
 
 ### 1. Interface and common features
 
-> Screenshots highlighting the main elements of the interface, for desktop and mobile.
+**Segmentation fault** is a web application based on HTML5, JavaScript and CSS. The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
+
+![Interface Guidelines](/static/interface_guidelines.png)
+
+1. Logo 
+2. Navbar
+3. Content
+4. Footer
+
+Figure 1: Interface's guidelines.
+
+In these pictures, we highlighted the common characteristics to all pages.
+
+TODO: Descrever a interface
 
 ### 2. Sitemap
 
@@ -206,11 +224,87 @@ The wireflows were designed in [InVision](https://projects.invisionapp.com/freeh
 
 > Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
 
+**Page inventary:**
+  - UI01: Home
+  - UI02: About
+  - UI03: News
+  - UI04: Profile
+  - UI05: Leaderboard
+  - UI06: Question
+  - UI07: Add Question
+  - UI09: Administration
+
 #### UI01: Home
+
+![Home Page](/static/home_page.png)
+
+**Description:**
+The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
 
 #### UI02: About
 
-### 4. Hand-made materials
+![About Page](/static/about_page.png)
+
+**Description:**
+The about page contains more detailed information about the website and its developer team.
+
+#### UI03: News
+
+![News Page](/static/news_page.png)
+
+**Description:**
+The news page is a way for users to keep up with latest news related to the website.
+
+#### UI04: Profile
+
+![Profile Page](/static/profile_page.png)
+
+**Description:**
+The profile page presents the public information (about, activity, achievements) about an user in an organized way.
+
+#### UI05: Leaderboard
+
+![Leaderboard](/static/leaderboard_page.png)
+
+**Description:**
+The leaderboard shows the current top users and questions on the website.
+
+#### UI06: Question
+
+![Question](/static/question_page.png)
+
+**Description:**
+A question's page shows the information about a question:
+ - Title
+ - Description
+ - Topics
+ - Bounty
+ - Author
+ - Replies
+ - Comments
+
+#### UI07: Add Question
+
+![Add Question](/static/add_question_page.png)
+
+**Description:**
+The add questions page is the page where the user inputs the question information (title, description, bounty and topics) in other for other users to reply.
+
+#### UI08: Search Results
+
+![Search Results](/static/search_results.png)
+
+**Description:**
+The search results page presents the users and questions that match a user's input on the website search bar. 
+
+#### UI09: Administration
+
+![Administration](/static/administration_page.png)
+
+**Description:**
+The administration page represents an area where an admin user can apply consult topic proposals, user reports and moderator reports.
+
+### 5. Hand-made materials
 
 > Include digitization of the hand-made materials, particularly the wireflows.
 
