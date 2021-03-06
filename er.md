@@ -231,17 +231,21 @@ Figure 2: Sitemap.
 
 The wireflows were designed in [InVision](https://projects.invisionapp.com/freehand/document/bUAqJAeLm?).
 
-![Community area Wireflow](/static/wireflows/community_area.png)
+![Navigation Wireflow](/static/wireflows/navigation_options.png)
 
-Figure 3: Wireflow centered on the community area.
+Figure 3: Wireflow for navigation within the website.
 
-![User area Wireflow](/static/wireflows/user_area.png)
+![Authentication Wireflow](/static/wireflows/authentication_options.png)
 
-Figure 4: Wireflow centered on the user area.
+Figure 4: Wireflow for authentication.
 
-![Community area Wireflow](/static/wireflows/admin_area.png)
+![Admin area Wireflow](/static/wireflows/admin_options.png)
 
 Figure 5: Wireflow centered on the admin area.
+
+![User area Wireflow](/static/wireflows/user_options.png)
+
+Figure 6: Wireflow centered on the user area.
 
 ### 4. Interfaces
 
@@ -261,7 +265,7 @@ Figure 5: Wireflow centered on the admin area.
 
 ![Home Page](/static/interfaces/home.png)
 
-Figure 6: [Home Page]().
+Figure 7: [Home Page]().
 
 **Description:**
 The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
@@ -270,7 +274,7 @@ The home page is responsible for presenting the website. It highlights the main 
 
 ![About Page](/static/interfaces/about.png)
 
-Figure 7: [About Page]().
+Figure 8: [About Page]().
 
 **Description:**
 The about page contains more detailed information about the website and its developer team.
@@ -279,7 +283,7 @@ The about page contains more detailed information about the website and its deve
 
 ![News Page](/static/interfaces/news.png)
 
-Figure 8: [News Page]().
+Figure 9: [News Page]().
 
 **Description:**
 The news page is a way for users to keep up with latest news related to the website.
@@ -288,7 +292,7 @@ The news page is a way for users to keep up with latest news related to the webs
 
 ![Profile Page](/static/interfaces/profile.png)
 
-Figure 9: [Profile Page]().
+Figure 10: [Profile Page]().
 
 **Description:**
 The profile page presents the public information (about, activity, achievements) about an user in an organized way.
@@ -297,7 +301,7 @@ The profile page presents the public information (about, activity, achievements)
 
 ![Leaderboard](/static/interfaces/leaderboard.png)
 
-Figure 10: [Leaderboard Page]().
+Figure 11: [Leaderboard Page]().
 
 **Description:**
 The leaderboard shows the current top users and questions on the website.
@@ -306,7 +310,7 @@ The leaderboard shows the current top users and questions on the website.
 
 ![Question](/static/interfaces/question.png)
 
-Figure 11: [Question Page]().
+Figure 12: [Question Page]().
 
 **Description:**
 A question's page shows the information about a question:
@@ -322,7 +326,7 @@ A question's page shows the information about a question:
 
 ![Add/Edit Question](/static/interfaces/add_edit_question.png)
 
-Figure 12: [Add/Edit Question Page]().
+Figure 13: [Add/Edit Question Page]().
 
 **Description:**
 The add questions page is the page where the user inputs the question information (title, description, bounty and topics) in other for other users to reply.
@@ -331,7 +335,7 @@ The add questions page is the page where the user inputs the question informatio
 
 ![Search Results](/static/interfaces/search.png)
 
-Figure 13: [Search Results Page]().
+Figure 14: [Search Results Page]().
 
 **Description:**
 The search results page presents the users and questions that match a user's input on the website search bar. 
@@ -340,7 +344,7 @@ The search results page presents the users and questions that match a user's inp
 
 ![Administration](/static/interfaces/admin.png)
 
-Figure 14: [Administration]().
+Figure 15: [Administration]().
 
 **Description:**
 The administration page represents an area where an admin user can apply consult topic proposals, user reports and moderator reports.
