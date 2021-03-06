@@ -191,7 +191,7 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 Segmentation fault is a community for sharing knowledge online. People are encouraged to ask and answer questions, thus sharing what they know and leaving behind information to help others in the future.
 
-This artefact aims to prototype the user interfaces and show how they interact with each other. It provides an overview of the interface elements and features, the sitemap and wireflows.
+This artefact aims to prototype the user interfaces and show how they interact with each other. It provides an overview of the interface elements and features, the sitemap and wireflows of our project.
 
 ### 1. Interface and common features
 
@@ -199,16 +199,25 @@ This artefact aims to prototype the user interfaces and show how they interact w
 
 ![Interface Guidelines](/static/interface_guidelines.png)
 
-1. Logo 
+1. Logo & Current Page title
 2. Navbar
-3. Content
-4. Footer
+3. Sidebar
+4. Content
+5. Banner
+6. Footer
 
 Figure 1: Interface's guidelines.
 
-In these pictures, we highlighted the common characteristics to all pages.
+In this picture, we highlighted the common characteristics to all pages:
+ - We implemented a responsive design and a flowing page layout that suits various screen sizes.
+ - It was decided to stay within web conventions and use the default dark blue color for all links between interface pages.
+ - The sidebar is collapsible so the user is able to focus on the page's content without the sidebar taking much of the space of the screen.
+ - The common links to the various pages maintain their position to make the user experience consistent.
+ - Different sections have clearly distinct styles in order to highlight distinct hierarchies of information, and assist with the visual flow.
+ - The page title is displayed on both the navigation bar and on the sidebar so the user is able to easily identify it.
+ - The search bar is kept on the navigation bar for both the desktop and mobile screens. This makes it easier for the user to search on our website from any page.
+ - The user can easily login and sign up from the sidebar without the need to leave the current page. 
 
-TODO: Descrever a interface
 
 ### 2. Sitemap
 
@@ -216,9 +225,23 @@ This is a visual representation of the relationship between the different pages 
 
 ![Sitemap](/static/sitemap.png)
 
+Figure 2: Sitemap.
+
 ### 3. Wireflows
 
 The wireflows were designed in [InVision](https://projects.invisionapp.com/freehand/document/bUAqJAeLm?).
+
+![Community area Wireflow](/static/wireflows/community_area.png)
+
+Figure 3: Wireflow centered on the community area.
+
+![User area Wireflow](/static/wireflows/user_area.png)
+
+Figure 4: Wireflow centered on the user area.
+
+![Community area Wireflow](/static/wireflows/admin_area.png)
+
+Figure 5: Wireflow centered on the admin area.
 
 ### 4. Interfaces
 
@@ -236,42 +259,54 @@ The wireflows were designed in [InVision](https://projects.invisionapp.com/freeh
 
 #### UI01: Home
 
-![Home Page](/static/home_page.png)
+![Home Page](/static/interfaces/home.png)
+
+Figure 6: [Home Page]().
 
 **Description:**
 The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
 
 #### UI02: About
 
-![About Page](/static/about_page.png)
+![About Page](/static/interfaces/about.png)
+
+Figure 7: [About Page]().
 
 **Description:**
 The about page contains more detailed information about the website and its developer team.
 
 #### UI03: News
 
-![News Page](/static/news_page.png)
+![News Page](/static/interfaces/news.png)
+
+Figure 8: [News Page]().
 
 **Description:**
 The news page is a way for users to keep up with latest news related to the website.
 
 #### UI04: Profile
 
-![Profile Page](/static/profile_page.png)
+![Profile Page](/static/interfaces/profile.png)
+
+Figure 9: [Profile Page]().
 
 **Description:**
 The profile page presents the public information (about, activity, achievements) about an user in an organized way.
 
 #### UI05: Leaderboard
 
-![Leaderboard](/static/leaderboard_page.png)
+![Leaderboard](/static/interfaces/leaderboard.png)
+
+Figure 10: [Leaderboard Page]().
 
 **Description:**
 The leaderboard shows the current top users and questions on the website.
 
 #### UI06: Question
 
-![Question](/static/question_page.png)
+![Question](/static/interfaces/question.png)
+
+Figure 11: [Question Page]().
 
 **Description:**
 A question's page shows the information about a question:
@@ -283,30 +318,32 @@ A question's page shows the information about a question:
  - Replies
  - Comments
 
-#### UI07: Add Question
+#### UI07: Add/Edit Question
 
-![Add Question](/static/add_question_page.png)
+![Add/Edit Question](/static/interfaces/add_edit_question.png)
+
+Figure 12: [Add/Edit Question Page]().
 
 **Description:**
 The add questions page is the page where the user inputs the question information (title, description, bounty and topics) in other for other users to reply.
 
 #### UI08: Search Results
 
-![Search Results](/static/search_results.png)
+![Search Results](/static/interfaces/search.png)
+
+Figure 13: [Search Results Page]().
 
 **Description:**
 The search results page presents the users and questions that match a user's input on the website search bar. 
 
 #### UI09: Administration
 
-![Administration](/static/administration_page.png)
+![Administration](/static/interfaces/admin.png)
+
+Figure 14: [Administration]().
 
 **Description:**
 The administration page represents an area where an admin user can apply consult topic proposals, user reports and moderator reports.
-
-### 5. Hand-made materials
-
-> Include digitization of the hand-made materials, particularly the wireflows.
 
 ---
 
