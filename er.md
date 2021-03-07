@@ -210,7 +210,6 @@ Figure 1: Interface's guidelines.
 
 In this picture, we highlighted the common characteristics to all pages:
  - We implemented a responsive design and a flowing page layout that suits various screen sizes.
- - It was decided to stay within web conventions and use the default dark blue color for all links between interface pages.
  - The sidebar is collapsible so the user is able to focus on the page's content without the sidebar taking much of the space of the screen.
  - The common links to the various pages maintain their position to make the user experience consistent.
  - Different sections have clearly distinct styles in order to highlight distinct hierarchies of information, and assist with the visual flow.
