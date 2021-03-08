@@ -231,7 +231,7 @@ Figure 2: Sitemap.
 
 The wireflows were designed in [InVision](https://projects.invisionapp.com/freehand/document/bUAqJAeLm?).
 
-![Navigation Wireflow](/static/wireflows/navigation_options.png)
+![Admin area Wireflow](/static/wireflows/navigation_options.png)
 
 Figure 3: Wireflow for navigation within the website.
 
