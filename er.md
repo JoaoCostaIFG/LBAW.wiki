@@ -199,12 +199,12 @@ This artefact aims to prototype the user interfaces and show how they interact w
 
 ![Interface Guidelines](/static/interface_guidelines.png)
 
-1. Logo & Current Page title
-2. Navbar
-3. Sidebar
-4. Content
-5. Banner
-6. Footer
+1. Header Area
+2. Main Navigation Area
+3. Navigation Elemnts - Sidebar, Navbar
+4. Search Elements - search box
+5. Main Content Area
+6. Footer Area
 
 Figure 1: Interface's guidelines.
 
@@ -214,8 +214,9 @@ In this picture, we highlighted the common characteristics to all pages:
  - The common links to the various pages maintain their position to make the user experience consistent.
  - Different sections have clearly distinct styles in order to highlight distinct hierarchies of information, and assist with the visual flow.
  - The page title is displayed on both the navigation bar and on the sidebar so the user is able to easily identify it.
- - The search bar is kept on the navigation bar for both the desktop and mobile screens. This makes it easier for the user to search on our website from any page.
+ - The search bar is kept on the navigation bar for both the desktop and mobile screens. This makes it consistent and easier for the user to search on our website from any page.
  - The user can easily login and sign up from the sidebar without the need to leave the current page. 
+ - The current page is highlighted on the sidebar to make it stand out.
 
 
 ### 2. Sitemap
