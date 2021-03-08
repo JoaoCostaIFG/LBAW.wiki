@@ -264,7 +264,7 @@ Figure 6: Wireflow centered on the user area.
 
 ![Home Page](/static/interfaces/home.png)
 
-Figure 7: [Home Page]().
+Figure 7: [Home Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php).
 
 **Description:**
 The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
@@ -273,7 +273,7 @@ The home page is responsible for presenting the website. It highlights the main 
 
 ![About Page](/static/interfaces/about.png)
 
-Figure 8: [About Page]().
+Figure 8: [About Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php).
 
 **Description:**
 The about page contains more detailed information about the website and its developer team.
@@ -282,7 +282,7 @@ The about page contains more detailed information about the website and its deve
 
 ![News Page](/static/interfaces/news.png)
 
-Figure 9: [News Page]().
+Figure 9: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php).
 
 **Description:**
 The news page is a way for users to keep up with latest news related to the website.
@@ -291,7 +291,7 @@ The news page is a way for users to keep up with latest news related to the webs
 
 ![Profile Page](/static/interfaces/profile.png)
 
-Figure 10: [Profile Page]().
+Figure 10: [Profile Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php).
 
 **Description:**
 The profile page presents the public information (about, activity, achievements) about an user in an organized way.
@@ -300,7 +300,7 @@ The profile page presents the public information (about, activity, achievements)
 
 ![Leaderboard](/static/interfaces/leaderboard.png)
 
-Figure 11: [Leaderboard Page]().
+Figure 11: [Leaderboard Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php).
 
 **Description:**
 The leaderboard shows the current top users and questions on the website.
@@ -309,7 +309,7 @@ The leaderboard shows the current top users and questions on the website.
 
 ![Question](/static/interfaces/question.png)
 
-Figure 12: [Question Page]().
+Figure 12: [Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)/[Question Page Admin/Moderator View](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php).
 
 **Description:**
 A question's page shows the information about a question:
@@ -325,7 +325,7 @@ A question's page shows the information about a question:
 
 ![Add/Edit Question](/static/interfaces/add_edit_question.png)
 
-Figure 13: [Add/Edit Question Page]().
+Figure 13: [Add/Edit Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php).
 
 **Description:**
 The add questions page is the page where the user inputs the question information (title, description, bounty and topics) in other for other users to reply.
@@ -334,7 +334,7 @@ The add questions page is the page where the user inputs the question informatio
 
 ![Search Results](/static/interfaces/search.png)
 
-Figure 14: [Search Results Page]().
+Figure 14: [Search Results Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions).
 
 **Description:**
 The search results page presents the users and questions that match a user's input on the website search bar. 
@@ -343,7 +343,7 @@ The search results page presents the users and questions that match a user's inp
 
 ![Administration](/static/interfaces/admin.png)
 
-Figure 15: [Administration]().
+Figure 15: [Administration](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
 **Description:**
 The administration page represents an area where an admin user can apply consult topic proposals, user reports and moderator reports.
