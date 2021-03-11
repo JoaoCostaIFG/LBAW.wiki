@@ -47,7 +47,7 @@ requirements, and restrictions of the project are also described in this section
 
 ### 1. Actors
 
-![Actors diagram](/static/actors_diagram.png)
+![Actors diagram](./static/actors_diagram.png)
 
 | Identifier    | Description                                                                                                                                     | Examples |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -70,11 +70,11 @@ actor alongside its priority for the end product.
 | ---------- | ---------------- | ---------- | ----------------------------------------------------------------------------------------- |
 | US01       | View questions   | **high**   | As a user, I want to be able to see all questions                                         |
 | US02       | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
-| US03       | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                    |
+| US03       | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                   |
 | US04       | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
 | US05       | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
 | US06       | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
-| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                   |
+| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
 
 #### Guest
 
@@ -85,26 +85,26 @@ actor alongside its priority for the end product.
 
 #### Authenticated
 
-| Identifier | Name                  | Priority   | Description                                                                                                      |
-| ---------- | --------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
-| US21       | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                   |
-| US22       | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                         |
-| US23       | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                 |
-| US24       | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                    |
-| US25       | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                     |
-| US26       | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                           |
-| US27       | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                           |
-| US28       | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                     |
-| US29       | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                         |
-| US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events |
-| US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created    |
-| US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                 |
+| Identifier | Name                  | Priority   | Description                                                                                                                                     |
+| ---------- | --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| US21       | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                                                  |
+| US22       | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                                                        |
+| US23       | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                                                |
+| US24       | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
+| US25       | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
+| US26       | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                                                          |
+| US27       | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
+| US28       | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
+| US29       | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
+| US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
+| US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
+| US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
 | US213      | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
-| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation              |
-| US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
-| US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
-| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                         |
-| US218      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones           |
+| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
+| US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                                                         |
+| US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
+| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
+| US218      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
 
 #### Author
 
@@ -128,14 +128,14 @@ actor alongside its priority for the end product.
 
 #### Administrator
 
-| Identifier | Name                           | Priority   | Description                                                              |
-| ---------- | ------------------------------ | ---------- | ------------------------------------------------------------------------ |
-| US51       | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users            |
-| US52       | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user             |
-| US53       | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals        |
-| US54       | Accept/decline topic proposals | **medium** | As an administrator, I want to be able to accept/decline topic proposals  |
-| US55       | Remove moderator status        | **low** | As an administrator, I want to be able to remove moderator status from an authenticated user if needed |
-| US56       | Add News                       | **low** | As an administrator, I want to be able to add news posts to the web site's news section |
+| Identifier | Name                           | Priority   | Description                                                                                            |
+| ---------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
+| US51       | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users                                 |
+| US52       | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user                                          |
+| US53       | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals                                     |
+| US54       | Accept/decline topic proposals | **medium** | As an administrator, I want to be able to accept/decline topic proposals                               |
+| US55       | Remove moderator status        | **low**    | As an administrator, I want to be able to remove moderator status from an authenticated user if needed |
+| US56       | Add News                       | **low**    | As an administrator, I want to be able to add news posts to the web site's news section                |
 
 ### 3. Supplementary Requirements
 
@@ -145,14 +145,14 @@ A business rule defines or constrains one aspect of the business, to assert busi
 
 | Identifier | Name                   | Description                                                                                                                                                                      |
 | ---------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BR01       | Question Ownership     | Only the user who posted a question can mark an answer as accepted                                                                                   |
+| BR01       | Question Ownership     | Only the user who posted a question can mark an answer as accepted                                                                                                               |
 | BR02       | Closing question       | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate                                       |
 | BR03       | Single accepted answer | A question can only have one accepted answer                                                                                                                                     |
 | BR04       | Account deletion       | When a user deletes its account, its questions, answers, and comments are still kept in the system and publicly available. Only his profile and personal information are deleted |
 | BR05       | Self voting            | A authenticated user cannot vote on its own questions, answers, or comments                                                                                                      |
 | BR06       | Self-moderation        | A moderator cannot perform moderation activities on its own questions.                                                                                                           |
-| BR07       | Single bounty          | A question can only have 1 bounty.                         |
-| BR08       | No reopening questions | Closed questions can't be re-opened.                    |
+| BR07       | Single bounty          | A question can only have 1 bounty.                                                                                                                                               |
+| BR08       | No reopening questions | Closed questions can't be re-opened.                                                                                                                                             |
 
 #### 3.2. Technical requirements
 
@@ -198,7 +198,7 @@ This artefact aims to prototype the user interfaces and show how they interact w
 
 **Segmentation fault** is a web application based on HTML5, JavaScript and CSS. The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
 
-![Interface Guidelines](/static/interface_guidelines.png)
+![Interface Guidelines](./static/interface_guidelines.png)
 
 1. Header Area
 2. Main Navigation Area
@@ -210,19 +210,19 @@ This artefact aims to prototype the user interfaces and show how they interact w
 Figure 1: Interface's guidelines.
 
 In this picture, we highlighted the common characteristics of all pages:
- - We implemented a responsive design.
- - The sidebar is collapsible so the user can focus on the page's content without the sidebar taking much of the space of the screen.
- - The page title is displayed on both the navigation bar and on the sidebar so the user can easily identify it.
- - The search bar is kept on the navigation bar for both the desktop and mobile screens. This makes it consistent and easier for the user to search on our website from any page.
- - The user can easily log in and sign up from the sidebar without the need to leave the current page. 
- - The current page is highlighted on the sidebar to make it stand out.
 
+- We implemented a responsive design.
+- The sidebar is collapsible so the user can focus on the page's content without the sidebar taking much of the space of the screen.
+- The page title is displayed on both the navigation bar and on the sidebar so the user can easily identify it.
+- The search bar is kept on the navigation bar for both the desktop and mobile screens. This makes it consistent and easier for the user to search on our website from any page.
+- The user can easily log in and sign up from the sidebar without the need to leave the current page.
+- The current page is highlighted on the sidebar to make it stand out.
 
 ### 2. Sitemap
 
 This is a visual representation of the relationship between the different pages of a website.
 
-![Sitemap](/static/sitemap.png)
+![Sitemap](./static/sitemap.png)
 
 Figure 2: Sitemap.
 
@@ -230,19 +230,19 @@ Figure 2: Sitemap.
 
 The wireflows were designed in [InVision](https://projects.invisionapp.com/freehand/document/bUAqJAeLm?).
 
-![Admin area Wireflow](/static/wireflows/navigation_options.png)
+![Admin area Wireflow](./static/wireflows/navigation_options.png)
 
 Figure 3: Wireflow for navigation within the website.
 
-![Authentication Wireflow](/static/wireflows/authentication_options.png)
+![Authentication Wireflow](./static/wireflows/authentication_options.png)
 
 Figure 4: Wireflow for authentication.
 
-![Admin area Wireflow](/static/wireflows/admin_options.png)
+![Admin area Wireflow](./static/wireflows/admin_options.png)
 
 Figure 5: Wireflow centered on the admin area.
 
-![User area Wireflow](/static/wireflows/user_options.png)
+![User area Wireflow](./static/wireflows/user_options.png)
 
 Figure 6: Wireflow centered on the user area.
 
@@ -251,35 +251,36 @@ Figure 6: Wireflow centered on the user area.
 > Screenshots, structured in subsections, including a reference, a description, and a URL to the working version.
 
 **Page inventary:**
-  - UI01: Home
-  - UI02: About
-  - UI03: News
-  - UI04: Profile
-  - UI05: Leaderboard
-  - UI06: Question
-  - UI07: Add Question
-  - UI09: Administration
+
+- UI01: Home
+- UI02: About
+- UI03: News
+- UI04: Profile
+- UI05: Leaderboard
+- UI06: Question
+- UI07: Add Question
+- UI09: Administration
 
 #### UI01: Home
 
 **Guest Vision:**
-![Home Page](/static/interfaces/home.png)
-![Home Page Mobile](/static/interfaces/home_mobile.png)
+![Home Page](./static/interfaces/home.png)
+![Home Page Mobile](./static/interfaces/home_mobile.png)
 
 **Administrator Vision:**
-![Home Page Mobile](/static/interfaces/home_auth.png)
-![Home Page Mobile](/static/interfaces/home_auth_mobile.png)
+![Home Page Mobile](./static/interfaces/home_auth.png)
+![Home Page Mobile](./static/interfaces/home_auth_mobile.png)
 
 Figure 7: [Home Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php).
 
 **Description:**
-The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account. 
+The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
 When the user is logged in, the login and sign-up buttons disappear. An authenticated user can see that he is authenticated and check his notifications. An administrator is able to see a link to the administration page.
 
 #### UI02: About
 
-![About Page](/static/interfaces/about.png)
-![About Page Mobile](/static/interfaces/about_mobile.png)
+![About Page](./static/interfaces/about.png)
+![About Page Mobile](./static/interfaces/about_mobile.png)
 
 Figure 8: [About Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php).
 
@@ -288,8 +289,8 @@ The about page contains more detailed information about the website and its deve
 
 #### UI03: News
 
-![News Page](/static/interfaces/news.png)
-![News Page](/static/interfaces/news_mobile.png)
+![News Page](./static/interfaces/news.png)
+![News Page](./static/interfaces/news_mobile.png)
 
 Figure 9: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php).
 
@@ -299,16 +300,16 @@ The news page is a way for users to keep up with the latest news related to the 
 #### UI04: Profile
 
 **Profile - About Tab**
-![Profile Page - About Tab](/static/interfaces/profile_about.png)
-![Profile Page - About Tab](/static/interfaces/profile_about_mobile.png)
+![Profile Page - About Tab](./static/interfaces/profile_about.png)
+![Profile Page - About Tab](./static/interfaces/profile_about_mobile.png)
 
 **Profile - Activity Tab**
-![Profile Page - Activity Tab](/static/interfaces/profile_activity.png)
-![Profile Page - Activity Tab](/static/interfaces/profile_activity_mobile.png)
+![Profile Page - Activity Tab](./static/interfaces/profile_activity.png)
+![Profile Page - Activity Tab](./static/interfaces/profile_activity_mobile.png)
 
 **Profile - Achievements Tab**
-![Profile Page - Achievements Tab](/static/interfaces/profile_achievements.png)
-![Profile Page - Achievements Tab](/static/interfaces/profile_achievements_mobile.png)
+![Profile Page - Achievements Tab](./static/interfaces/profile_achievements.png)
+![Profile Page - Achievements Tab](./static/interfaces/profile_achievements_mobile.png)
 
 Figure 10: [Profile Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php).
 
@@ -317,8 +318,8 @@ The profile page presents the public information (about, activity, achievements)
 
 #### UI05: Leaderboard
 
-![Leaderboard Page](/static/interfaces/leaderboard.png)
-![Leaderboard Page](/static/interfaces/leaderboard_mobile.png)
+![Leaderboard Page](./static/interfaces/leaderboard.png)
+![Leaderboard Page](./static/interfaces/leaderboard_mobile.png)
 
 Figure 11: [Leaderboard Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php).
 
@@ -328,29 +329,30 @@ The leaderboard shows the current top users and questions on the website.
 #### UI06: Question
 
 **Authenticated Vision:**
-![Question Page](/static/interfaces/question.png)
-![Question Page](/static/interfaces/question_mobile.png)
+![Question Page](./static/interfaces/question.png)
+![Question Page](./static/interfaces/question_mobile.png)
 
 **Administrator Vision:**
-![Question Page](/static/interfaces/question_admin.png)
-![Question Page](/static/interfaces/question_admin_mobile.png)
+![Question Page](./static/interfaces/question_admin.png)
+![Question Page](./static/interfaces/question_admin_mobile.png)
 
 Figure 12: [Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)/[Question Page Admin/Moderator View](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php).
 
 **Description:**
 A question's page shows the information about a question:
- - Title
- - Description
- - Topics
- - Bounty
- - Author
- - Replies
- - Comments
+
+- Title
+- Description
+- Topics
+- Bounty
+- Author
+- Replies
+- Comments
 
 #### UI07: Add/Edit Question
 
-![Add/Edit Question Page](/static/interfaces/add_edit_question.png)
-![Add/Edit Question Page](/static/interfaces/add_edit_question_mobile.png)
+![Add/Edit Question Page](./static/interfaces/add_edit_question.png)
+![Add/Edit Question Page](./static/interfaces/add_edit_question_mobile.png)
 
 Figure 13: [Add/Edit Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php).
 
@@ -359,21 +361,21 @@ The add questions page is the page where the user inputs the question informatio
 
 #### UI08: Search Results
 
-![Search Results Page - Questions Tab](/static/interfaces/search_questions.png)
-![Search Results Page - Questions Tab](/static/interfaces/search_questions_mobile.png)
+![Search Results Page - Questions Tab](./static/interfaces/search_questions.png)
+![Search Results Page - Questions Tab](./static/interfaces/search_questions_mobile.png)
 
-![Search Results Page - Users Tab](/static/interfaces/search_users.png)
-![Search Results Page - Users Tab](/static/interfaces/search_users_mobile.png)
+![Search Results Page - Users Tab](./static/interfaces/search_users.png)
+![Search Results Page - Users Tab](./static/interfaces/search_users_mobile.png)
 
 Figure 14: [Search Results Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions).
 
 **Description:**
-The search results page presents the users and questions that match a user's input on the website search bar. 
+The search results page presents the users and questions that match a user's input on the website search bar.
 
 #### UI09: Administration
 
-![Administration Page](/static/interfaces/administration.png)
-![Administration Page](/static/interfaces/administration_mobile.png)
+![Administration Page](./static/interfaces/administration.png)
+![Administration Page](./static/interfaces/administration_mobile.png)
 
 Figure 15: [Administration](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
