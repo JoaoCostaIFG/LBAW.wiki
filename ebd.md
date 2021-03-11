@@ -1,20 +1,14 @@
 # EBD: Database Specification Component
 
-> Project vision
+Assembling a community-driven database of knowledge by asking and answering questions.
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artefact goals.
+This component describes the artefacts that will support the storage and retrival of information described in the requirements specification. 
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram.
-
-### 2. Additional Business Rules
- 
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
-
+![UML conceptual data model](/static/UML.png)
 
 ---
 
