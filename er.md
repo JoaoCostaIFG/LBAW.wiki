@@ -386,8 +386,7 @@ The administration page represents an area where an admin user can apply consult
 
 Changes made to the first submission:
 
-1. Item 1
-1. ...
+- No changes were made since the first submission.
 
 ---
 
