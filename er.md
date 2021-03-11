@@ -23,10 +23,10 @@ and helpful users on top of the leaderboards.
 Users can also become moderators, which grants them permissions to: remove questions
 (marking them as duplicates or inappropriate), moderate users, and accept/reject
 edits suggested by users. A user becomes a moderator by acquiring a certain
-quantity of reputation, thus showing one's value as a community member. User's can
-also earn achievements for performing various taks/reaching certain milestones.
+quantity of reputation, thus showing one's value as a community member. Users can
+also earn achievements for performing various tasks/reaching certain milestones.
 On top of the moderator's privileges, administrators are also responsible for
-approving newly submitted topics, banning users and removing moderator's privileges
+approving newly submitted topics, banning users, and removing moderator's privileges
 from misbehaving users.
 
 Users are separated into groups with different permissions. **Moderators** have
@@ -70,7 +70,7 @@ actor alongside its priority for the end product.
 | ---------- | ---------------- | ---------- | ----------------------------------------------------------------------------------------- |
 | US01       | View questions   | **high**   | As a user, I want to be able to see all questions                                         |
 | US02       | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
-| US03       | Search           | **high**   | As a user, I want to be able to search for questions, users and topics                    |
+| US03       | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                    |
 | US04       | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
 | US05       | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
 | US06       | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
@@ -93,13 +93,13 @@ actor alongside its priority for the end product.
 | US24       | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                    |
 | US25       | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                     |
 | US26       | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                           |
-| US27       | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or to an answer                       |
+| US27       | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                           |
 | US28       | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                     |
 | US29       | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                         |
 | US210      | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events |
-| US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topid proposal so that a missing topic can be created    |
+| US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created    |
 | US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                 |
-| US213      | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive reputation for participating in question threads and getting my content upvoted |
+| US213      | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
 | US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation              |
 | US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                          |
 | US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                         |
@@ -130,22 +130,22 @@ actor alongside its priority for the end product.
 
 | Identifier | Name                           | Priority   | Description                                                              |
 | ---------- | ------------------------------ | ---------- | ------------------------------------------------------------------------ |
-| US51       | View reported users            | **high**   | As an administrator, I want to be see a list of reported users            |
+| US51       | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users            |
 | US52       | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user             |
 | US53       | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals        |
 | US54       | Accept/decline topic proposals | **medium** | As an administrator, I want to be able to accept/decline topic proposals  |
 | US55       | Remove moderator status        | **low** | As an administrator, I want to be able to remove moderator status from an authenticated user if needed |
-| US56       | Add News                       | **low** | As an administrator, I want to be able to add news posts to the website's news section |
+| US56       | Add News                       | **low** | As an administrator, I want to be able to add news posts to the web site's news section |
 
 ### 3. Supplementary Requirements
 
 #### 3.1. Business rules
 
-A business rule defines or constrains one aspect of the business, with the intention of asserting business structure or influencing business behavior.
+A business rule defines or constrains one aspect of the business, to assert business structure or influence business behavior.
 
 | Identifier | Name                   | Description                                                                                                                                                                      |
 | ---------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BR01       | Question Ownership     | Only the user who posted a question can mark an answer for that question as the correct answer                                                                                   |
+| BR01       | Question Ownership     | Only the user who posted a question can mark an answer as accepted                                                                                   |
 | BR02       | Closing question       | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate                                       |
 | BR03       | Single accepted answer | A question can only have one accepted answer                                                                                                                                     |
 | BR04       | Account deletion       | When a user deletes its account, its questions, answers, and comments are still kept in the system and publicly available. Only his profile and personal information are deleted |
@@ -174,7 +174,7 @@ Technical requirements are concerned with the technical aspects that the system 
 | TR12       | Delivery          | The product shall be delivered in a pre-configured Docker image                                                                                                    |
 
 Of these, the most important are: Accessibility (TR02), Usability (TR03), and Scalability (TR10).
-We should focus on these because the web app should be accessible to everyone in spite of any
+We should focus on these because the web app should be accessible to everyone despite any
 disabilities they might have. The web app will grow faster the more users we have,
 so we need to be able to keep up with the growth.
 
@@ -192,7 +192,7 @@ A restriction on the design limits the degree of freedom in the search for a sol
 
 Segmentation fault is a community for sharing knowledge online. People are encouraged to ask and answer questions, thus sharing what they know and leaving behind information to help others in the future.
 
-This artefact aims to prototype the user interfaces and show how they interact with each other. It provides an overview of the interface elements and features, the sitemap and wireflows of our project.
+This artefact aims to prototype the user interfaces and show how they interact with each other. It provides an overview of the interface elements and features, the sitemap, and wireflows of our project.
 
 ### 1. Interface and common features
 
@@ -202,19 +202,19 @@ This artefact aims to prototype the user interfaces and show how they interact w
 
 1. Header Area
 2. Main Navigation Area
-3. Navigation Elemnts - Sidebar, Navbar
+3. Navigation Elements - Sidebar, Navbar
 4. Search Elements - search box
 5. Main Content Area
 6. Footer Area
 
 Figure 1: Interface's guidelines.
 
-In this picture, we highlighted the common characteristics to all pages:
+In this picture, we highlighted the common characteristics of all pages:
  - We implemented a responsive design.
- - The sidebar is collapsible so the user is able to focus on the page's content without the sidebar taking much of the space of the screen.
- - The page title is displayed on both the navigation bar and on the sidebar so the user is able to easily identify it.
+ - The sidebar is collapsible so the user can focus on the page's content without the sidebar taking much of the space of the screen.
+ - The page title is displayed on both the navigation bar and on the sidebar so the user can easily identify it.
  - The search bar is kept on the navigation bar for both the desktop and mobile screens. This makes it consistent and easier for the user to search on our website from any page.
- - The user can easily login and sign up from the sidebar without the need to leave the current page. 
+ - The user can easily log in and sign up from the sidebar without the need to leave the current page. 
  - The current page is highlighted on the sidebar to make it stand out.
 
 
@@ -248,7 +248,7 @@ Figure 6: Wireflow centered on the user area.
 
 ### 4. Interfaces
 
-> Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
+> Screenshots, structured in subsections, including a reference, a description, and a URL to the working version.
 
 **Page inventary:**
   - UI01: Home
@@ -274,8 +274,7 @@ Figure 7: [Home Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php).
 
 **Description:**
 The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account. 
-When the user is logged in, the log in and sign up buttons disappear. An authenticated user can see what account is authenticated and
- notifications. An administrator can see a link to the administration page.
+When the user is logged in, the login and sign-up buttons disappear. An authenticated user can see that he is authenticated and check his notifications. An administrator is able to see a link to the administration page.
 
 #### UI02: About
 
@@ -295,7 +294,7 @@ The about page contains more detailed information about the website and its deve
 Figure 9: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php).
 
 **Description:**
-The news page is a way for users to keep up with latest news related to the website.
+The news page is a way for users to keep up with the latest news related to the website.
 
 #### UI04: Profile
 
@@ -314,7 +313,7 @@ The news page is a way for users to keep up with latest news related to the webs
 Figure 10: [Profile Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php).
 
 **Description:**
-The profile page presents the public information (about, activity, achievements) about an user in an organized way.
+The profile page presents the public information (about, activity, achievements) about a user in an organized way.
 
 #### UI05: Leaderboard
 
@@ -356,7 +355,7 @@ A question's page shows the information about a question:
 Figure 13: [Add/Edit Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php).
 
 **Description:**
-The add questions page is the page where the user inputs the question information (title, description, bounty and topics) in other for other users to reply.
+The add questions page is the page where the user inputs the question information (title, description, bounty, and topics) in other for other users to reply.
 
 #### UI08: Search Results
 
@@ -379,7 +378,7 @@ The search results page presents the users and questions that match a user's inp
 Figure 15: [Administration](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
 **Description:**
-The administration page represents an area where an admin user can apply consult topic proposals, user reports and moderator reports.
+The administration page represents an area where an admin user can apply consult topic proposals, user reports, and moderator reports.
 
 ---
 
@@ -392,7 +391,7 @@ Changes made to the first submission:
 
 ---
 
-GROUP2113, DD/MM/2021
+GROUP2113, 14/03/2021
 
 - Ana Inês Oliveira de Barros, up201806593@fe.up.pt (Editor)
 - João de Jesus Costa, up201806560@fe.up.pt
