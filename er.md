@@ -264,11 +264,15 @@ Figure 6: Wireflow centered on the user area.
 #### UI01: Home
 
 **Guest Vision:**
+
 ![Home Page](./static/interfaces/home.png)
+
 ![Home Page Mobile](./static/interfaces/home_mobile.png)
 
 **Administrator Vision:**
+
 ![Home Page Mobile](./static/interfaces/home_auth.png)
+
 ![Home Page Mobile](./static/interfaces/home_auth_mobile.png)
 
 Figure 7: [Home Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php).
@@ -280,6 +284,7 @@ When the user is logged in, the login and sign-up buttons disappear. An authenti
 #### UI02: About
 
 ![About Page](./static/interfaces/about.png)
+
 ![About Page Mobile](./static/interfaces/about_mobile.png)
 
 Figure 8: [About Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php).
@@ -290,6 +295,7 @@ The about page contains more detailed information about the website and its deve
 #### UI03: News
 
 ![News Page](./static/interfaces/news.png)
+
 ![News Page](./static/interfaces/news_mobile.png)
 
 Figure 9: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php).
@@ -300,15 +306,21 @@ The news page is a way for users to keep up with the latest news related to the 
 #### UI04: Profile
 
 **Profile - About Tab**
+
 ![Profile Page - About Tab](./static/interfaces/profile_about.png)
+
 ![Profile Page - About Tab](./static/interfaces/profile_about_mobile.png)
 
 **Profile - Activity Tab**
+
 ![Profile Page - Activity Tab](./static/interfaces/profile_activity.png)
+
 ![Profile Page - Activity Tab](./static/interfaces/profile_activity_mobile.png)
 
 **Profile - Achievements Tab**
+
 ![Profile Page - Achievements Tab](./static/interfaces/profile_achievements.png)
+
 ![Profile Page - Achievements Tab](./static/interfaces/profile_achievements_mobile.png)
 
 Figure 10: [Profile Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php).
@@ -319,6 +331,7 @@ The profile page presents the public information (about, activity, achievements)
 #### UI05: Leaderboard
 
 ![Leaderboard Page](./static/interfaces/leaderboard.png)
+
 ![Leaderboard Page](./static/interfaces/leaderboard_mobile.png)
 
 Figure 11: [Leaderboard Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php).
@@ -329,11 +342,15 @@ The leaderboard shows the current top users and questions on the website.
 #### UI06: Question
 
 **Authenticated Vision:**
+
 ![Question Page](./static/interfaces/question.png)
+
 ![Question Page](./static/interfaces/question_mobile.png)
 
 **Administrator Vision:**
+
 ![Question Page](./static/interfaces/question_admin.png)
+
 ![Question Page](./static/interfaces/question_admin_mobile.png)
 
 Figure 12: [Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)/[Question Page Admin/Moderator View](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php).
@@ -352,6 +369,7 @@ A question's page shows the information about a question:
 #### UI07: Add/Edit Question
 
 ![Add/Edit Question Page](./static/interfaces/add_edit_question.png)
+
 ![Add/Edit Question Page](./static/interfaces/add_edit_question_mobile.png)
 
 Figure 13: [Add/Edit Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php).
@@ -362,9 +380,11 @@ The add questions page is the page where the user inputs the question informatio
 #### UI08: Search Results
 
 ![Search Results Page - Questions Tab](./static/interfaces/search_questions.png)
+
 ![Search Results Page - Questions Tab](./static/interfaces/search_questions_mobile.png)
 
 ![Search Results Page - Users Tab](./static/interfaces/search_users.png)
+
 ![Search Results Page - Users Tab](./static/interfaces/search_users_mobile.png)
 
 Figure 14: [Search Results Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions).
@@ -375,6 +395,7 @@ The search results page presents the users and questions that match a user's inp
 #### UI09: Administration
 
 ![Administration Page](./static/interfaces/administration.png)
+
 ![Administration Page](./static/interfaces/administration_mobile.png)
 
 Figure 15: [Administration](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
