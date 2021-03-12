@@ -267,15 +267,22 @@ Figure 6: Wireflow centered on the user area.
 
 ![Home Page](./static/interfaces/home.png)
 
+Figure 7: [Home Page - Desktop Guest Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php)
+
 ![Home Page Mobile](./static/interfaces/home_mobile.png)
+
+Figure 8: [Home Page - Mobile Guest Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 **Administrator Vision:**
 
-![Home Page Mobile](./static/interfaces/home_auth.png)
+![Home Page](./static/interfaces/home_auth.png)
+
+Figure 9: [Home Page - Desktop Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home_auth.php)
 
 ![Home Page Mobile](./static/interfaces/home_auth_mobile.png)
 
-Figure 7: [Home Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php).
+Figure 10: [Home Page - Mobile Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home_auth.php)
+
 
 **Description:**
 The home page is responsible for presenting the website. It highlights the main features and invites the user to register an account.
@@ -285,9 +292,11 @@ When the user is logged in, the login and sign-up buttons disappear. An authenti
 
 ![About Page](./static/interfaces/about.png)
 
+Figure 11: [About Page - Desktop](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php)
+
 ![About Page Mobile](./static/interfaces/about_mobile.png)
 
-Figure 8: [About Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php).
+Figure 12: [About Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php)
 
 **Description:**
 The about page contains more detailed information about the website and its developer team.
@@ -296,9 +305,11 @@ The about page contains more detailed information about the website and its deve
 
 ![News Page](./static/interfaces/news.png)
 
-![News Page](./static/interfaces/news_mobile.png)
+Figure 13: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php)
 
-Figure 9: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php).
+![News Page Mobile](./static/interfaces/news_mobile.png)
+
+Figure 14: [News Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php)
 
 **Description:**
 The news page is a way for users to keep up with the latest news related to the website.
@@ -309,21 +320,31 @@ The news page is a way for users to keep up with the latest news related to the 
 
 ![Profile Page - About Tab](./static/interfaces/profile_about.png)
 
-![Profile Page - About Tab](./static/interfaces/profile_about_mobile.png)
+Figure 15: [Profile Page - Desktop About Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
+
+![Profile Page - About Tab Mobile](./static/interfaces/profile_about_mobile.png)
+
+Figure 16: [Profile Page - Mobile About Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
 **Profile - Activity Tab**
 
 ![Profile Page - Activity Tab](./static/interfaces/profile_activity.png)
 
-![Profile Page - Activity Tab](./static/interfaces/profile_activity_mobile.png)
+Figure 17: [Profile Page - Desktop Activity Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
+
+![Profile Page - Activity Tab Mobile](./static/interfaces/profile_activity_mobile.png)
+
+Figure 18: [Profile Page - Mobile Activity Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
 **Profile - Achievements Tab**
 
 ![Profile Page - Achievements Tab](./static/interfaces/profile_achievements.png)
 
-![Profile Page - Achievements Tab](./static/interfaces/profile_achievements_mobile.png)
+Figure 19: [Profile Page - Desktop Achievements Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
-Figure 10: [Profile Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php).
+![Profile Page - Achievements Tab Mobile](./static/interfaces/profile_achievements_mobile.png)
+
+Figure 20: [Profile Page - Desktop Achievements Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
 **Description:**
 The profile page presents the public information (about, activity, achievements) about a user in an organized way.
@@ -332,9 +353,11 @@ The profile page presents the public information (about, activity, achievements)
 
 ![Leaderboard Page](./static/interfaces/leaderboard.png)
 
-![Leaderboard Page](./static/interfaces/leaderboard_mobile.png)
+Figure 21: [Leaderboard Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php)
 
-Figure 11: [Leaderboard Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php).
+![Leaderboard Page Mobile](./static/interfaces/leaderboard_mobile.png)
+
+Figure 22: [Leaderboard Page Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php)
 
 **Description:**
 The leaderboard shows the current top users and questions on the website.
@@ -345,15 +368,21 @@ The leaderboard shows the current top users and questions on the website.
 
 ![Question Page](./static/interfaces/question.png)
 
-![Question Page](./static/interfaces/question_mobile.png)
+Figure 23: [Question Page - Desktop Authenticated Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)
+
+![Question Page Mobile](./static/interfaces/question_mobile.png)
+
+Figure 24: [Question Page - Mobile Authenticated Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)
 
 **Administrator Vision:**
 
 ![Question Page](./static/interfaces/question_admin.png)
 
-![Question Page](./static/interfaces/question_admin_mobile.png)
+Figure 25: [Question Page - Desktop Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php)
 
-Figure 12: [Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)/[Question Page Admin/Moderator View](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php).
+![Question Page Mobile](./static/interfaces/question_admin_mobile.png)
+
+Figure 26: [Question Page - Mobile Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php)
 
 **Description:**
 A question's page shows the information about a question:
@@ -370,9 +399,11 @@ A question's page shows the information about a question:
 
 ![Add/Edit Question Page](./static/interfaces/add_edit_question.png)
 
-![Add/Edit Question Page](./static/interfaces/add_edit_question_mobile.png)
+Figure 27: [Add/Edit Question Page - Desktop](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php)
 
-Figure 13: [Add/Edit Question Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php).
+![Add/Edit Question Page Mobile](./static/interfaces/add_edit_question_mobile.png)
+
+Figure 28: [Add/Edit Question Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php)
 
 **Description:**
 The add questions page is the page where the user inputs the question information (title, description, bounty, and topics) in other for other users to reply.
@@ -381,13 +412,19 @@ The add questions page is the page where the user inputs the question informatio
 
 ![Search Results Page - Questions Tab](./static/interfaces/search_questions.png)
 
-![Search Results Page - Questions Tab](./static/interfaces/search_questions_mobile.png)
+Figure 29: [Search Results Page - Desktop Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions)
+
+![Search Results Page - Questions Tab Mobile](./static/interfaces/search_questions_mobile.png)
+
+Figure 30: [Search Results Page - Mobile Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions)
 
 ![Search Results Page - Users Tab](./static/interfaces/search_users.png)
 
-![Search Results Page - Users Tab](./static/interfaces/search_users_mobile.png)
+Figure 31: [Search Results Page - Desktop Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#users)
 
-Figure 14: [Search Results Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions).
+![Search Results Page - Users Tab Mobile](./static/interfaces/search_users_mobile.png)
+
+Figure 32: [Search Results Page - Mobile Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#users)
 
 **Description:**
 The search results page presents the users and questions that match a user's input on the website search bar.
@@ -396,9 +433,11 @@ The search results page presents the users and questions that match a user's inp
 
 ![Administration Page](./static/interfaces/administration.png)
 
-![Administration Page](./static/interfaces/administration_mobile.png)
+Figure 33: [Administration Page - Desktop](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
-Figure 15: [Administration](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
+![Administration Page Mobile](./static/interfaces/administration_mobile.png)
+
+Figure 34: [Administration Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
 **Description:**
 The administration page represents an area where an admin user can apply consult topic proposals, user reports, and moderator reports.
