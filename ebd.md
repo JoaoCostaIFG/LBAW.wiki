@@ -28,7 +28,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R02                | Ban(__idUser__ -> User, idAdmin -> Administrator, date **NN DF** Today, reason)                                                                                   |
 | R03                | Moderator(__idUser__ -> User)                                                                                                                                     |
 | R04                | Administrator(__idModerator__ -> Moderator)                                                                                                                       |
-| R05                | News(__id__, idAdmin->Administrator, title **NN**, body)                                                                                                          |
+| R05                | News(__id__, idAdmin->Administrator, title **NN**, body, date **NN DF** Today)                                                                                                          |
 | R06                | TopicProposal(__id__, idUser->User, idAdmin->Administrator, topicName **NN**, date **NN DF** Today, reason, accepted **NN DD** 0 **CK** accepted=1 OR accepted=0) |
 | R07                | Achievement(__id__, title **NN UK**, body **NN**)                                                                                                                    |
 | R08                | Achieved(__idUser__ -> User, __idAchievement__ -> Achievement, date **NN DF** Today)                                                                              |
@@ -38,7 +38,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R12                | Answer(__idPost__ -> Post, idQuestion->Question)             |
 | R13                | Comment(__idPost__ -> Post, idQuestion->Question, idAnswer->Answer **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)                                                                                                                 |
 | R14                | Question(__idPost__ -> Post, acceptedAnswer->Answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0            |
-| R15                | Topic(__id__, name **NN**)                                                                                                                                        |
+| R15                | Topic(__id__, name **NN UK**)                                                                                                                                        |
 | R16                | TopicQuestion(__idTopic__->Topic, __idQuestion__->Question)                                                                                                       |
 | R17                | Report(__idPost__->Post, __idUser__->User, date **NN DF** Today, reason)                                                                                          |
 | R18                | Notification(__id__, date **NN DF** Today, text, idUser->User)                                                                                                            |
@@ -168,7 +168,8 @@ The goal of this artefact is to present the relational schema obtained from the 
 | **Functional Dependencies:** |                                                  |
 | FD1401                       | idPost → {acceptedAnswer, title, bounty, closed} |
 | FD1402                       | title → {idPost}                                 |
-| **NORMAL FORM**              | BCNF                                             |
+| FD1403                       | acceptedAnswer → {idPost}                        |
+| **NORMAL FORM**              | 2NF                                              |
 
 
 | **TABLE R15**                | Topic       |
