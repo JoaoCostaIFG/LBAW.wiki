@@ -174,22 +174,23 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 | **TABLE R15**                | Topic       |
 |------------------------------|-------------|
-| **Keys**                     | { id }      | 
+| **Keys**                     | { id, name }| 
 | **Functional Dependencies:** |             |
 | FD1501                       | id → {name} |
+| FD1502                       | name → {id} |
 | **NORMAL FORM**              | BCNF        |
 
 
-| **TABLE R16**                | TopicQuestion            |
-|------------------------------|--------------------------|
-| **Keys**                     | { {idTopic, idQuestion } | 
-| **Functional Dependencies:** |           ---            |
-| **NORMAL FORM**              | BCNF                     |
+| **TABLE R16**                | TopicQuestion             |
+|------------------------------|---------------------------|
+| **Keys**                     | { {idTopic, idQuestion} } | 
+| **Functional Dependencies:** |           ---             |
+| **NORMAL FORM**              | BCNF                      |
 
 
 | **TABLE R17**                | Report                          |
 |------------------------------|---------------------------------|
-| **Keys**                     | { {idPost, idUser} }             | 
+| **Keys**                     | { {idPost, idUser} }            | 
 | **Functional Dependencies:** |                                 | 
 | FD1701                       | idPost, idUser → {date, reason} |
 | **NORMAL FORM**              | BCNF                            |
