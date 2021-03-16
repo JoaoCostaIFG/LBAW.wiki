@@ -41,7 +41,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R15                | Topic(__id__, name **NN**)                                                                                                                                        |
 | R16                | TopicQuestion(__idTopic__->Topic, __idQuestion__->Question)                                                                                                       |
 | R17                | Report(__idPost__->Post, __idUser__->User, date **NN DF** Today, reason)                                                                                          |
-| R18                | Notification(date **NN DF** Today, text, idUser->User)                                                                                                            |
+| R18                | Notification(__id__, date **NN DF** Today, text, idUser->User)                                                                                                            |
 | R19                | NotificationAchievement(__idNotification__->Notification, idAchievement->Achievement)                                                                             |
 | R20                | NotificationPost(__idNotification__->Notification, idPost->Post)                                                                                                  |
 
