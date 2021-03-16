@@ -188,7 +188,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 | **TABLE R17**                | Report                          |
 |------------------------------|---------------------------------|
-| **Keys**                     | { {idPost, idUse} }             | 
+| **Keys**                     | { {idPost, idUser} }             | 
 | **Functional Dependencies:** |                                 | 
 | FD1701                       | idPost, idUser → {date, reason} |
 | **NORMAL FORM**              | BCNF                            |
