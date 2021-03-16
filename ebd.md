@@ -15,41 +15,57 @@ This component describes the artefacts that will support the storage and retriva
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artefact goals.
+The goal of this artefact is to present the relational schema obtained from the UML along with the SQL code.
 
 ### 1. Relational Schema
 
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:  
 
-| Relation reference | Relation Compact Notation                        |
-| ------------------ | ------------------------------------------------ |
-| R01                | Table1(__id__, attribute NN)                     |
-| R02                | Table2(__id__, attribute → Table1 NN)            |
-| R03                | Table3(__id1__, id2 → Table2, attribute UK NN)   |
-| R04                | Table4((__id1__, __id2__) → Table3, id3, attribute CK attribute > 0) |
+| Relation reference | Relation Compact Notation                                                                                                                                         |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| R01                | User(__id__, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                           |
+| R02                | Ban(__idUser__ -> User, idAdmin -> Administrator, date **NN DF** Today, reason)                                                                                   |
+| R03                | Moderator(__idUser__ -> User)                                                                                                                                     |
+| R04                | Administrator(__idModerator__ -> Moderator)                                                                                                                       |
+| R05                | News(__id__, idAdmin->Administrator, title **NN**, body)                                                                                                          |
+| R06                | TopicProposal(__id__, idUser->User, idAdmin->Administrator, topicName **NN**, date **NN DF** Today, reason, accepted **NN DD** 0 **CK** accepted=1 OR accepted=0) |
+| R07                | Achievement(__id__, title **NN**, body **NN**)                                                                                                                    |
+| R08                | Achieved(__idUser__ -> User, __idAchievement__ -> Achievement, date **NN DF** Today)                                                                              |
+| R09                | Post(__id__, idOwner->User, body **NN**, /score **NN DF** 0, date **DF** Today)                                                                                   |
+| R10                | Vote(__idPost__->Post, __idUser__->User, value **CK** value=1 OR value=-1)                                                                                        |
+| R11                | EditProposal(__id__, idPost->Post **NN**, idUser->User **NN**, idModerator->Moderator, body **NN**, accepted **NN DF** 0 **CK** accepted=1 OR accepted=0)         |
+| R12                | Answer(__idPost__ -> Post, idQuestion->Question, idAnswer->Answer **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)             |
+| R13                | Comment(__idPost__ -> Post, idQuestion->Question)                                                                                                                 |
+| R14                | Question(__idPost__ -> Post, acceptedAnswer->Answer, title **NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0            |
+| R15                | Topic(__id__, name **NN**)                                                                                                                                        |
+| R16                | TopicQuestion(__idTopic__->Topic, __idQuestion__->Question)                                                                                                       |
+| R17                | Report(__idPost__->Post, __idUser__->User, date **NN DF** Today, reason)                                                                                          |
+| R18                | Notification(date **NN DF** Today, text, idUser->User)                                                                                                            |
+| R19                | NotificationAchievement(__idNotification__->Notification, idAchievement->Achievement)                                                                             |
+| R20                | NotificationPost(__idNotification__->Notification, idPost->Post)                                                                                                  |
 
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:  
 
 | Domain Name | Domain Specification           |
-| ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
+|-------------|--------------------------------|
+| Today       | DATE DEFAULT CURRENT_DATE      |
 | Priority    | ENUM ('High', 'Medium', 'Low') |
 
 ### 3. Schema validation
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | User               |
-| --------------  | ---                |
-| **Keys**        | { id }, { email }  |
-| **Functional Dependencies:** |       |
-| FD0101          | id → {email, name} |
-| FD0102          | email → {id, name} |
-| ...             | ...                |
-| **NORMAL FORM** | BCNF               |
+| **TABLE R01**                | User               |
+|------------------------------|--------------------|
+| **Keys**                     | { id }, { email }  |
+| **Functional Dependencies:** |                    |
+| FD0101                       | id → {email, name} |
+| FD0102                       | email → {id, name} |
+| ...                          | ...                |
+| **NORMAL FORM**              | BCNF               |
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.  
@@ -87,20 +103,20 @@ This component describes the artefacts that will support the storage and retriva
 > Most important queries (SELECT) and their frequency.  
 
 | **Query**       | SELECT01                               |
-| ---             | ---                                    |
+|-----------------|----------------------------------------|
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
-| `SQL code`                                              ||
+| `SQL code`      |                                        |
 
 #### 1.3. Frequent Updates
 
 > Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
 
 | **Query**       | UPDATE01                               |
-| ---             | ---                                    |
+|-----------------|----------------------------------------|
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
-| `SQL code`                                              ||
+| `SQL code`      |                                        |
 
 ### 2. Proposed Indices
 
@@ -109,7 +125,7 @@ This component describes the artefacts that will support the storage and retriva
 > Indices proposed to improve performance of the identified queries.  
 
 | **Index**           | IDX01                                  |
-| ---                 | ---                                    |
+|---------------------|----------------------------------------|
 | **Related queries** | SELECT01, ...                          |
 | **Relation**        | Relation where the index is applied    |
 | **Attribute**       | Attribute where the index is applied   |
@@ -117,40 +133,40 @@ This component describes the artefacts that will support the storage and retriva
 | **Cardinality**     | Attribute cardinality: low/medium/high |
 | **Clustering**      | Clustering of the index                |
 | **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| `SQL code`          |                                        |
  
 #### 2.2. Full-text Search Indices 
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
 
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Related queries** | SELECT01, ...                          |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| **Index**           | IDX01                                |
+|---------------------|--------------------------------------|
+| **Related queries** | SELECT01, ...                        |
+| **Relation**        | Relation where the index is applied  |
+| **Attribute**       | Attribute where the index is applied |
+| **Type**            | B-tree, Hash, GiST or GIN            |
+| **Clustering**      | Clustering of the index              |
+| **Justification**   | Justification for the proposed index |
+| `SQL code`          |                                      |
 
 ### 3. Triggers
  
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
-| **Trigger**      | TRIGGER01                              |
-| ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
-| `SQL code`                                             ||
+| **Trigger**     | TRIGGER01                                                               |
+|-----------------|-------------------------------------------------------------------------|
+| **Description** | Trigger description, including reference to the business rules involved |
+| `SQL code`      |                                                                         |
 
 ### 4. Transactions
  
 > Transactions needed to assure the integrity of the data.  
 
-| SQL Reference   | Transaction Name                    |
-| --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code`                                   ||
+| SQL Reference       | Transaction Name                    |
+|---------------------|-------------------------------------|
+| Justification       | Justification for the transaction.  |
+| Isolation level     | Isolation level of the transaction. |
+| `Complete SQL Code` |                                     |
 
 ### 5. Complete SQL Code
  
