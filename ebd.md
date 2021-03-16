@@ -15,7 +15,7 @@ This component describes the artefacts that will support the storage and retriva
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artefact goals.
+The goal of this artefact is to present the relational schema obtained from the UML along with the SQL code.
 
 ### 1. Relational Schema
 
