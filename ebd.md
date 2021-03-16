@@ -35,8 +35,8 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R09                | Post(__id__, idOwner->User, body **NN**, /score **NN DF** 0, date **DF** Today)                                                                                   |
 | R10                | Vote(__idPost__->Post, __idUser__->User, value **CK** value=1 OR value=-1)                                                                                        |
 | R11                | EditProposal(__id__, idPost->Post **NN**, idUser->User **NN**, idModerator->Moderator, body **NN**, accepted **NN DF** 0 **CK** accepted=1 OR accepted=0)         |
-| R12                | Answer(__idPost__ -> Post, idQuestion->Question, idAnswer->Answer **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)             |
-| R13                | Comment(__idPost__ -> Post, idQuestion->Question)                                                                                                                 |
+| R12                | Answer(__idPost__ -> Post, idQuestion->Question)             |
+| R13                | Comment(__idPost__ -> Post, idQuestion->Question, idAnswer->Answer **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)                                                                                                                 |
 | R14                | Question(__idPost__ -> Post, acceptedAnswer->Answer, title **NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0            |
 | R15                | Topic(__id__, name **NN**)                                                                                                                                        |
 | R16                | TopicQuestion(__idTopic__->Topic, __idQuestion__->Question)                                                                                                       |
