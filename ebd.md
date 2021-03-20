@@ -45,6 +45,8 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R20                | NotificationPost(**id** -> Notification, id_post -> Post **NN**)                                                                                             |
 
 
+#### 1.1 Generalisation Mapping
+
 The E/R style was chosen to map Users, Moderators and Admins. It was chosen because it allows hierarchization in a direct way. Ex: A moderator reviewing a
 topic proposal can either be a moderator or an administrator, and this type of schema allows for a direct and effiecent query.  
 
