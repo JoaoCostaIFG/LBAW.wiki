@@ -44,6 +44,14 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R19                | NotificationAchievement(**id** -> Notification, id_achievement -> Achievement **NN**)                                                                        |
 | R20                | NotificationPost(**id** -> Notification, id_post -> Post **NN**)                                                                                             |
 
+
+The E/R style was chosen to map Users, Moderators and Admins. It was chosen because it allows hierarchization in a direct way. Ex: A moderator reviewing a
+topic proposal can either be a moderator or an administrator, and this type of schema allows for a direct and effiecent query.  
+
+The E/R style was also chosen to map Post, Quesiton, Answer and Comment, since this generalization is overlapping and has a decent number of subclasses.  
+
+Lastly, the E/R method was used aswell when mapping the Notification hierarchy because it is overlapping.
+
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:
