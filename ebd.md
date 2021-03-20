@@ -246,13 +246,38 @@ DROP TABLE IF EXISTS Bans;
 CREATE TABLE Bans (
     idUser INTEGER,
     idAdmin INTEGER,
-    name text NOT NULL,
+    date timestamp NOT NULL DEFAULT Today,
     reason text,
     PRIMARY KEY (idUser, idAdmin),
     FOREIGN KEY(idUser)
         REFERENCES Users(id),
     FOREIGN KEY(idAdmin)
         REFERENCES Administrators(id),
+);
+
+DROP TABLE IF EXISTS Moderators;
+CREATE TABLE Moderators (
+    idUser INTEGER PRIMARY KEY,
+    FOREIGN KEY(idUser)
+        REFERENCES Users(id),
+);
+
+DROP TABLE IF EXISTS Administrators;
+CREATE TABLE Administrators (
+    idModerator INTEGER PRIMARY KEY,
+    FOREIGN KEY(idModerator)
+        REFERENCES Moderators(idUser),
+);
+
+DROP TABLE IF EXISTS News;
+CREATE TABLE News (
+    id INTEGER PRIMARY KEY,
+    idAdmin INTEGER,
+    title text NOT NULL,
+    body text,
+    date timestamp NOT NULL DEFAULT Today,
+    FOREIGN KEY(idAdmin)
+        REFERENCES Administrators(idModerator),
 );
 ```
 
