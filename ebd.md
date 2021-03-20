@@ -21,28 +21,28 @@ The goal of this artefact is to present the relational schema obtained from the 
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                                                                                                                                            |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | Users(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                             |
-| R02                | Bans(**idUser** -> Users, **idAdmin** -> Administrators, date **NN DF** Today, reason)                                                                               |
-| R03                | Moderators(**idUser** -> Users)                                                                                                                                      |
-| R04                | Administrators(**idModerator** -> Moderators)                                                                                                                        |
-| R05                | News(**id**, idAdmin->Administrators, title **NN**, body, date **NN DF** Today)                                                                                      |
-| R06                | TopicProposals(**id**, idUser->Users, idAdmin->Administrators, topicName **NN**, date **NN DF** Today, reason, accepted **NN DD** 0 **CK** accepted=1 OR accepted=0) |
-| R07                | Achievements(**id**, title **NN UK**, body **NN**)                                                                                                                   |
-| R08                | Achieved(**idUser** -> Users, **idAchievement** -> Achievements, date **NN DF** Today)                                                                               |
-| R09                | Posts(**id**, idOwner->Users, body **NN**, /score **NN DF** 0, date **DF** Today)                                                                                    |
-| R10                | Votes(**idPost**->Posts, **idUser**->Users, value **CK** value=1 OR value=-1)                                                                                        |
-| R11                | EditProposals(**id**, idPost->Posts **NN**, idUser->Users **NN**, idModerator->Moderators, body **NN**, accepted **NN DF** 0 **CK** accepted=1 OR accepted=0)        |
-| R12                | Answers(**idPost** -> Posts, idQuestion->Questions)                                                                                                                  |
-| R13                | Comments(**idPost** -> Posts, idQuestion->Questions, idAnswer->Answers **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)           |
-| R14                | Questions(**idPost** -> Posts, acceptedAnswer->Answers, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0         |
-| R15                | Topics(**id**, name **NN UK**)                                                                                                                                       |
-| R16                | TopicQuestions(**idTopic**->Topics, **idQuestion**->Questions)                                                                                                       |
-| R17                | Reports(**idPost**->Posts, **idUser**->Users, date **NN DF** Today, reason)                                                                                          |
-| R18                | Notifications(**id**, date **NN DF** Today, text, idUser->Users)                                                                                                     |
-| R19                | NotificationAchievements(**idNotification**->Notifications, idAchievement->Achievements)                                                                             |
-| R20                | NotificationPosts(**idNotification**->Notifications, idPost->Posts)                                                                                                  |
+| Relation reference | Relation Compact Notation                                                                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R01                | User(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                               |
+| R02                | Ban(**idUser** -> User, **idAdmin** -> Administrator, date **NN DF** Today, reason)                                                                                   |
+| R03                | Moderator(**idUser** -> User)                                                                                                                                         |
+| R04                | Administrator(**idModerator** -> Moderator)                                                                                                                           |
+| R05                | News(**id**, idAdmin -> Administrator, title **NN**, body, date **NN DF** Today)                                                                                      |
+| R06                | TopicProposal(**id**, idUser -> User, idAdmin -> Administrator, topicName **NN**, date **NN DF** Today, reason, accepted **NN DD** 0 **CK** accepted=1 OR accepted=0) |
+| R07                | Achievement(**id**, title **NN UK**, body **NN**)                                                                                                                     |
+| R08                | Achieved(**idUser** -> User, **idAchievement** -> Achievement, date **NN DF** Today)                                                                                  |
+| R09                | Post(**id**, idOwner -> User, body **NN**, /score **NN DF** 0, date **DF** Today)                                                                                     |
+| R10                | Vote(**idPost** -> Post, **idUser** -> User, value **CK** value=1 OR value=-1)                                                                                        |
+| R11                | EditProposal(**id**, idPost -> Post **NN**, idUser -> User **NN**, idModerator -> Moderator, body **NN**, accepted **NN DF** 0 **CK** accepted=1 OR accepted=0)       |
+| R12                | Answer(**idPost** -> Post, **idQuestion** -> Question)                                                                                                                |
+| R13                | Comment(**idPost** -> Post, idQuestion -> Question, idAnswer -> Answer **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)            |
+| R14                | Question(**idPost** -> Post, acceptedAnswer -> Answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0           |
+| R15                | Topic(**id**, name **NN UK**)                                                                                                                                         |
+| R16                | TopicQuestion(**idTopic** -> Topic, **idQuestion** -> Question)                                                                                                       |
+| R17                | Report(**idPost** -> Post, **idUser** -> User, date **NN DF** Today, reason)                                                                                          |
+| R18                | Notification(**id**, date **NN DF** Today, text, idUser -> User)                                                                                                      |
+| R19                | NotificationAchievement(**idNotification** -> Notification, **idAchievement** -> Achievement)                                                                         |
+| R20                | NotificationPost(**idNotification** -> Notification, **idPost** -> Post)                                                                                              |
 
 ### 2. Domains
 
