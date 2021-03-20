@@ -38,11 +38,11 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R13                | comment(**id** -> post, id_question -> question, id_answer -> answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL) |
 | R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                    |
 | R15                | topic(**id**, name **NN UK**)                                                                                                                                |
-| R16                | TopicQuestion(**id_topic** -> Topic, **id_question** -> Question)                                                                                            |
-| R17                | Report(**id_post** -> Post, **reporter** -> User, date **NN DF** Today, reason)                                                                              |
-| R18                | Notification(**id**, date **NN DF** Today, title **NN**, body, recipient -> User **NN**)                                                                     |
-| R19                | NotificationAchievement(**id** -> Notification, id_achievement -> Achievement **NN**)                                                                        |
-| R20                | NotificationPost(**id** -> Notification, id_post -> Post **NN**)                                                                                             |
+| R16                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                            |
+| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today, reason)                                                                              |
+| R18                | notification(**id**, date **NN DF** Today, title **NN**, body, recipient -> user **NN**)                                                                     |
+| R19                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                        |
+| R20                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                             |
 
 
 #### 1.1 Generalisation Mapping
