@@ -40,7 +40,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R15                | Topic(**id**, name **NN UK**)                                                                                                                                         |
 | R16                | TopicQuestion(**id_topic** -> Topic, **id_question** -> Question)                                                                                                     |
 | R17                | Report(**id_post** -> Post, **reporter** -> User, date **NN DF** Today, reason)                                                                                        |
-| R18                | Notification(**id**, date **NN DF** Today, text, id_user -> User)                                                                                                     |
+| R18                | Notification(**id**, date **NN DF** Today, title **NN**, body, recipient -> User **NN**)                                                                                                     |
 | R19                | NotificationAchievement(**id** -> Notification, id_achievement -> Achievement **NN**)                                                                                 |
 | R20                | NotificationPost(**id** -> Notification, id_post -> Post **NN**)                                                                                                      |
 
