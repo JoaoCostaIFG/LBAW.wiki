@@ -212,6 +212,8 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.
 
+The schema is in the Boyce–Codd Normal Form (BCNF) because all its relations are also in the BCNF.
+
 **Justification of the BCNF:**
 
 ### 4. SQL Code
