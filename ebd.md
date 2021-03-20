@@ -21,28 +21,28 @@ The goal of this artefact is to present the relational schema obtained from the 
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                                                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
-| R02                | moderator(**id** -> user)                                                                                                                                    |
-| R03                | administrator(**id** -> moderator)                                                                                                                           |
-| R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today, reason)                                                                        |
-| R05                | news(**id**, author -> administrator **NN**, title **NN**, body, date **NN DF** Today)                                                                       |
-| R06                | topic_proposal(**id**, id_user -> user **NN** , id_admin -> administrator, topic_name **NN**, date **NN DF** Today, reason, accepted **NN DF** false)         |
-| R07                | achievement(**id**, title **NN UK**, body **NN**)                                                                                                            |
-| R08                | achieved(**id_user** -> User, **id_achievement** -> achievement, date **NN DF** Today)                                                                       |
-| R09                | post(**id**, id_owner -> user **NN**, body **NN**, /score **NN DF** 0, date **NN DF** Today)                                                                 |
-| R10                | vote(**id_post** -> post, **id_user** -> user, value **CK** value=1 OR value=-1)                                                                             |
-| R11                | edit_proposal(**id**, id_post -> post **NN**, id_user -> user **NN**, id_moderator -> moderator, body **NN**, accepted **NN DF** false)                       |
-| R12                | answer(**id** -> post, id_question -> question **NN**)                                                                                                       |
-| R13                | comment(**id** -> post, id_question -> question, id_answer -> answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL) |
-| R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                    |
-| R15                | topic(**id**, name **NN UK**)                                                                                                                                |
-| R16                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                            |
-| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today, reason)                                                                              |
-| R18                | notification(**id**, date **NN DF** Today, title **NN**, body, recipient -> user **NN**)                                                                     |
-| R19                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                        |
-| R20                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                             |
+| Relation reference | Relation Compact Notation                                                                                                                                                  |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                                    |
+| R02                | moderator(**id** -> user)                                                                                                                                                  |
+| R03                | administrator(**id** -> moderator)                                                                                                                                         |
+| R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
+| R05                | news(**id**, author -> administrator **NN**, title **NN**, body, date **NN DF** Today **CK** date <= today)                                                                |
+| R06                | topic_proposal(**id**, id_user -> user **NN** , id_admin -> administrator, topic_name **NN**, date **NN DF** Today **CK** date <= today, reason, accepted **NN DF** false) |
+| R07                | achievement(**id**, title **NN UK**, body **NN**)                                                                                                                          |
+| R08                | achieved(**id_user** -> User, **id_achievement** -> achievement, date **NN DF** Today **CK** date <= today)                                                                                     |
+| R09                | post(**id**, id_owner -> user **NN**, body **NN**, /score **NN DF** 0, date **NN DF** Today **CK** date <= today)                                                                               |
+| R10                | vote(**id_post** -> post, **id_user** -> user, value **CK** value=1 OR value=-1)                                                                                           |
+| R11                | edit_proposal(**id**, id_post -> post **NN**, id_user -> user **NN**, id_moderator -> moderator, body **NN**, accepted **NN DF** false)                                    |
+| R12                | answer(**id** -> post, id_question -> question **NN**)                                                                                                                     |
+| R13                | comment(**id** -> post, id_question -> question, id_answer -> answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL)               |
+| R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                                  |
+| R15                | topic(**id**, name **NN UK**)                                                                                                                                              |
+| R16                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                                         |
+| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason)                                                                                            |
+| R18                | notification(**id**, date **NN DF** Today **CK** date <= today, title **NN**, body, recipient -> user **NN**)                                                                                   |
+| R19                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                                     |
+| R20                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                                          |
 
 
 #### 1.1 Generalisation Mapping
@@ -59,7 +59,7 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 > The specification of additional domains can also be made in a compact form, using the notation:
 
 | Domain Name | Domain Specification               |
-| ----------- | ---------------------------------- |
+|-------------|------------------------------------|
 | Today       | DATE NOT NULL DEFAULT CURRENT_DATE |
 
 ### 3. Schema validation
@@ -68,7 +68,7 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 
 
 | **TABLE R01**                | user                                                     |
-| ---------------------------- | -------------------------------------------------------- |
+|------------------------------|----------------------------------------------------------|
 | **Keys**                     | { id }, { email }, { username }                          |
 | **Functional Dependencies:** |                                                          |
 | FD0101                       | id → {email, name, password, about, picture, reputation} |
@@ -76,138 +76,138 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 | FD0103                       | username → {id}                                          |
 | **NORMAL FORM**              | BCNF                                                     |
 
-| **TABLE R02**                | moderator  |
-| ---------------------------- | ---------- |
-| **Keys**                     |  { id }    |
-| **Functional Dependencies:** | ---        |
-| **NORMAL FORM**              | BCNF       |
+| **TABLE R02**                | moderator |
+|------------------------------|-----------|
+| **Keys**                     | { id }    |
+| **Functional Dependencies:** | ---       |
+| **NORMAL FORM**              | BCNF      |
 
-| **TABLE R03**                | administrator   |
-| ---------------------------- | --------------- |
-| **Keys**                     | { id }          |
-| **Functional Dependencies:** |  ---            |
-| **NORMAL FORM**              | BCNF            |
+| **TABLE R03**                | administrator |
+|------------------------------|---------------|
+| **Keys**                     | { id }        |
+| **Functional Dependencies:** | ---           |
+| **NORMAL FORM**              | BCNF          |
 
-| **TABLE R04**                | ban                              |
-| ---------------------------- | -------------------------------- |
-| **Keys**                     | { id_user }                       |
-| **Functional Dependencies:** |                                  |
+| **TABLE R04**                | ban                                |
+|------------------------------|------------------------------------|
+| **Keys**                     | { id_user }                        |
+| **Functional Dependencies:** |                                    |
 | FD0401                       | id_user → {id_admin, date, reason} |
+| **NORMAL FORM**              | BCNF                               |
+
+| **TABLE R05**                | news                             |
+|------------------------------|----------------------------------|
+| **Keys**                     | { id }                           |
+| **Functional Dependencies:** |                                  |
+| FD0501                       | id → {author, title, body, date} |
 | **NORMAL FORM**              | BCNF                             |
 
-| **TABLE R05**                | news                        |
-| ---------------------------- | --------------------------- |
-| **Keys**                     | { id }                      |
-| **Functional Dependencies:** |                             |
-| FD0501                       | id → {author, title, body, date} |
-| **NORMAL FORM**              | BCNF                        |
-
-| **TABLE R06**                | topic_proposal                                             |
-| ---------------------------- | --------------------------------------------------------- |
-| **Keys**                     | { id }                                                    |
-| **Functional Dependencies:** |                                                           |
+| **TABLE R06**                | topic_proposal                                               |
+|------------------------------|--------------------------------------------------------------|
+| **Keys**                     | { id }                                                       |
+| **Functional Dependencies:** |                                                              |
 | FD0601                       | id → {id_user, id_admin, topic_name, date, reason, accepted} |
-| **NORMAL FORM**              | BCNF                                                      |
+| **NORMAL FORM**              | BCNF                                                         |
 
 | **TABLE R07**                | achievement        |
-| ---------------------------- | ------------------ |
-| **Keys**                     | { id, title }             |
+|------------------------------|--------------------|
+| **Keys**                     | { id, title }      |
 | **Functional Dependencies:** |                    |
 | FD0701                       | id → {title, body} |
 | FD0702                       | title → {id}       |
 | **NORMAL FORM**              | BCNF               |
 
-| **TABLE R08**                | achieved                       |
-| ---------------------------- | ------------------------------ |
+| **TABLE R08**                | achieved                         |
+|------------------------------|----------------------------------|
 | **Keys**                     | { {id_user, id_achievement} }    |
-| **Functional Dependencies:** |                                |
+| **Functional Dependencies:** |                                  |
 | FD0801                       | id_user, id_achievement → {date} |
-| **NORMAL FORM**              | BCNF                           |
+| **NORMAL FORM**              | BCNF                             |
 
-| **TABLE R09**                | post                              |
-| ---------------------------- | --------------------------------- |
-| **Keys**                     | { id }                            |
-| **Functional Dependencies:** |                                   |
+| **TABLE R09**                | post                               |
+|------------------------------|------------------------------------|
+| **Keys**                     | { id }                             |
+| **Functional Dependencies:** |                                    |
 | FD0901                       | id → {id_owner, body, score, date} |
-| **NORMAL FORM**              | BCNF                              |
+| **NORMAL FORM**              | BCNF                               |
 
-| **TABLE R10**                | vote                     |
-| ---------------------------- | ------------------------ |
+| **TABLE R10**                | vote                       |
+|------------------------------|----------------------------|
 | **Keys**                     | { {id_post, id_user} }     |
-| **Functional Dependencies:** |                          |
+| **Functional Dependencies:** |                            |
 | FD1001                       | id_post, id_user → {value} |
-| **NORMAL FORM**              | BCNF                     |
+| **NORMAL FORM**              | BCNF                       |
 
-| **TABLE R11**                | edit_proposal                                       |
-| ---------------------------- | -------------------------------------------------- |
-| **Keys**                     | { id }                                             |
-| **Functional Dependencies:** |                                                    |
+| **TABLE R11**                | edit_proposal                                         |
+|------------------------------|-------------------------------------------------------|
+| **Keys**                     | { id }                                                |
+| **Functional Dependencies:** |                                                       |
 | FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
-| **NORMAL FORM**              | BCNF                                               |
+| **NORMAL FORM**              | BCNF                                                  |
 
-| **TABLE R12**                | answer                |
-| ---------------------------- | --------------------- |
-| **Keys**                     | { id }            |
-| **Functional Dependencies:** |                       |
+| **TABLE R12**                | answer             |
+|------------------------------|--------------------|
+| **Keys**                     | { id }             |
+| **Functional Dependencies:** |                    |
 | FD1201                       | id → {id_question} |
-| **NORMAL FORM**              | BCNF                  |
+| **NORMAL FORM**              | BCNF               |
 
-| **TABLE R13**                | comment                         |
-| ---------------------------- | ------------------------------- |
-| **Keys**                     | { id }                      |
-| **Functional Dependencies:** |                                 |
+| **TABLE R13**                | comment                       |
+|------------------------------|-------------------------------|
+| **Keys**                     | { id }                        |
+| **Functional Dependencies:** |                               |
 | FD1301                       | id → {id_question, id_answer} |
-| **NORMAL FORM**              | BCNF                            |
+| **NORMAL FORM**              | BCNF                          |
 
-| **TABLE R14**                | question                                         |
-| ---------------------------- | ------------------------------------------------ |
-| **Keys**                     | { id, title }                                       |
-| **Functional Dependencies:** |                                                  |
+| **TABLE R14**                | question                                      |
+|------------------------------|-----------------------------------------------|
+| **Keys**                     | { id, title }                                 |
+| **Functional Dependencies:** |                                               |
 | FD1401                       | id → {accepted_answer, title, bounty, closed} |
-| FD1402                       | title → {id}                                 |
-| **NORMAL FORM**              | BCNF                                              |
+| FD1402                       | title → {id}                                  |
+| **NORMAL FORM**              | BCNF                                          |
 
 | **TABLE R15**                | topic        |
-| ---------------------------- | ------------ |
+|------------------------------|--------------|
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
 | FD1501                       | id → {name}  |
 | FD1502                       | name → {id}  |
 | **NORMAL FORM**              | BCNF         |
 
-| **TABLE R16**                | topic_question             |
-| ---------------------------- | ------------------------- |
+| **TABLE R16**                | topic_question              |
+|------------------------------|-----------------------------|
 | **Keys**                     | { {id_topic, id_question} } |
-| **Functional Dependencies:** | ---                       |
-| **NORMAL FORM**              | BCNF                      |
+| **Functional Dependencies:** | ---                         |
+| **NORMAL FORM**              | BCNF                        |
 
-| **TABLE R17**                | report                          |
-| ---------------------------- | ------------------------------- |
+| **TABLE R17**                | report                             |
+|------------------------------|------------------------------------|
 | **Keys**                     | { {id_post, reporter} }            |
-| **Functional Dependencies:** |                                 |
+| **Functional Dependencies:** |                                    |
 | FD1701                       | id_post, reporter → {date, reason} |
-| **NORMAL FORM**              | BCNF                            |
+| **NORMAL FORM**              | BCNF                               |
 
-| **TABLE R18**                | notification              |
-| ---------------------------- | ------------------------- |
-| **Keys**                     | { id }                    |
-| **Functional Dependencies:** |                           |
+| **TABLE R18**                | notification                        |
+|------------------------------|-------------------------------------|
+| **Keys**                     | { id }                              |
+| **Functional Dependencies:** |                                     |
 | FD1801                       | id → {date, title, body, recipient} |
-| **NORMAL FORM**              | BCNF                      |
+| **NORMAL FORM**              | BCNF                                |
 
-| **TABLE R19**                | notification_achievement          |
-| ---------------------------- | -------------------------------- |
-| **Keys**                     | { id }               |
-| **Functional Dependencies:** |                                  |
-| FD1901                       | id → {id_achievement} |
-| **NORMAL FORM**              | BCNF                             |
+| **TABLE R19**                | notification_achievement |
+|------------------------------|--------------------------|
+| **Keys**                     | { id }                   |
+| **Functional Dependencies:** |                          |
+| FD1901                       | id → {id_achievement}    |
+| **NORMAL FORM**              | BCNF                     |
 
-| **TABLE R20**                | notification_post          |
-| ---------------------------- | ------------------------- |
-| **Keys**                     | { id }        |
-| **Functional Dependencies:** |                           |
-| FD2001                       | id → {id_post} |
-| **NORMAL FORM**              | BCNF                      |
+| **TABLE R20**                | notification_post |
+|------------------------------|-------------------|
+| **Keys**                     | { id }            |
+| **Functional Dependencies:** |                   |
+| FD2001                       | id → {id_post}    |
+| **NORMAL FORM**              | BCNF              |
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.
@@ -540,7 +540,7 @@ CREATE TABLE notification_post(
 > Most important queries (SELECT) and their frequency.
 
 | **Query**       | SELECT01                               |
-| --------------- | -------------------------------------- |
+|-----------------|----------------------------------------|
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
 | `SQL code`      |                                        |
@@ -550,7 +550,7 @@ CREATE TABLE notification_post(
 > Most important updates (INSERT, UPDATE, DELETE) and their frequency.
 
 | **Query**       | UPDATE01                               |
-| --------------- | -------------------------------------- |
+|-----------------|----------------------------------------|
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
 | `SQL code`      |                                        |
@@ -562,7 +562,7 @@ CREATE TABLE notification_post(
 > Indices proposed to improve performance of the identified queries.
 
 | **Index**           | IDX01                                  |
-| ------------------- | -------------------------------------- |
+|---------------------|----------------------------------------|
 | **Related queries** | SELECT01, ...                          |
 | **Relation**        | Relation where the index is applied    |
 | **Attribute**       | Attribute where the index is applied   |
@@ -577,7 +577,7 @@ CREATE TABLE notification_post(
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
 | **Index**           | IDX01                                |
-| ------------------- | ------------------------------------ |
+|---------------------|--------------------------------------|
 | **Related queries** | SELECT01, ...                        |
 | **Relation**        | Relation where the index is applied  |
 | **Attribute**       | Attribute where the index is applied |
@@ -591,7 +591,7 @@ CREATE TABLE notification_post(
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
 | **Trigger**     | TRIGGER01                                                               |
-| --------------- | ----------------------------------------------------------------------- |
+|-----------------|-------------------------------------------------------------------------|
 | **Description** | Trigger description, including reference to the business rules involved |
 | `SQL code`      |                                                                         |
 
@@ -600,7 +600,7 @@ CREATE TABLE notification_post(
 > Transactions needed to assure the integrity of the data.
 
 | SQL Reference       | Transaction Name                    |
-| ------------------- | ----------------------------------- |
+|---------------------|-------------------------------------|
 | Justification       | Justification for the transaction.  |
 | Isolation level     | Isolation level of the transaction. |
 | `Complete SQL Code` |                                     |
