@@ -23,21 +23,21 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 | Relation reference | Relation Compact Notation                                                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| R01                | User(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
-| R02                | Moderator(**id** -> User)                                                                                                                                    |
-| R03                | Administrator(**id** -> Moderator)                                                                                                                           |
-| R04                | Ban(**id_user** -> User, **id_admin** -> Administrator, date **NN DF** Today, reason)                                                                        |
-| R05                | News(**id**, author -> Administrator **NN**, title **NN**, body, date **NN DF** Today)                                                                       |
-| R06                | TopicProposal(**id**, id_user -> User **NN** , id_admin -> Administrator, topic_name **NN**, date **NN DF** Today, reason, accepted **NN DF** false)         |
-| R07                | Achievement(**id**, title **NN UK**, body **NN**)                                                                                                            |
-| R08                | Achieved(**id_user** -> User, **id_achievement** -> Achievement, date **NN DF** Today)                                                                       |
-| R09                | Post(**id**, id_owner -> User **NN**, body **NN**, /score **NN DF** 0, date **NN DF** Today)                                                                 |
-| R10                | Vote(**id_post** -> Post, **id_user** -> User, value **CK** value=1 OR value=-1)                                                                             |
-| R11                | EditProposal(**id**, id_post -> Post **NN**, id_user -> User **NN**, id_moderator -> Moderator, body **NN**, accepted **NN DF** false)                       |
-| R12                | Answer(**id** -> Post, id_question -> Question **NN**)                                                                                                       |
-| R13                | Comment(**id** -> Post, id_question -> Question, id_answer -> Answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL) |
-| R14                | Question(**id** -> Post, accepted_answer -> Answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                    |
-| R15                | Topic(**id**, name **NN UK**)                                                                                                                                |
+| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
+| R02                | moderator(**id** -> user)                                                                                                                                    |
+| R03                | administrator(**id** -> moderator)                                                                                                                           |
+| R04                | ban(**id_user** -> user, **id_admin** -> administrator, date **NN DF** Today, reason)                                                                        |
+| R05                | news(**id**, author -> administrator **NN**, title **NN**, body, date **NN DF** Today)                                                                       |
+| R06                | topic_proposal(**id**, id_user -> user **NN** , id_admin -> administrator, topic_name **NN**, date **NN DF** Today, reason, accepted **NN DF** false)         |
+| R07                | achievement(**id**, title **NN UK**, body **NN**)                                                                                                            |
+| R08                | achieved(**id_user** -> User, **id_achievement** -> achievement, date **NN DF** Today)                                                                       |
+| R09                | post(**id**, id_owner -> user **NN**, body **NN**, /score **NN DF** 0, date **NN DF** Today)                                                                 |
+| R10                | vote(**id_post** -> post, **id_user** -> user, value **CK** value=1 OR value=-1)                                                                             |
+| R11                | edit_proposal(**id**, id_post -> post **NN**, id_user -> user **NN**, id_moderator -> moderator, body **NN**, accepted **NN DF** false)                       |
+| R12                | answer(**id** -> post, id_question -> question **NN**)                                                                                                       |
+| R13                | comment(**id** -> post, id_question -> question, id_answer -> answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL) |
+| R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                    |
+| R15                | topic(**id**, name **NN UK**)                                                                                                                                |
 | R16                | TopicQuestion(**id_topic** -> Topic, **id_question** -> Question)                                                                                            |
 | R17                | Report(**id_post** -> Post, **reporter** -> User, date **NN DF** Today, reason)                                                                              |
 | R18                | Notification(**id**, date **NN DF** Today, title **NN**, body, recipient -> User **NN**)                                                                     |
