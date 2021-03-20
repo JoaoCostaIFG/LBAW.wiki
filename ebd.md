@@ -36,7 +36,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R11                | EditProposal(**id**, id_post -> Post **NN**, id_user -> User **NN**, id_moderator -> Moderator, body **NN**, accepted **NN DF** false)                       |
 | R12                | Answer(**id** -> Post, id_question -> Question **NN**)                                                                                                       |
 | R13                | Comment(**id** -> Post, id_question -> Question, id_answer -> Answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL) |
-| R14                | Question(**id** -> Post, accepted_answer -> Answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false            |
+| R14                | Question(**id** -> Post, accepted_answer -> Answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                    |
 | R15                | Topic(**id**, name **NN UK**)                                                                                                                                |
 | R16                | TopicQuestion(**id_topic** -> Topic, **id_question** -> Question)                                                                                            |
 | R17                | Report(**id_post** -> Post, **reporter** -> User, date **NN DF** Today, reason)                                                                              |
@@ -182,7 +182,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 |------------------------------|---------------------------|
 | **Keys**                     | { id }                    |
 | **Functional Dependencies:** |                           |
-| FD1801                       | id → {date, text, idUser} |
+| FD1801                       | id → {date, title, body, idUser} |
 | **NORMAL FORM**              | BCNF                      |
 
 | **TABLE R19**                | NotificationAchievement          |
