@@ -26,7 +26,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
 | R02                | moderator(**id** -> user)                                                                                                                                    |
 | R03                | administrator(**id** -> moderator)                                                                                                                           |
-| R04                | ban(**id_user** -> user, **id_admin** -> administrator, date **NN DF** Today, reason)                                                                        |
+| R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today, reason)                                                                        |
 | R05                | news(**id**, author -> administrator **NN**, title **NN**, body, date **NN DF** Today)                                                                       |
 | R06                | topic_proposal(**id**, id_user -> user **NN** , id_admin -> administrator, topic_name **NN**, date **NN DF** Today, reason, accepted **NN DF** false)         |
 | R07                | achievement(**id**, title **NN UK**, body **NN**)                                                                                                            |
@@ -66,7 +66,8 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| **TABLE R01**                | User                                                     |
+
+| **TABLE R01**                | user                                                     |
 | ---------------------------- | -------------------------------------------------------- |
 | **Keys**                     | { id }, { email }, { username }                          |
 | **Functional Dependencies:** |                                                          |
@@ -75,99 +76,98 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 | FD0103                       | username → {id}                                          |
 | **NORMAL FORM**              | BCNF                                                     |
 
-| **TABLE R02**                | Ban                              |
-| ---------------------------- | -------------------------------- |
-| **Keys**                     | { idUser }                       |
-| **Functional Dependencies:** |                                  |
-| FD0201                       | idUser → {idAdmin, date, reason} |
-| **NORMAL FORM**              | BCNF                             |
-
-| **TABLE R03**                | Moderator  |
+| **TABLE R02**                | moderator  |
 | ---------------------------- | ---------- |
-| **Keys**                     | { idUser } |
+| **Keys**                     |  { id }    |
 | **Functional Dependencies:** | ---        |
 | **NORMAL FORM**              | BCNF       |
 
-| **TABLE R04**                | Administrator   |
+| **TABLE R03**                | administrator   |
 | ---------------------------- | --------------- |
-| **Keys**                     | { idModerator } |
-| **Functional Dependencies:** |                 |
+| **Keys**                     | { id }          |
+| **Functional Dependencies:** |  ---            |
 | **NORMAL FORM**              | BCNF            |
 
-| **TABLE R05**                | News                        |
+| **TABLE R04**                | ban                              |
+| ---------------------------- | -------------------------------- |
+| **Keys**                     | { id_user }                       |
+| **Functional Dependencies:** |                                  |
+| FD0401                       | id_user → {id_admin, date, reason} |
+| **NORMAL FORM**              | BCNF                             |
+
+| **TABLE R05**                | news                        |
 | ---------------------------- | --------------------------- |
 | **Keys**                     | { id }                      |
 | **Functional Dependencies:** |                             |
-| FD0501                       | id → {idAdmin, title, body} |
+| FD0501                       | id → {author, title, body, date} |
 | **NORMAL FORM**              | BCNF                        |
 
-| **TABLE R06**                | TopicProposal                                             |
+| **TABLE R06**                | topic_proposal                                             |
 | ---------------------------- | --------------------------------------------------------- |
 | **Keys**                     | { id }                                                    |
 | **Functional Dependencies:** |                                                           |
-| FD0601                       | id → {idUser, idAdmin, topicName, date, reason, accepted} |
+| FD0601                       | id → {id_user, id_admin, topic_name, date, reason, accepted} |
 | **NORMAL FORM**              | BCNF                                                      |
 
-| **TABLE R07**                | Achievement        |
+| **TABLE R07**                | achievement        |
 | ---------------------------- | ------------------ |
-| **Keys**                     | { id }             |
+| **Keys**                     | { id, title }             |
 | **Functional Dependencies:** |                    |
 | FD0701                       | id → {title, body} |
 | FD0702                       | title → {id}       |
 | **NORMAL FORM**              | BCNF               |
 
-| **TABLE R08**                | Achieved                       |
+| **TABLE R08**                | achieved                       |
 | ---------------------------- | ------------------------------ |
-| **Keys**                     | { {idUser, idAchievement} }    |
+| **Keys**                     | { {id_user, id_achievement} }    |
 | **Functional Dependencies:** |                                |
-| FD0801                       | idUser, idAchievement → {date} |
+| FD0801                       | id_user, id_achievement → {date} |
 | **NORMAL FORM**              | BCNF                           |
 
-| **TABLE R09**                | Post                              |
+| **TABLE R09**                | post                              |
 | ---------------------------- | --------------------------------- |
 | **Keys**                     | { id }                            |
 | **Functional Dependencies:** |                                   |
-| FD0901                       | id → {idOwner, body, score, date} |
+| FD0901                       | id → {id_owner, body, score, date} |
 | **NORMAL FORM**              | BCNF                              |
 
-| **TABLE R10**                | Vote                     |
+| **TABLE R10**                | vote                     |
 | ---------------------------- | ------------------------ |
-| **Keys**                     | { {idPost, idUser} }     |
+| **Keys**                     | { {id_post, id_user} }     |
 | **Functional Dependencies:** |                          |
-| FD1001                       | idPost, idUser → {value} |
+| FD1001                       | id_post, id_user → {value} |
 | **NORMAL FORM**              | BCNF                     |
 
-| **TABLE R11**                | EditProposal                                       |
+| **TABLE R11**                | edit_proposal                                       |
 | ---------------------------- | -------------------------------------------------- |
 | **Keys**                     | { id }                                             |
 | **Functional Dependencies:** |                                                    |
-| FD1101                       | id → {idPost, idUser, idModerator, body, accepted} |
+| FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
 | **NORMAL FORM**              | BCNF                                               |
 
-| **TABLE R12**                | Answer                |
+| **TABLE R12**                | answer                |
 | ---------------------------- | --------------------- |
-| **Keys**                     | { idPost }            |
+| **Keys**                     | { id }            |
 | **Functional Dependencies:** |                       |
-| FD1201                       | idPost → {idQuestion} |
+| FD1201                       | id → {id_question} |
 | **NORMAL FORM**              | BCNF                  |
 
-| **TABLE R13**                | Comment                         |
+| **TABLE R13**                | comment                         |
 | ---------------------------- | ------------------------------- |
-| **Keys**                     | { idPost }                      |
+| **Keys**                     | { id }                      |
 | **Functional Dependencies:** |                                 |
-| FD1301                       | idPost → {idQuestion, idAnswer} |
+| FD1301                       | id → {id_question, id_answer} |
 | **NORMAL FORM**              | BCNF                            |
 
-| **TABLE R14**                | Question                                         |
+| **TABLE R14**                | question                                         |
 | ---------------------------- | ------------------------------------------------ |
-| **Keys**                     | { idPost }                                       |
+| **Keys**                     | { id, title }                                       |
 | **Functional Dependencies:** |                                                  |
-| FD1401                       | idPost → {acceptedAnswer, title, bounty, closed} |
-| FD1402                       | title → {idPost}                                 |
-| FD1403                       | acceptedAnswer → {idPost}                        |
-| **NORMAL FORM**              | 2NF                                              |
+| FD1401                       | id → {accepted_answer, title, bounty, closed} |
+| FD1402                       | title → {id}                                 |
+| **NORMAL FORM**              | BCNF                                              |
 
-| **TABLE R15**                | Topic        |
+| **TABLE R15**                | topic        |
 | ---------------------------- | ------------ |
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
@@ -175,38 +175,38 @@ Lastly, the E/R method was used aswell when mapping the Notification hierarchy b
 | FD1502                       | name → {id}  |
 | **NORMAL FORM**              | BCNF         |
 
-| **TABLE R16**                | TopicQuestion             |
+| **TABLE R16**                | topic_question             |
 | ---------------------------- | ------------------------- |
-| **Keys**                     | { {idTopic, idQuestion} } |
+| **Keys**                     | { {id_topic, id_question} } |
 | **Functional Dependencies:** | ---                       |
 | **NORMAL FORM**              | BCNF                      |
 
-| **TABLE R17**                | Report                          |
+| **TABLE R17**                | report                          |
 | ---------------------------- | ------------------------------- |
-| **Keys**                     | { {idPost, idUser} }            |
+| **Keys**                     | { {id_post, reporter} }            |
 | **Functional Dependencies:** |                                 |
-| FD1701                       | idPost, idUser → {date, reason} |
+| FD1701                       | id_post, reporter → {date, reason} |
 | **NORMAL FORM**              | BCNF                            |
 
-| **TABLE R18**                | Notification              |
+| **TABLE R18**                | notification              |
 | ---------------------------- | ------------------------- |
 | **Keys**                     | { id }                    |
 | **Functional Dependencies:** |                           |
-| FD1801                       | id → {date, title, body, idUser} |
+| FD1801                       | id → {date, title, body, recipient} |
 | **NORMAL FORM**              | BCNF                      |
 
-| **TABLE R19**                | NotificationAchievement          |
+| **TABLE R19**                | notification_achievement          |
 | ---------------------------- | -------------------------------- |
-| **Keys**                     | { idNotification }               |
+| **Keys**                     | { id }               |
 | **Functional Dependencies:** |                                  |
-| FD1901                       | idNotification → {idAchievement} |
+| FD1901                       | id → {id_achievement} |
 | **NORMAL FORM**              | BCNF                             |
 
-| **TABLE R20**                | NotificationPost          |
+| **TABLE R20**                | notification_post          |
 | ---------------------------- | ------------------------- |
-| **Keys**                     | { idNotification }        |
+| **Keys**                     | { id }        |
 | **Functional Dependencies:** |                           |
-| FD2001                       | idNotification → {idPost} |
+| FD2001                       | id → {id_post} |
 | **NORMAL FORM**              | BCNF                      |
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.  
