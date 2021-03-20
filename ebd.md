@@ -23,7 +23,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 | Relation reference | Relation Compact Notation                                                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| R01                | User(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
+| R01                | User(__**id**__, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
 | R02                | Moderator(**id** -> User)                                                                                                                                    |
 | R03                | Administrator(**id** -> Moderator)                                                                                                                           |
 | R04                | Ban(**id_user** -> User, **id_admin** -> Administrator, date **NN DF** Today, reason)                                                                        |
