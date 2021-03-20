@@ -25,25 +25,25 @@ The goal of this artefact is to present the relational schema obtained from the 
 | Relation reference | Relation Compact Notation                                                                                                                                         |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | R01                | Users(__id__, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                           |
-| R02                | Bans(__idUser__ -> User, idAdmin -> Administrator, date **NN DF** Today, reason)                                                                                   |
-| R03                | Moderators(__idUser__ -> User)                                                                                                                                     |
-| R04                | Administrators(__idModerator__ -> Moderator)                                                                                                                       |
-| R05                | News(__id__, idAdmin->Administrator, title **NN**, body, date **NN DF** Today)                                                                                                          |
-| R06                | TopicProposals(__id__, idUser->User, idAdmin->Administrator, topicName **NN**, date **NN DF** Today, reason, accepted **NN DD** 0 **CK** accepted=1 OR accepted=0) |
+| R02                | Bans(__idUser__ -> Users, __idAdmin__ -> Administrators, date **NN DF** Today, reason)                                                                                   |
+| R03                | Moderators(__idUser__ -> Users)                                                                                                                                     |
+| R04                | Administrators(__idModerator__ -> Moderators)                                                                                                                       |
+| R05                | News(__id__, idAdmin->Administrators, title **NN**, body, date **NN DF** Today)                                                                                                          |
+| R06                | TopicProposals(__id__, idUser->Users, idAdmin->Administrators, topicName **NN**, date **NN DF** Today, reason, accepted **NN DD** 0 **CK** accepted=1 OR accepted=0) |
 | R07                | Achievements(__id__, title **NN UK**, body **NN**)                                                                                                                    |
-| R08                | Achieved(__idUser__ -> User, __idAchievement__ -> Achievement, date **NN DF** Today)                                                                              |
-| R09                | Posts(__id__, idOwner->User, body **NN**, /score **NN DF** 0, date **DF** Today)                                                                                   |
-| R10                | Votes(__idPost__->Post, __idUser__->User, value **CK** value=1 OR value=-1)                                                                                        |
-| R11                | EditProposals(__id__, idPost->Post **NN**, idUser->User **NN**, idModerator->Moderator, body **NN**, accepted **NN DF** 0 **CK** accepted=1 OR accepted=0)         |
-| R12                | Answers(__idPost__ -> Post, idQuestion->Question)             |
-| R13                | Comments(__idPost__ -> Post, idQuestion->Question, idAnswer->Answer **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)                                                                                                                 |
-| R14                | Questions(__idPost__ -> Post, acceptedAnswer->Answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0            |
+| R08                | Achieved(__idUser__ -> Users, __idAchievement__ -> Achievements, date **NN DF** Today)                                                                              |
+| R09                | Posts(__id__, idOwner->Users, body **NN**, /score **NN DF** 0, date **DF** Today)                                                                                   |
+| R10                | Votes(__idPost__->Posts, __idUser__->Users, value **CK** value=1 OR value=-1)                                                                                        |
+| R11                | EditProposals(__id__, idPost->Posts **NN**, idUser->Users **NN**, idModerator->Moderators, body **NN**, accepted **NN DF** 0 **CK** accepted=1 OR accepted=0)         |
+| R12                | Answers(__idPost__ -> Posts, idQuestion->Questions)             |
+| R13                | Comments(__idPost__ -> Posts, idQuestion->Questions, idAnswer->Answers **CK** (idQuestion=NULL and idAnswer!=NULL) or (idAnswer=NULL and idQuestion!=NULL)                                                                                                                 |
+| R14                | Questions(__idPost__ -> Posts, acceptedAnswer->Answers, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN CK** closed=1 OR closed=0            |
 | R15                | Topics(__id__, name **NN UK**)                                                                                                                                        |
-| R16                | TopicQuestions(__idTopic__->Topic, __idQuestion__->Question)                                                                                                       |
-| R17                | Reports(__idPost__->Post, __idUser__->User, date **NN DF** Today, reason)                                                                                          |
-| R18                | Notifications(__id__, date **NN DF** Today, text, idUser->User)                                                                                                            |
-| R19                | NotificationAchievements(__idNotification__->Notification, idAchievement->Achievement)                                                                             |
-| R20                | NotificationPosts(__idNotification__->Notification, idPost->Post)                                                                                                  |
+| R16                | TopicQuestions(__idTopic__->Topics, __idQuestion__->Questions)                                                                                                       |
+| R17                | Reports(__idPost__->Posts, __idUser__->Users, date **NN DF** Today, reason)                                                                                          |
+| R18                | Notifications(__id__, date **NN DF** Today, text, idUser->Users)                                                                                                            |
+| R19                | NotificationAchievements(__idNotification__->Notifications, idAchievement->Achievements)                                                                             |
+| R20                | NotificationPosts(__idNotification__->Notifications, idPost->Posts)                                                                                                  |
 
 ### 2. Domains
 
@@ -229,6 +229,32 @@ The goal of this artefact is to present the relational schema obtained from the 
 > SQL code necessary to build (and rebuild) the database.  
 > This code should also be included in the group's git repository as an SQL script, and a link include here.  
 
+```sql
+DROP TABLE IF EXISTS Users;
+CREATE TABLE Users (
+    id INTEGER PRIMARY KEY,
+    name text NOT NULL,
+    username text NOT NULL UNIQUE,
+    password text NOT NULL,
+    email text NOT NULL UNIQUE,
+    about text,
+    picture text,
+    reputation INTEGER NOT NULL DEFAULT 0
+);
+
+DROP TABLE IF EXISTS Bans;
+CREATE TABLE Bans (
+    idUser INTEGER,
+    idAdmin INTEGER,
+    name text NOT NULL,
+    reason text,
+    PRIMARY KEY (idUser, idAdmin),
+    FOREIGN KEY(idUser)
+        REFERENCES Users(id),
+    FOREIGN KEY(idAdmin)
+        REFERENCES Administrators(id),
+);
+```
 
 ---
 
