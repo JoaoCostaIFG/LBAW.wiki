@@ -22,7 +22,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 > Relation schemas are specified in the compact notation:
 
 | Relation reference | Relation Compact Notation                                                                                                                                    |
-|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | R01                | User(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                      |
 | R02                | Moderator(**id** -> User)                                                                                                                                    |
 | R03                | Administrator(**id** -> Moderator)                                                                                                                           |
@@ -49,7 +49,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 > The specification of additional domains can also be made in a compact form, using the notation:
 
 | Domain Name | Domain Specification               |
-|-------------|------------------------------------|
+| ----------- | ---------------------------------- |
 | Today       | DATE NOT NULL DEFAULT CURRENT_DATE |
 
 ### 3. Schema validation
@@ -57,7 +57,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
 | **TABLE R01**                | User                                                     |
-|------------------------------|----------------------------------------------------------|
+| ---------------------------- | -------------------------------------------------------- |
 | **Keys**                     | { id }, { email }, { username }                          |
 | **Functional Dependencies:** |                                                          |
 | FD0101                       | id → {email, name, password, about, picture, reputation} |
@@ -66,40 +66,40 @@ The goal of this artefact is to present the relational schema obtained from the 
 | **NORMAL FORM**              | BCNF                                                     |
 
 | **TABLE R02**                | Ban                              |
-|------------------------------|----------------------------------|
+| ---------------------------- | -------------------------------- |
 | **Keys**                     | { idUser }                       |
 | **Functional Dependencies:** |                                  |
 | FD0201                       | idUser → {idAdmin, date, reason} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R03**                | Moderator  |
-|------------------------------|------------|
+| ---------------------------- | ---------- |
 | **Keys**                     | { idUser } |
 | **Functional Dependencies:** | ---        |
 | **NORMAL FORM**              | BCNF       |
 
 | **TABLE R04**                | Administrator   |
-|------------------------------|-----------------|
+| ---------------------------- | --------------- |
 | **Keys**                     | { idModerator } |
 | **Functional Dependencies:** |                 |
 | **NORMAL FORM**              | BCNF            |
 
 | **TABLE R05**                | News                        |
-|------------------------------|-----------------------------|
+| ---------------------------- | --------------------------- |
 | **Keys**                     | { id }                      |
 | **Functional Dependencies:** |                             |
 | FD0501                       | id → {idAdmin, title, body} |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R06**                | TopicProposal                                             |
-|------------------------------|-----------------------------------------------------------|
+| ---------------------------- | --------------------------------------------------------- |
 | **Keys**                     | { id }                                                    |
 | **Functional Dependencies:** |                                                           |
 | FD0601                       | id → {idUser, idAdmin, topicName, date, reason, accepted} |
 | **NORMAL FORM**              | BCNF                                                      |
 
 | **TABLE R07**                | Achievement        |
-|------------------------------|--------------------|
+| ---------------------------- | ------------------ |
 | **Keys**                     | { id }             |
 | **Functional Dependencies:** |                    |
 | FD0701                       | id → {title, body} |
@@ -107,49 +107,49 @@ The goal of this artefact is to present the relational schema obtained from the 
 | **NORMAL FORM**              | BCNF               |
 
 | **TABLE R08**                | Achieved                       |
-|------------------------------|--------------------------------|
+| ---------------------------- | ------------------------------ |
 | **Keys**                     | { {idUser, idAchievement} }    |
 | **Functional Dependencies:** |                                |
 | FD0801                       | idUser, idAchievement → {date} |
 | **NORMAL FORM**              | BCNF                           |
 
 | **TABLE R09**                | Post                              |
-|------------------------------|-----------------------------------|
+| ---------------------------- | --------------------------------- |
 | **Keys**                     | { id }                            |
 | **Functional Dependencies:** |                                   |
 | FD0901                       | id → {idOwner, body, score, date} |
 | **NORMAL FORM**              | BCNF                              |
 
 | **TABLE R10**                | Vote                     |
-|------------------------------|--------------------------|
+| ---------------------------- | ------------------------ |
 | **Keys**                     | { {idPost, idUser} }     |
 | **Functional Dependencies:** |                          |
 | FD1001                       | idPost, idUser → {value} |
 | **NORMAL FORM**              | BCNF                     |
 
 | **TABLE R11**                | EditProposal                                       |
-|------------------------------|----------------------------------------------------|
+| ---------------------------- | -------------------------------------------------- |
 | **Keys**                     | { id }                                             |
 | **Functional Dependencies:** |                                                    |
 | FD1101                       | id → {idPost, idUser, idModerator, body, accepted} |
 | **NORMAL FORM**              | BCNF                                               |
 
 | **TABLE R12**                | Answer                |
-|------------------------------|-----------------------|
+| ---------------------------- | --------------------- |
 | **Keys**                     | { idPost }            |
 | **Functional Dependencies:** |                       |
 | FD1201                       | idPost → {idQuestion} |
 | **NORMAL FORM**              | BCNF                  |
 
 | **TABLE R13**                | Comment                         |
-|------------------------------|---------------------------------|
+| ---------------------------- | ------------------------------- |
 | **Keys**                     | { idPost }                      |
 | **Functional Dependencies:** |                                 |
 | FD1301                       | idPost → {idQuestion, idAnswer} |
 | **NORMAL FORM**              | BCNF                            |
 
 | **TABLE R14**                | Question                                         |
-|------------------------------|--------------------------------------------------|
+| ---------------------------- | ------------------------------------------------ |
 | **Keys**                     | { idPost }                                       |
 | **Functional Dependencies:** |                                                  |
 | FD1401                       | idPost → {acceptedAnswer, title, bounty, closed} |
@@ -158,7 +158,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 | **NORMAL FORM**              | 2NF                                              |
 
 | **TABLE R15**                | Topic        |
-|------------------------------|--------------|
+| ---------------------------- | ------------ |
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
 | FD1501                       | id → {name}  |
@@ -166,34 +166,34 @@ The goal of this artefact is to present the relational schema obtained from the 
 | **NORMAL FORM**              | BCNF         |
 
 | **TABLE R16**                | TopicQuestion             |
-|------------------------------|---------------------------|
+| ---------------------------- | ------------------------- |
 | **Keys**                     | { {idTopic, idQuestion} } |
 | **Functional Dependencies:** | ---                       |
 | **NORMAL FORM**              | BCNF                      |
 
 | **TABLE R17**                | Report                          |
-|------------------------------|---------------------------------|
+| ---------------------------- | ------------------------------- |
 | **Keys**                     | { {idPost, idUser} }            |
 | **Functional Dependencies:** |                                 |
 | FD1701                       | idPost, idUser → {date, reason} |
 | **NORMAL FORM**              | BCNF                            |
 
 | **TABLE R18**                | Notification              |
-|------------------------------|---------------------------|
+| ---------------------------- | ------------------------- |
 | **Keys**                     | { id }                    |
 | **Functional Dependencies:** |                           |
 | FD1801                       | id → {date, title, body, idUser} |
 | **NORMAL FORM**              | BCNF                      |
 
 | **TABLE R19**                | NotificationAchievement          |
-|------------------------------|----------------------------------|
+| ---------------------------- | -------------------------------- |
 | **Keys**                     | { idNotification }               |
 | **Functional Dependencies:** |                                  |
 | FD1901                       | idNotification → {idAchievement} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R20**                | NotificationPost          |
-|------------------------------|---------------------------|
+| ---------------------------- | ------------------------- |
 | **Keys**                     | { idNotification }        |
 | **Functional Dependencies:** |                           |
 | FD2001                       | idNotification → {idPost} |
@@ -206,218 +206,299 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 ### 4. SQL Code
 
+Below is the SQL code needed to (re)build the database.
 > SQL code necessary to build (and rebuild) the database.  
 > This code should also be included in the group's git repository as an SQL script, and a link include here.
 
 ```sql
+-- DOMAINS
+CREATE DOMAIN Today AS DATE NOT NULL DEFAULT CURRENT_DATE;
+
+
+-- TABLES
 DROP TABLE IF EXISTS "user" CASCADE;
 CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
-  name text NOT NULL,
-  username text UNIQUE NOT NULL,
-  password text NOT NULL,
-  email text UNIQUE NOT NULL,
-  about text,
-  picture text,
+  name TEXT NOT NULL,
+  username TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  about TEXT,
+  picture TEXT,
   reputation INTEGER NOT NULL DEFAULT 0
+);
+
+
+DROP TABLE IF EXISTS moderator CASCADE;
+CREATE TABLE moderator(
+  id INTEGER PRIMARY KEY,
+  CONSTRAINT fk_user
+    FOREIGN KEY("id")
+      REFERENCES "user"("id")
+);
+
+
+DROP TABLE IF EXISTS administrator CASCADE;
+CREATE TABLE administrator(
+  id INTEGER PRIMARY KEY,
+  CONSTRAINT fk_moderator
+    FOREIGN KEY("id")
+      REFERENCES moderator("id")
 );
 
 DROP TABLE IF EXISTS ban CASCADE;
 CREATE TABLE ban(
   id_user INTEGER,
   id_admin INTEGER,
-  date timestamp NOT NULL DEFAULT Today,
-  reason text,
+  date Today,
+  reason TEXT,
   PRIMARY KEY (id_user, id_admin),
-  FOREIGN KEY(id_user)
-    REFERENCES "user"(id),
-  FOREIGN KEY(id_admin)
-    REFERENCES Administrator(id_moderator)
-);
-
-
-DROP TABLE IF EXISTS moderator CASCADE;
-CREATE TABLE moderator(
-  id_user INTEGER PRIMARY KEY
-  FOREIGN KEY(id_user)
-    REFERENCES "user"(id)
-);
-
-
-DROP TABLE IF EXISTS administrator CASCADE;
-CREATE TABLE administrator(
-  id_moderator INTEGER PRIMARY KEY,
-  FOREIGN KEY(id_moderator)
-    REFERENCES moderator(id_user)
+  CONSTRAINT fk_user
+    FOREIGN KEY(id_user)
+      REFERENCES "user"("id"),
+  CONSTRAINT fk_admin
+    FOREIGN KEY(id_admin)
+      REFERENCES Administrator("id")
 );
 
 
 DROP TABLE IF EXISTS news CASCADE;
 CREATE TABLE news(
   id SERIAL PRIMARY KEY,
-  id_admin INTEGER,
-  title text NOT NULL,
-  body text,
-  date timestamp NOT NULL DEFAULT Today,
-  FOREIGN KEY(id_admin)
-    REFERENCES administrator(id_moderator)
+  author INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT,
+  date Today,
+  CONSTRAINT fk_author
+    FOREIGN KEY(author)
+      REFERENCES administrator("id")
 );
 
 
 DROP TABLE IF EXISTS topic_proposal CASCADE;
 CREATE TABLE topic_proposal(
   id SERIAL PRIMARY KEY,
-  id_user REFERENCES "user"(id),
-  id_admin REFERENCES administrator(id_moderator),
-  topic_name text NOT NULL,
-  date DATE NOT NULL,
-  reason text,
-  accepted INTEGER NOT NULL DEFAULT 0 CHECK (
-    accepted = 1
-    OR accepted = 0
-  )
+  id_user INTEGER NOT NULL,
+  id_admin INTEGER,
+  topic_name TEXT NOT NULL,
+  date Today,
+  reason TEXT,
+  accepted boolean NOT NULL DEFAULT false,
+  CONSTRAINT fk_user
+    FOREIGN KEY(id_user)
+      REFERENCES "user"("id"),
+  CONSTRAINT fk_admin
+    FOREIGN KEY(id_user)
+      REFERENCES administrator("id")
 );
 
 
 DROP TABLE IF EXISTS achievement CASCADE;
 CREATE TABLE achievement(
   id SERIAL PRIMARY KEY,
-  title text NOT NULL,
-  body text NOT NULL
+  title TEXT UNIQUE NOT NULL,
+  body TEXT NOT NULL
 );
 
 
 DROP TABLE IF EXISTS achieved CASCADE;
 CREATE TABLE achieved(
-  id_user REFERENCES "user"(id),
-  id_achievement REFERENCES achievement(id),
-  date DATE NOT NULL,
-  PRIMARY KEY (id_user, id_achievement)
+  id_user INTEGER,
+  id_achievement INTEGER,
+  date Today,
+  PRIMARY KEY (id_user, id_achievement),
+  CONSTRAINT fk_user
+    FOREIGN KEY(id_user)
+      REFERENCES "user"("id"),
+      CONSTRAINT fk_achievement
+    FOREIGN KEY(id_achievement)
+      REFERENCES achievement("id")
 );
 
 
 DROP TABLE IF EXISTS post CASCADE;
 CREATE TABLE post(
   id SERIAL PRIMARY KEY,
-  id_owner REFERENCES "user"(id),
-  body text NOT NULL,
-  score INTEGER NOT NULL DEFAULT 0,
-  date DATE
+  id_owner INTEGER,
+  body TEXT NOT NULL,
+  --  score INTEGER NOT NULL DEFAULT 0,  -- derived attribute => view
+  date Today,
+  CONSTRAINT fk_owner
+    FOREIGN KEY(id_owner)
+      REFERENCES "user"("id")
 );
 
 
 DROP TABLE IF EXISTS vote CASCADE;
 CREATE TABLE vote(
-  id_post REFERENCES post(id),
-  id_user REFERENCES "user"(id),
-  value INTEGER CHECK (
+  id_post INTEGER,
+  id_user INTEGER,
+  value smallint CHECK (
     value = 1
     OR value = -1
   ),
-  PRIMARY KEY (id_post, id_user)
+  PRIMARY KEY (id_post, id_user),
+  CONSTRAINT fk_post
+    FOREIGN KEY(id_post)
+      REFERENCES post("id"),
+  CONSTRAINT fk_user
+    FOREIGN KEY(id_user)
+      REFERENCES "user"("id")
 );
 
 
 DROP TABLE IF EXISTS edit_proposal CASCADE;
 CREATE TABLE edit_proposal(
   id SERIAL PRIMARY KEY,
-  id_post NOT NULL REFERENCES post(id),
-  id_user NOT NULL REFERENCES "user"(id),
-  id_moderator REFERENCES moderator(id_user),
-  body text NOT NULL,
-  accepted INTEGER NOT NULL DEFAULT 0 CHECK (
-    accepted = 1
-    OR accepted = 0
-  )
-);
-
-
-DROP TABLE IF EXISTS question CASCADE;
-CREATE TABLE question(
-  id_post PRIMARY KEY REFERENCES post(id),
-  accepted_answer REFERENCES answer(id_post),
-  title text UNIQUE NOT NULL,
-  bounty INTEGER NOT NULL CHECK (
-    bounty >= 0
-    AND bounty <= 500
-  ),
-  closed NOT NULL CHECK (
-    closed = 1
-    OR closed = 0
-  )
+  id_post INTEGER NOT NULL,
+  id_user INTEGER NOT NULL,
+  id_moderator INTEGER,
+  body TEXT NOT NULL,
+  accepted boolean NOT NULL DEFAULT false,
+  CONSTRAINT fk_post
+    FOREIGN KEY(id_post)
+      REFERENCES post("id"),
+  CONSTRAINT fk_user
+    FOREIGN KEY(id_user)
+      REFERENCES "user"("id"),
+  CONSTRAINT fk_moderator
+    FOREIGN KEY(id_moderator)
+      REFERENCES moderator("id")
 );
 
 
 DROP TABLE IF EXISTS answer CASCADE;
 CREATE TABLE answer(
-  id_post PRIMARY KEY REFERENCES post(id),
-  id_question REFERENCES question(id_post)
+  id INTEGER PRIMARY KEY,
+  id_question INTEGER,
+  CONSTRAINT fk_post
+    FOREIGN KEY("id")
+      REFERENCES post("id"),
+  CONSTRAINT fk_question
+    FOREIGN KEY(id_question)
+      REFERENCES question("id")
 );
 
 
 DROP TABLE IF EXISTS comment CASCADE;
 CREATE TABLE comment(
-  id_post PRIMARY KEY REFERENCES post(id),
-  id_question REFERENCES question(id_post),
-  id_answer REFERENCES answer(id_post),
+  id INTEGER PRIMARY KEY,
+  id_question INTEGER,
+  id_answer INTEGER,
+  CONSTRAINT fk_post
+    FOREIGN KEY("id")
+      REFERENCES post("id"),
+  CONSTRAINT fk_question
+    FOREIGN KEY(id_question)
+      REFERENCES question("id"),
+  CONSTRAINT fk_answer
+    FOREIGN KEY(id_answer)
+      REFERENCES answer("id"),
   CHECK (
     (
       id_question = NULL
       AND id_answer != NULL
     )
     OR (
-      id_answer = NULL
-      AND id_question != NULL
+      id_question != NULL
+      AND id_answer = NULL
     )
   )
 );
 
 
+DROP TABLE IF EXISTS question CASCADE;
+CREATE TABLE question(
+  id INTEGER PRIMARY KEY,
+  accepted_answer INTEGER,
+  title TEXT UNIQUE NOT NULL,
+  bounty smallint NOT NULL CHECK (
+    bounty >= 0
+    AND bounty <= 500
+  ),
+  closed boolean NOT NULL DEFAULT false,
+  CONSTRAINT fk_post
+    FOREIGN KEY("id")
+      REFERENCES post("id"),
+  CONSTRAINT fk_anser
+    FOREIGN KEY(accepted_answer)
+      REFERENCES answer("id")
+);
+
+
 DROP TABLE IF EXISTS topic CASCADE;
 CREATE TABLE topic(
-  id INTEGER PRIMARY KEY,
-  name UNIQUE text NOT NULL
+  id SERIAL PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL
 );
 
 
 DROP TABLE IF EXISTS topic_question CASCADE;
 CREATE TABLE topic_question(
-  id_topic REFERENCES topic(id),
-  id_question REFERENCES question(id_post),
-  PRIMARY KEY(id_topic, id_question)
+  id_topic INTEGER,
+  id_question INTEGER,
+  PRIMARY KEY(id_topic, id_question),
+  CONSTRAINT fk_topic
+    FOREIGN KEY(id_topic)
+      REFERENCES topic("id"),
+  CONSTRAINT fk_question
+    FOREIGN KEY(id_question)
+      REFERENCES question("id")
 );
 
 
 DROP TABLE IF EXISTS report CASCADE;
 CREATE TABLE report(
-  id_post REFERENCES post(id),
-  id_user REFERENCES "user"(id),
-  date DATE NOT NULL,
-  reason text,
-  PRIMARY KEY(id_post, id_user)
+  id_post INTEGER,
+  reporter INTEGER,
+  date Today,
+  reason TEXT,
+  PRIMARY KEY(id_post, reporter),
+  CONSTRAINT fk_post
+    FOREIGN KEY(id_post)
+      REFERENCES post("id"),
+  CONSTRAINT fk_reporter
+    FOREIGN KEY(reporter)
+      REFERENCES "user"("id")
 );
 
 
 DROP TABLE IF EXISTS notification CASCADE;
 CREATE TABLE notification(
   id SERIAL PRIMARY KEY,
-  date DATE NOT NULL,
-  text text,
-  id_user REFERENCES "user"(id)
+  recipient INTEGER,
+  date Today,
+  title TEXT NOT NULL,
+  body TEXT,
+  CONSTRAINT fk_recipient
+    FOREIGN KEY(recipient)
+      REFERENCES "user"("id")
 );
 
 
 DROP TABLE IF EXISTS notification_achievement CASCADE;
 CREATE TABLE notification_achievement(
-  id_notification PRIMARY KEY REFERENCES notification(id),
-  id_achievement REFERENCES achievement(id)
+  id INTEGER PRIMARY KEY,
+  id_achievement INTEGER NOT NULL,
+  CONSTRAINT fk_notification
+    FOREIGN KEY("id")
+      REFERENCES notification("id"),
+  CONSTRAINT fk_achievement
+    FOREIGN KEY(id_achievement)
+      REFERENCES achievement("id")
 );
 
 
-DROP TABLE IF EXISTS  notification_post CASCADE;
+DROP TABLE IF EXISTS notification_post CASCADE;
 CREATE TABLE notification_post(
-  id_notification PRIMARY KEY REFERENCES notification(id),
-  id_post REFERENCES post(id)
+  id INTEGER PRIMARY KEY,
+  id_post INTEGER NOT NULL,
+  CONSTRAINT fk_notification
+    FOREIGN KEY("id")
+      REFERENCES notification("id"),
+  CONSTRAINT fk_post
+    FOREIGN KEY(id_post)
+      REFERENCES post("id")
 );
 ```
 
@@ -447,7 +528,7 @@ CREATE TABLE notification_post(
 > Most important queries (SELECT) and their frequency.
 
 | **Query**       | SELECT01                               |
-|-----------------|----------------------------------------|
+| --------------- | -------------------------------------- |
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
 | `SQL code`      |                                        |
@@ -457,7 +538,7 @@ CREATE TABLE notification_post(
 > Most important updates (INSERT, UPDATE, DELETE) and their frequency.
 
 | **Query**       | UPDATE01                               |
-|-----------------|----------------------------------------|
+| --------------- | -------------------------------------- |
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
 | `SQL code`      |                                        |
@@ -469,7 +550,7 @@ CREATE TABLE notification_post(
 > Indices proposed to improve performance of the identified queries.
 
 | **Index**           | IDX01                                  |
-|---------------------|----------------------------------------|
+| ------------------- | -------------------------------------- |
 | **Related queries** | SELECT01, ...                          |
 | **Relation**        | Relation where the index is applied    |
 | **Attribute**       | Attribute where the index is applied   |
@@ -484,7 +565,7 @@ CREATE TABLE notification_post(
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
 | **Index**           | IDX01                                |
-|---------------------|--------------------------------------|
+| ------------------- | ------------------------------------ |
 | **Related queries** | SELECT01, ...                        |
 | **Relation**        | Relation where the index is applied  |
 | **Attribute**       | Attribute where the index is applied |
@@ -498,7 +579,7 @@ CREATE TABLE notification_post(
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
 | **Trigger**     | TRIGGER01                                                               |
-|-----------------|-------------------------------------------------------------------------|
+| --------------- | ----------------------------------------------------------------------- |
 | **Description** | Trigger description, including reference to the business rules involved |
 | `SQL code`      |                                                                         |
 
@@ -507,7 +588,7 @@ CREATE TABLE notification_post(
 > Transactions needed to assure the integrity of the data.
 
 | SQL Reference       | Transaction Name                    |
-|---------------------|-------------------------------------|
+| ------------------- | ----------------------------------- |
 | Justification       | Justification for the transaction.  |
 | Isolation level     | Isolation level of the transaction. |
 | `Complete SQL Code` |                                     |
