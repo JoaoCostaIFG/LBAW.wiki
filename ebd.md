@@ -62,7 +62,7 @@ because it is overlapping.
 
 | Domain Name | Domain Specification               |
 | ----------- | ---------------------------------- |
-| Today       | CURRENT_DATE                       |
+| Today       | DATE DEFAULT CURRENT_DATE          |
 
 ### 3. Schema validation
 
