@@ -231,7 +231,7 @@ be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/databa
 ```sql
 -- DOMAINS
 CREATE DOMAIN SafeDate AS DATE NOT NULL DEFAULT CURRENT_DATE;
-
+CREATE TYPE report_state AS ENUM ('pending', 'approved', 'rejected');
 
 -- TABLES
 -- R01
@@ -472,6 +472,8 @@ CREATE TABLE report(
   reporter INTEGER,
   "date" SafeDate CHECK ("date" <= CURRENT_DATE), -- reports can't be made in the future
   reason TEXT,
+  state report_state,
+  reviewer INTEGER,
   PRIMARY KEY(id_post, reporter),
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
@@ -479,6 +481,9 @@ CREATE TABLE report(
   CONSTRAINT fk_reporter
     FOREIGN KEY(reporter)
       REFERENCES "user"("id")
+  CONSTRAINT fk_reviewer
+    FOREIGN KEY(reviewer)
+      REFERENCES "moderator"("id")
 );
 
 -- R18
