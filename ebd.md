@@ -23,8 +23,13 @@ schemas, attributes, domains, primary keys, foreign keys, and other integrity ru
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
+<<<<<<< HEAD
 |--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                                    |
+=======
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**, reputation **NN DF** 0)                                             |
+>>>>>>> bc152f249fa430e1a929679e044ddf02a2edfcfa
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
 | R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
@@ -40,7 +45,7 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 | R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                                  |
 | R15                | topic(**id**, name **NN UK**)                                                                                                                                              |
 | R16                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                                         |
-| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason)                                                                       |
+| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason, state **NN DF** Pending, reviewer -> moderator)                       |
 | R18                | notification(**id**, date **NN DF** Today **CK** date <= today, title **NN**, body, recipient -> user **NN**)                                                              |
 | R19                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                                     |
 | R20                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                                          |
@@ -60,10 +65,17 @@ because it is overlapping.
 
 ### 2. Domains
 
+<<<<<<< HEAD
 | Domain Name | Domain Specification               |
 |-------------|------------------------------------|
 | Today       | CURRENT_DATE                       |
 | SafeDate    | DATE NOT NULL DEFAULT CURRENT_DATE |
+=======
+| Domain Name  | Domain Specification                     |
+| ------------ | ---------------------------------------- |
+| Today        | DATE DEFAULT CURRENT_DATE                |
+| report_state  | ENUM ('Pending', 'approved', 'rejected') |
+>>>>>>> bc152f249fa430e1a929679e044ddf02a2edfcfa
 
 ### 3. Schema validation
 
@@ -185,12 +197,21 @@ relation schemas is accomplished.
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
+<<<<<<< HEAD
 | **TABLE R17**                | report                             |
 |------------------------------|------------------------------------|
 | **Keys**                     | { {id_post, reporter} }            |
 | **Functional Dependencies:** |                                    |
 | FD1701                       | id_post, reporter → {date, reason} |
 | **NORMAL FORM**              | BCNF                               |
+=======
+| **TABLE R17**                | report                                              |
+| ---------------------------- | --------------------------------------------------- |
+| **Keys**                     | { {id_post, reporter} }                             |
+| **Functional Dependencies:** |                                                     |
+| FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
+| **NORMAL FORM**              | BCNF                                                |
+>>>>>>> bc152f249fa430e1a929679e044ddf02a2edfcfa
 
 | **TABLE R18**                | notification                        |
 |------------------------------|-------------------------------------|
@@ -225,7 +246,7 @@ be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/databa
 ```sql
 -- DOMAINS
 CREATE DOMAIN SafeDate AS DATE NOT NULL DEFAULT CURRENT_DATE;
-
+CREATE TYPE report_state AS ENUM ('pending', 'approved', 'rejected');
 
 -- TABLES
 -- R01
@@ -237,7 +258,7 @@ CREATE TABLE "user"(
   password TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
   about TEXT,
-  picture TEXT,
+  picture TEXT UNIQUE,
   reputation INTEGER NOT NULL DEFAULT 0
 );
 
@@ -466,6 +487,8 @@ CREATE TABLE report(
   reporter INTEGER,
   "date" SafeDate CHECK ("date" <= CURRENT_DATE), -- reports can't be made in the future
   reason TEXT,
+  state report_state,
+  reviewer INTEGER,
   PRIMARY KEY(id_post, reporter),
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
@@ -473,6 +496,9 @@ CREATE TABLE report(
   CONSTRAINT fk_reporter
     FOREIGN KEY(reporter)
       REFERENCES "user"("id")
+  CONSTRAINT fk_reviewer
+    FOREIGN KEY(reviewer)
+      REFERENCES "moderator"("id")
 );
 
 -- R18
