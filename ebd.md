@@ -24,7 +24,7 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                                    |
+| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**, reputation **NN DF** 0)                                                    |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
 | R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
@@ -63,7 +63,6 @@ because it is overlapping.
 | Domain Name | Domain Specification               |
 | ----------- | ---------------------------------- |
 | Today       | CURRENT_DATE                       |
-| SafeDate    | DATE NOT NULL DEFAULT CURRENT_DATE |
 
 ### 3. Schema validation
 
@@ -237,7 +236,7 @@ CREATE TABLE "user"(
   password TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
   about TEXT,
-  picture TEXT,
+  picture TEXT UNIQUE,
   reputation INTEGER NOT NULL DEFAULT 0
 );
 
