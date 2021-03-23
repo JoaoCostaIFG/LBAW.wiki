@@ -23,7 +23,7 @@ schemas, attributes, domains, primary keys, foreign keys, and other integrity ru
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**, reputation **NN DF** 0)                                             |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
@@ -62,7 +62,7 @@ because it is overlapping.
 ### 2. Domains
 
 | Domain Name | Domain Specification                     |
-| ----------- | ---------------------------------------- |
+|-------------|------------------------------------------|
 | Today       | DATE DEFAULT CURRENT_DATE                |
 | ReportState | ENUM ('Pending', 'Approved', 'Rejected') |
 
@@ -136,18 +136,14 @@ relation schemas is accomplished.
 | FD0901                       | id → {id_owner, body, score, date} |
 | **NORMAL FORM**              | BCNF                               |
 
-<<<<<<< HEAD
-| **TABLE R10**                | vote                       |
-|------------------------------|----------------------------|
-=======
 | **TABLE R10**                | answer |
-| ---------------------------- | ------ |
+|------------------------------|--------|
 | **Keys**                     | { id } |
 | **Functional Dependencies:** |        |
 | **NORMAL FORM**              | BCNF   |
 
 | **TABLE R11**                | question                                      |
-| ---------------------------- | --------------------------------------------- |
+|------------------------------|-----------------------------------------------|
 | **Keys**                     | { id, title }                                 |
 | **Functional Dependencies:** |                                               |
 | FD1401                       | id → {accepted_answer, title, bounty, closed} |
@@ -155,45 +151,10 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                          |
 
 | **TABLE R12**                | answer_question              |
-| ---------------------------- | ---------------------------- |
+|------------------------------|------------------------------|
 | **Keys**                     | { {id_answer, id_question} } |
 | **Functional Dependencies:** |                              |
 | **NORMAL FORM**              | BCNF                         |
-
-| **TABLE R13**                | comment                       |
-| ---------------------------- | ----------------------------- |
-| **Keys**                     | { id }                        |
-| **Functional Dependencies:** |                               |
-| FD1301                       | id → {id_question, id_answer} |
-| **NORMAL FORM**              | BCNF                          |
-
-| **TABLE R14**                | vote                       |
-| ---------------------------- | -------------------------- |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
-| **Keys**                     | { {id_post, id_user} }     |
-| **Functional Dependencies:** |                            |
-| FD1001                       | id_post, id_user → {value} |
-| **NORMAL FORM**              | BCNF                       |
-
-<<<<<<< HEAD
-| **TABLE R11**                | edit_proposal                                         |
-|------------------------------|-------------------------------------------------------|
-=======
-| **TABLE R15**                | edit_proposal                                         |
-| ---------------------------- | ----------------------------------------------------- |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
-| **Keys**                     | { id }                                                |
-| **Functional Dependencies:** |                                                       |
-| FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
-| **NORMAL FORM**              | BCNF                                                  |
-
-<<<<<<< HEAD
-| **TABLE R12**                | answer             |
-|------------------------------|--------------------|
-| **Keys**                     | { id }             |
-| **Functional Dependencies:** |                    |
-| FD1201                       | id → {id_question} |
-| **NORMAL FORM**              | BCNF               |
 
 | **TABLE R13**                | comment                       |
 |------------------------------|-------------------------------|
@@ -202,75 +163,57 @@ relation schemas is accomplished.
 | FD1301                       | id → {id_question, id_answer} |
 | **NORMAL FORM**              | BCNF                          |
 
-| **TABLE R14**                | question                                      |
-|------------------------------|-----------------------------------------------|
-| **Keys**                     | { id, title }                                 |
-| **Functional Dependencies:** |                                               |
-| FD1401                       | id → {accepted_answer, title, bounty, closed} |
-| FD1402                       | title → {id}                                  |
-| **NORMAL FORM**              | BCNF                                          |
+| **TABLE R14**                | vote                       |
+|------------------------------|----------------------------|
+| **Keys**                     | { {id_post, id_user} }     |
+| **Functional Dependencies:** |                            |
+| FD1001                       | id_post, id_user → {value} |
+| **NORMAL FORM**              | BCNF                       |
 
-| **TABLE R15**                | topic        |
-|------------------------------|--------------|
-=======
+| **TABLE R15**                | edit_proposal                                         |
+|------------------------------|-------------------------------------------------------|
+| **Keys**                     | { id }                                                |
+| **Functional Dependencies:** |                                                       |
+| FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
+| **NORMAL FORM**              | BCNF                                                  |
+
 | **TABLE R16**                | topic        |
-| ---------------------------- | ------------ |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
+|------------------------------|--------------|
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
 | FD1501                       | id → {name}  |
 | FD1502                       | name → {id}  |
 | **NORMAL FORM**              | BCNF         |
 
-<<<<<<< HEAD
-| **TABLE R16**                | topic_question              |
-|------------------------------|-----------------------------|
-=======
 | **TABLE R17**                | topic_question              |
-| ---------------------------- | --------------------------- |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
+|------------------------------|-----------------------------|
 | **Keys**                     | { {id_topic, id_question} } |
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R18**                | report                                              |
-| ---------------------------- | --------------------------------------------------- |
+|------------------------------|-----------------------------------------------------|
 | **Keys**                     | { {id_post, reporter} }                             |
 | **Functional Dependencies:** |                                                     |
 | FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
 | **NORMAL FORM**              | BCNF                                                |
 
-<<<<<<< HEAD
-| **TABLE R18**                | notification                        |
-|------------------------------|-------------------------------------|
-=======
 | **TABLE R19**                | notification                        |
-| ---------------------------- | ----------------------------------- |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
+|------------------------------|-------------------------------------|
 | **Keys**                     | { id }                              |
 | **Functional Dependencies:** |                                     |
 | FD1801                       | id → {date, title, body, recipient} |
 | **NORMAL FORM**              | BCNF                                |
 
-<<<<<<< HEAD
-| **TABLE R19**                | notification_achievement |
-|------------------------------|--------------------------|
-=======
 | **TABLE R20**                | notification_achievement |
-| ---------------------------- | ------------------------ |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
+|------------------------------|--------------------------|
 | **Keys**                     | { id }                   |
 | **Functional Dependencies:** |                          |
 | FD1901                       | id → {id_achievement}    |
 | **NORMAL FORM**              | BCNF                     |
 
-<<<<<<< HEAD
-| **TABLE R20**                | notification_post |
-|------------------------------|-------------------|
-=======
 | **TABLE R21**                | notification_post |
-| ---------------------------- | ----------------- |
->>>>>>> 9b84a1d4c085f0527e7714a4809c15c2de3152d3
+|------------------------------|-------------------|
 | **Keys**                     | { id }            |
 | **Functional Dependencies:** |                   |
 | FD2001                       | id → {id_post}    |
@@ -650,11 +593,11 @@ CREATE TABLE notification_post(
   WHERE query @@ textsearch ORDER BY rank DESC;
 ```
 
-| **Query**       | SELECT03                   |
-|-----------------|----------------------------|
-| **Description** | Get answers of a question  |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Query**       | SELECT03                  |
+|-----------------|---------------------------|
+| **Description** | Get answers of a question |
+| **Frequency**   | magnitude per time        |
+| `SQL code`      |                           |
 ```sql
 SELECT answer.id, post.body, post.date
 FROM answer 
@@ -675,11 +618,11 @@ WHERE answer_question.id_question = $idQuestion;
   WHERE comment.id_question = $idQuestion;
 ```
 
-| **Query**       | SELECT05                   |
-|-----------------|----------------------------|
-| **Description** | Get comments of an answer  |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Query**       | SELECT05                  |
+|-----------------|---------------------------|
+| **Description** | Get comments of an answer |
+| **Frequency**   | magnitude per time        |
+| `SQL code`      |                           |
 ```sql
   SELECT comment.id, comment_post.body
   FROM comment JOIN post AS comment_post USING(id)
@@ -688,22 +631,22 @@ WHERE answer_question.id_question = $idQuestion;
 
 > User Related Queries
 
-| **Query**       | SELECT06                   |
-|-----------------|----------------------------|
+| **Query**       | SELECT06             |
+|-----------------|----------------------|
 | **Description** | Get User Information |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Frequency**   | magnitude per time   |
+| `SQL code`      |                      |
 ```sql
   SELECT id, name, username, email, about, picture, reputation
   FROM "user"
   WHERE "user".id = $userId;
 ```
 
-| **Query**       | SELECT07                   |
-|-----------------|----------------------------|
-| **Description** | Get User Achievements      |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Query**       | SELECT07              |
+|-----------------|-----------------------|
+| **Description** | Get User Achievements |
+| **Frequency**   | magnitude per time    |
+| `SQL code`      |                       |
 ```sql
   SELECT achievement.title, achievement.body
   FROM Achievement 
@@ -711,11 +654,11 @@ WHERE answer_question.id_question = $idQuestion;
   WHERE user_id = $userId;
 ```
 
-| **Query**       | SELECT08                   |
-|-----------------|----------------------------|
-| **Description** | Get User Achievements      |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Query**       | SELECT08              |
+|-----------------|-----------------------|
+| **Description** | Get User Achievements |
+| **Frequency**   | magnitude per time    |
+| `SQL code`      |                       |
 ```sql
   SELECT achievement.title, achievement.body
   FROM Achievement 
@@ -723,33 +666,33 @@ WHERE answer_question.id_question = $idQuestion;
   WHERE user_id = $userId;
 ```
 
-| **Query**       | SELECT09                   |
-|-----------------|----------------------------|
-| **Description** | Get User Notifications     |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Query**       | SELECT09               |
+|-----------------|------------------------|
+| **Description** | Get User Notifications |
+| **Frequency**   | magnitude per time     |
+| `SQL code`      |                        |
 ```sql
 SELECT id, title, body
 FROM notification
 WHERE notification.recipient = $userId;
 ```
 
-| **Query**       | SELECT10                   |
-|-----------------|----------------------------|
+| **Query**       | SELECT10                    |
+|-----------------|-----------------------------|
 | **Description** | Get Pending Topic Proposals |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Frequency**   | magnitude per time          |
+| `SQL code`      |                             |
 ```sql
 SELECT id, topic_name, date, reason
 FROM topic_proposal
 WHERE accepted = false;
 ```
 
-| **Query**       | SELECT11                   |
-|-----------------|----------------------------|
+| **Query**       | SELECT11                |
+|-----------------|-------------------------|
 | **Description** | Get All Pending Reports |
-| **Frequency**   | magnitude per time         |
-| `SQL code`      |                            |
+| **Frequency**   | magnitude per time      |
+| `SQL code`      |                         |
 ```sql
 SELECT id_post, reporter, date, reason
 FROM report
