@@ -23,7 +23,7 @@ schemas, attributes, domains, primary keys, foreign keys, and other integrity ru
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                                    |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
@@ -61,7 +61,7 @@ because it is overlapping.
 ### 2. Domains
 
 | Domain Name | Domain Specification               |
-| ----------- | ---------------------------------- |
+|-------------|------------------------------------|
 | Today       | CURRENT_DATE                       |
 | SafeDate    | DATE NOT NULL DEFAULT CURRENT_DATE |
 
@@ -72,7 +72,7 @@ all functional dependencies are identified and the normalization of all
 relation schemas is accomplished.
 
 | **TABLE R01**                | user                                                     |
-| ---------------------------- | -------------------------------------------------------- |
+|------------------------------|----------------------------------------------------------|
 | **Keys**                     | { id }, { email }, { username }                          |
 | **Functional Dependencies:** |                                                          |
 | FD0101                       | id → {email, name, password, about, picture, reputation} |
@@ -81,40 +81,40 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                                     |
 
 | **TABLE R02**                | moderator |
-| ---------------------------- | --------- |
+|------------------------------|-----------|
 | **Keys**                     | { id }    |
 | **Functional Dependencies:** | ---       |
 | **NORMAL FORM**              | BCNF      |
 
 | **TABLE R03**                | administrator |
-| ---------------------------- | ------------- |
+|------------------------------|---------------|
 | **Keys**                     | { id }        |
 | **Functional Dependencies:** | ---           |
 | **NORMAL FORM**              | BCNF          |
 
 | **TABLE R04**                | ban                                |
-| ---------------------------- | ---------------------------------- |
+|------------------------------|------------------------------------|
 | **Keys**                     | { id_user }                        |
 | **Functional Dependencies:** |                                    |
 | FD0401                       | id_user → {id_admin, date, reason} |
 | **NORMAL FORM**              | BCNF                               |
 
 | **TABLE R05**                | news                             |
-| ---------------------------- | -------------------------------- |
+|------------------------------|----------------------------------|
 | **Keys**                     | { id }                           |
 | **Functional Dependencies:** |                                  |
 | FD0501                       | id → {author, title, body, date} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R06**                | topic_proposal                                               |
-| ---------------------------- | ------------------------------------------------------------ |
+|------------------------------|--------------------------------------------------------------|
 | **Keys**                     | { id }                                                       |
 | **Functional Dependencies:** |                                                              |
 | FD0601                       | id → {id_user, id_admin, topic_name, date, reason, accepted} |
 | **NORMAL FORM**              | BCNF                                                         |
 
 | **TABLE R07**                | achievement        |
-| ---------------------------- | ------------------ |
+|------------------------------|--------------------|
 | **Keys**                     | { id, title }      |
 | **Functional Dependencies:** |                    |
 | FD0701                       | id → {title, body} |
@@ -122,49 +122,49 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF               |
 
 | **TABLE R08**                | achieved                         |
-| ---------------------------- | -------------------------------- |
+|------------------------------|----------------------------------|
 | **Keys**                     | { {id_user, id_achievement} }    |
 | **Functional Dependencies:** |                                  |
 | FD0801                       | id_user, id_achievement → {date} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R09**                | post                               |
-| ---------------------------- | ---------------------------------- |
+|------------------------------|------------------------------------|
 | **Keys**                     | { id }                             |
 | **Functional Dependencies:** |                                    |
 | FD0901                       | id → {id_owner, body, score, date} |
 | **NORMAL FORM**              | BCNF                               |
 
 | **TABLE R10**                | vote                       |
-| ---------------------------- | -------------------------- |
+|------------------------------|----------------------------|
 | **Keys**                     | { {id_post, id_user} }     |
 | **Functional Dependencies:** |                            |
 | FD1001                       | id_post, id_user → {value} |
 | **NORMAL FORM**              | BCNF                       |
 
 | **TABLE R11**                | edit_proposal                                         |
-| ---------------------------- | ----------------------------------------------------- |
+|------------------------------|-------------------------------------------------------|
 | **Keys**                     | { id }                                                |
 | **Functional Dependencies:** |                                                       |
 | FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
 | **NORMAL FORM**              | BCNF                                                  |
 
 | **TABLE R12**                | answer             |
-| ---------------------------- | ------------------ |
+|------------------------------|--------------------|
 | **Keys**                     | { id }             |
 | **Functional Dependencies:** |                    |
 | FD1201                       | id → {id_question} |
 | **NORMAL FORM**              | BCNF               |
 
 | **TABLE R13**                | comment                       |
-| ---------------------------- | ----------------------------- |
+|------------------------------|-------------------------------|
 | **Keys**                     | { id }                        |
 | **Functional Dependencies:** |                               |
 | FD1301                       | id → {id_question, id_answer} |
 | **NORMAL FORM**              | BCNF                          |
 
 | **TABLE R14**                | question                                      |
-| ---------------------------- | --------------------------------------------- |
+|------------------------------|-----------------------------------------------|
 | **Keys**                     | { id, title }                                 |
 | **Functional Dependencies:** |                                               |
 | FD1401                       | id → {accepted_answer, title, bounty, closed} |
@@ -172,7 +172,7 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                          |
 
 | **TABLE R15**                | topic        |
-| ---------------------------- | ------------ |
+|------------------------------|--------------|
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
 | FD1501                       | id → {name}  |
@@ -180,34 +180,34 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF         |
 
 | **TABLE R16**                | topic_question              |
-| ---------------------------- | --------------------------- |
+|------------------------------|-----------------------------|
 | **Keys**                     | { {id_topic, id_question} } |
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R17**                | report                             |
-| ---------------------------- | ---------------------------------- |
+|------------------------------|------------------------------------|
 | **Keys**                     | { {id_post, reporter} }            |
 | **Functional Dependencies:** |                                    |
 | FD1701                       | id_post, reporter → {date, reason} |
 | **NORMAL FORM**              | BCNF                               |
 
 | **TABLE R18**                | notification                        |
-| ---------------------------- | ----------------------------------- |
+|------------------------------|-------------------------------------|
 | **Keys**                     | { id }                              |
 | **Functional Dependencies:** |                                     |
 | FD1801                       | id → {date, title, body, recipient} |
 | **NORMAL FORM**              | BCNF                                |
 
 | **TABLE R19**                | notification_achievement |
-| ---------------------------- | ------------------------ |
+|------------------------------|--------------------------|
 | **Keys**                     | { id }                   |
 | **Functional Dependencies:** |                          |
 | FD1901                       | id → {id_achievement}    |
 | **NORMAL FORM**              | BCNF                     |
 
 | **TABLE R20**                | notification_post |
-| ---------------------------- | ----------------- |
+|------------------------------|-------------------|
 | **Keys**                     | { id }            |
 | **Functional Dependencies:** |                   |
 | FD2001                       | id → {id_post}    |
@@ -554,20 +554,72 @@ $$ LANGUAGE plpgsql;
 
 #### 1.2. Frequent Queries
 
-> Most important queries (SELECT) and their frequency.
+> Post related queries
 
-| **Query**       | SELECT01                               |
-| --------------- | -------------------------------------- |
-| **Description** | One sentence describing the query goal |
-| **Frequency**   | magnitude per time                     |
-| `SQL code`      |                                        |
+| **Query**       | SELECT01                 |
+|-----------------|--------------------------|
+| **Description** | Search question by topic |
+| **Frequency**   | magnitude per time       |
+| `SQL code`      |                          |
+```sql
+  SELECT question.id, question.title
+  FROM question JOIN topic_question
+    ON(question.id = topic_question.id_question)
+  WHERE question.id = $questionId;
+```
+
+| **Query**       | SELECT02                   |
+|-----------------|----------------------------|
+| **Description** | Search question by content |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
+  FROM question, post USING(id)
+    to_tsquery($search) AS query, to_tsvector(question.title || ' ' || post.body) AS textsearch
+  WHERE query @@ textsearch\\ ORDER BY rank DESC;
+```
+
+| **Query**       | SELECT03                   |
+|-----------------|----------------------------|
+| **Description** | Get answers of a question  |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT answer.id, post.body, post.date
+  FROM answer
+    JOIN post ON post.id = answer.id
+  WHERE answer.id_question = $questionId;
+```
+
+| **Query**       | SELECT04                   |
+|-----------------|----------------------------|
+| **Description** | Get comments of a question |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT comment.id, comment_post.body
+  FROM comment JOIN post AS comment_post USING(id)
+  WHERE comment.id_question = $idQuestion
+```
+
+| **Query**       | SELECT05                   |
+|-----------------|----------------------------|
+| **Description** | Get comments of an answer  |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT comment.id, comment_post.body
+  FROM comment JOIN post AS comment_post USING(id)
+  WHERE comment.id_answer = $idAnswer
+```
 
 #### 1.3. Frequent Updates
 
 > Most important updates (INSERT, UPDATE, DELETE) and their frequency.
 
 | **Query**       | UPDATE01                               |
-| --------------- | -------------------------------------- |
+|-----------------|----------------------------------------|
 | **Description** | One sentence describing the query goal |
 | **Frequency**   | magnitude per time                     |
 | `SQL code`      |                                        |
@@ -579,7 +631,7 @@ $$ LANGUAGE plpgsql;
 > Indices proposed to improve performance of the identified queries.
 
 | **Index**           | IDX01                                  |
-| ------------------- | -------------------------------------- |
+|---------------------|----------------------------------------|
 | **Related queries** | SELECT01, ...                          |
 | **Relation**        | Relation where the index is applied    |
 | **Attribute**       | Attribute where the index is applied   |
@@ -594,7 +646,7 @@ $$ LANGUAGE plpgsql;
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
 | **Index**           | IDX01                                |
-| ------------------- | ------------------------------------ |
+|---------------------|--------------------------------------|
 | **Related queries** | SELECT01, ...                        |
 | **Relation**        | Relation where the index is applied  |
 | **Attribute**       | Attribute where the index is applied |
@@ -608,7 +660,7 @@ $$ LANGUAGE plpgsql;
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
 | **Trigger**     | TRIGGER01                                                               |
-| --------------- | ----------------------------------------------------------------------- |
+|-----------------|-------------------------------------------------------------------------|
 | **Description** | Trigger description, including reference to the business rules involved |
 | `SQL code`      |                                                                         |
 
@@ -617,7 +669,7 @@ $$ LANGUAGE plpgsql;
 > Transactions needed to assure the integrity of the data.
 
 | SQL Reference       | Transaction Name                    |
-| ------------------- | ----------------------------------- |
+|---------------------|-------------------------------------|
 | Justification       | Justification for the transaction.  |
 | Isolation level     | Isolation level of the transaction. |
 | `Complete SQL Code` |                                     |
