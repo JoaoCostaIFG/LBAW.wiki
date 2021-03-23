@@ -558,8 +558,8 @@ CREATE TABLE notification_post(
 
 > Estimate of tuples at each relation.
 
-| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
-| ---------------------- | ----------------- | ---------------------- | -------------------- | -------- | --- | ---------------- |
+| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |          |     |                  |
+|------------------------|-------------------|------------------------|----------------------|----------|-----|------------------|
 | R01                    | Table1            | units                  | dozens               | hundreds | etc | order per time   |
 | R02                    | Table2            | units                  | dozens               | hundreds | etc | dozens per month |
 | R03                    | Table3            | units                  | dozens               | hundreds | etc | hundreds per day |
@@ -575,10 +575,10 @@ CREATE TABLE notification_post(
 | **Frequency**   | magnitude per time       |
 | `SQL code`      |                          |
 ```sql
-  SELECT question.id, question.title
-  FROM question JOIN topic_question
-    ON(question.id = topic_question.id_question)
-  WHERE question.id = $questionId;
+SELECT question.id, question.title
+FROM question JOIN topic_question
+  ON(question.id = topic_question.id_question)
+WHERE question.id = $questionId;
 ```
 
 | **Query**       | SELECT02                   |
@@ -587,10 +587,10 @@ CREATE TABLE notification_post(
 | **Frequency**   | magnitude per time         |
 | `SQL code`      |                            |
 ```sql
-  SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
-  FROM question, post ON(question.id = post.id)
-    to_tsquery($search) AS query, to_tsvector(question.title || ' ' || post.body) AS textsearch
-  WHERE query @@ textsearch ORDER BY rank DESC;
+SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
+FROM question, post ON(question.id = post.id)
+  to_tsquery($search) AS query, to_tsvector(question.title || ' ' || post.body) AS textsearch
+WHERE query @@ textsearch ORDER BY rank DESC;
 ```
 
 | **Query**       | SELECT03                  |
@@ -613,9 +613,9 @@ WHERE answer_question.id_question = $idQuestion;
 | **Frequency**   | magnitude per time         |
 | `SQL code`      |                            |
 ```sql
-  SELECT comment.id, comment_post.body
-  FROM comment JOIN post AS comment_post USING(id)
-  WHERE comment.id_question = $idQuestion;
+SELECT comment.id, comment_post.body
+FROM comment JOIN post AS comment_post USING(id)
+WHERE comment.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT05                  |
@@ -624,9 +624,9 @@ WHERE answer_question.id_question = $idQuestion;
 | **Frequency**   | magnitude per time        |
 | `SQL code`      |                           |
 ```sql
-  SELECT comment.id, comment_post.body
-  FROM comment JOIN post AS comment_post USING(id)
-  WHERE comment.id_answer = $idAnswer
+SELECT comment.id, comment_post.body
+FROM comment JOIN post AS comment_post USING(id)
+WHERE comment.id_answer = $idAnswer
 ```
 
 > User Related Queries
@@ -637,9 +637,9 @@ WHERE answer_question.id_question = $idQuestion;
 | **Frequency**   | magnitude per time   |
 | `SQL code`      |                      |
 ```sql
-  SELECT id, name, username, email, about, picture, reputation
-  FROM "user"
-  WHERE "user".id = $userId;
+SELECT id, name, username, email, about, picture, reputation
+FROM "user"
+WHERE "user".id = $userId;
 ```
 
 | **Query**       | SELECT07              |
@@ -648,10 +648,10 @@ WHERE answer_question.id_question = $idQuestion;
 | **Frequency**   | magnitude per time    |
 | `SQL code`      |                       |
 ```sql
-  SELECT achievement.title, achievement.body
-  FROM Achievement 
-    JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
-  WHERE user_id = $userId;
+SELECT achievement.title, achievement.body
+FROM Achievement 
+  JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
+WHERE user_id = $userId;
 ```
 
 | **Query**       | SELECT08              |
@@ -660,10 +660,10 @@ WHERE answer_question.id_question = $idQuestion;
 | **Frequency**   | magnitude per time    |
 | `SQL code`      |                       |
 ```sql
-  SELECT achievement.title, achievement.body
-  FROM Achievement 
-    JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
-  WHERE user_id = $userId;
+SELECT achievement.title, achievement.body
+FROM Achievement 
+  JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
+WHERE user_id = $userId;
 ```
 
 | **Query**       | SELECT09               |
