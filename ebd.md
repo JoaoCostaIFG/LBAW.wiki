@@ -33,17 +33,18 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 | R07                | achievement(**id**, title **NN UK**, body **NN**)                                                                                                                          |
 | R08                | achieved(**id_user** -> User, **id_achievement** -> achievement, date **NN DF** Today **CK** date <= today)                                                                |
 | R09                | post(**id**, id_owner -> user **NN**, body **NN**, /score **NN DF** 0, date **NN DF** Today **CK** date <= today)                                                          |
-| R10                | vote(**id_post** -> post, **id_user** -> user, value **CK** value=1 OR value=-1)                                                                                           |
-| R11                | edit_proposal(**id**, id_post -> post **NN**, id_user -> user **NN**, id_moderator -> moderator, body **NN**, accepted **NN DF** false)                                    |
-| R12                | answer(**id** -> post, id_question -> question **NN**)                                                                                                                     |
+| R10                | answer(**id** -> post)                                                                                                                                                     |
+| R11                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                                  |
+| R12                | answer_question(**id_answer** -> answer, **id_question** -> question)                                                                                                      |
 | R13                | comment(**id** -> post, id_question -> question, id_answer -> answer **CK** (id_question=NULL and id_answer!=NULL) or (id_answer=NULL and id_question!=NULL)               |
-| R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                                  |
-| R15                | topic(**id**, name **NN UK**)                                                                                                                                              |
-| R16                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                                         |
-| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason, state **NN DF** Pending, reviewer -> moderator)                       |
-| R18                | notification(**id**, date **NN DF** Today **CK** date <= today, title **NN**, body, recipient -> user **NN**)                                                              |
-| R19                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                                     |
-| R20                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                                          |
+| R14                | vote(**id_post** -> post, **id_user** -> user, value **CK** value=1 OR value=-1)                                                                                           |
+| R15                | edit_proposal(**id**, id_post -> post **NN**, id_user -> user **NN**, id_moderator -> moderator, body **NN**, accepted **NN DF** false)                                    |
+| R16                | topic(**id**, name **NN UK**)                                                                                                                                              |
+| R17                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                                         |
+| R18                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason, state **NN DF** Pending, reviewer -> moderator)                       |
+| R19                | notification(**id**, date **NN DF** Today **CK** date <= today, title **NN**, body, recipient -> user **NN**)                                                              |
+| R20                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                                     |
+| R21                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                                          |
 
 #### 1.1 Generalisation Mapping
 
@@ -60,10 +61,10 @@ because it is overlapping.
 
 ### 2. Domains
 
-| Domain Name  | Domain Specification                     |
-| ------------ | ---------------------------------------- |
-| Today        | DATE DEFAULT CURRENT_DATE                |
-| ReportState  | ENUM ('Pending', 'Approved', 'Rejected') |
+| Domain Name | Domain Specification                     |
+| ----------- | ---------------------------------------- |
+| Today       | DATE DEFAULT CURRENT_DATE                |
+| ReportState | ENUM ('Pending', 'Approved', 'Rejected') |
 
 ### 3. Schema validation
 
@@ -135,26 +136,25 @@ relation schemas is accomplished.
 | FD0901                       | id → {id_owner, body, score, date} |
 | **NORMAL FORM**              | BCNF                               |
 
-| **TABLE R10**                | vote                       |
-| ---------------------------- | -------------------------- |
-| **Keys**                     | { {id_post, id_user} }     |
-| **Functional Dependencies:** |                            |
-| FD1001                       | id_post, id_user → {value} |
-| **NORMAL FORM**              | BCNF                       |
+| **TABLE R10**                | answer |
+| ---------------------------- | ------ |
+| **Keys**                     | { id } |
+| **Functional Dependencies:** |        |
+| **NORMAL FORM**              | BCNF   |
 
-| **TABLE R11**                | edit_proposal                                         |
-| ---------------------------- | ----------------------------------------------------- |
-| **Keys**                     | { id }                                                |
-| **Functional Dependencies:** |                                                       |
-| FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
-| **NORMAL FORM**              | BCNF                                                  |
+| **TABLE R11**                | question                                      |
+| ---------------------------- | --------------------------------------------- |
+| **Keys**                     | { id, title }                                 |
+| **Functional Dependencies:** |                                               |
+| FD1401                       | id → {accepted_answer, title, bounty, closed} |
+| FD1402                       | title → {id}                                  |
+| **NORMAL FORM**              | BCNF                                          |
 
-| **TABLE R12**                | answer             |
-| ---------------------------- | ------------------ |
-| **Keys**                     | { id }             |
-| **Functional Dependencies:** |                    |
-| FD1201                       | id → {id_question} |
-| **NORMAL FORM**              | BCNF               |
+| **TABLE R12**                | answer_question              |
+| ---------------------------- | ---------------------------- |
+| **Keys**                     | { {id_answer, id_question} } |
+| **Functional Dependencies:** |                              |
+| **NORMAL FORM**              | BCNF                         |
 
 | **TABLE R13**                | comment                       |
 | ---------------------------- | ----------------------------- |
@@ -163,15 +163,21 @@ relation schemas is accomplished.
 | FD1301                       | id → {id_question, id_answer} |
 | **NORMAL FORM**              | BCNF                          |
 
-| **TABLE R14**                | question                                      |
-| ---------------------------- | --------------------------------------------- |
-| **Keys**                     | { id, title }                                 |
-| **Functional Dependencies:** |                                               |
-| FD1401                       | id → {accepted_answer, title, bounty, closed} |
-| FD1402                       | title → {id}                                  |
-| **NORMAL FORM**              | BCNF                                          |
+| **TABLE R14**                | vote                       |
+| ---------------------------- | -------------------------- |
+| **Keys**                     | { {id_post, id_user} }     |
+| **Functional Dependencies:** |                            |
+| FD1001                       | id_post, id_user → {value} |
+| **NORMAL FORM**              | BCNF                       |
 
-| **TABLE R15**                | topic        |
+| **TABLE R15**                | edit_proposal                                         |
+| ---------------------------- | ----------------------------------------------------- |
+| **Keys**                     | { id }                                                |
+| **Functional Dependencies:** |                                                       |
+| FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
+| **NORMAL FORM**              | BCNF                                                  |
+
+| **TABLE R16**                | topic        |
 | ---------------------------- | ------------ |
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
@@ -179,34 +185,34 @@ relation schemas is accomplished.
 | FD1502                       | name → {id}  |
 | **NORMAL FORM**              | BCNF         |
 
-| **TABLE R16**                | topic_question              |
+| **TABLE R17**                | topic_question              |
 | ---------------------------- | --------------------------- |
 | **Keys**                     | { {id_topic, id_question} } |
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
-| **TABLE R17**                | report                                              |
+| **TABLE R18**                | report                                              |
 | ---------------------------- | --------------------------------------------------- |
 | **Keys**                     | { {id_post, reporter} }                             |
 | **Functional Dependencies:** |                                                     |
 | FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
 | **NORMAL FORM**              | BCNF                                                |
 
-| **TABLE R18**                | notification                        |
+| **TABLE R19**                | notification                        |
 | ---------------------------- | ----------------------------------- |
 | **Keys**                     | { id }                              |
 | **Functional Dependencies:** |                                     |
 | FD1801                       | id → {date, title, body, recipient} |
 | **NORMAL FORM**              | BCNF                                |
 
-| **TABLE R19**                | notification_achievement |
+| **TABLE R20**                | notification_achievement |
 | ---------------------------- | ------------------------ |
 | **Keys**                     | { id }                   |
 | **Functional Dependencies:** |                          |
 | FD1901                       | id → {id_achievement}    |
 | **NORMAL FORM**              | BCNF                     |
 
-| **TABLE R20**                | notification_post |
+| **TABLE R21**                | notification_post |
 | ---------------------------- | ----------------- |
 | **Keys**                     | { id }            |
 | **Functional Dependencies:** |                   |
