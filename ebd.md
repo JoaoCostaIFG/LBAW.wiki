@@ -24,7 +24,7 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**, reputation **NN DF** 0)                                                    |
+| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**, reputation **NN DF** 0)                                             |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
 | R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
@@ -40,7 +40,7 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 | R14                | question(**id** -> post, accepted_answer -> answer, title **UK NN**, bounty **NN CK** bounty>=0 AND bounty <= 500, closed **NN DF** false                                  |
 | R15                | topic(**id**, name **NN UK**)                                                                                                                                              |
 | R16                | topic_question(**id_topic** -> topic, **id_question** -> question)                                                                                                         |
-| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason)                                                                       |
+| R17                | report(**id_post** -> post, **reporter** -> user, date **NN DF** Today **CK** date <= today, reason, state **NN DF** Pending, reviewer -> moderator)                       |
 | R18                | notification(**id**, date **NN DF** Today **CK** date <= today, title **NN**, body, recipient -> user **NN**)                                                              |
 | R19                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                                     |
 | R20                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                                          |
@@ -60,9 +60,10 @@ because it is overlapping.
 
 ### 2. Domains
 
-| Domain Name | Domain Specification               |
-| ----------- | ---------------------------------- |
-| Today       | DATE DEFAULT CURRENT_DATE          |
+| Domain Name  | Domain Specification                     |
+| ------------ | ---------------------------------------- |
+| Today        | DATE DEFAULT CURRENT_DATE                |
+| ReportState  | ENUM ('Pending', 'Approved', 'Rejected') |
 
 ### 3. Schema validation
 
@@ -184,12 +185,12 @@ relation schemas is accomplished.
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
-| **TABLE R17**                | report                             |
-| ---------------------------- | ---------------------------------- |
-| **Keys**                     | { {id_post, reporter} }            |
-| **Functional Dependencies:** |                                    |
-| FD1701                       | id_post, reporter → {date, reason} |
-| **NORMAL FORM**              | BCNF                               |
+| **TABLE R17**                | report                                              |
+| ---------------------------- | --------------------------------------------------- |
+| **Keys**                     | { {id_post, reporter} }                             |
+| **Functional Dependencies:** |                                                     |
+| FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
+| **NORMAL FORM**              | BCNF                                                |
 
 | **TABLE R18**                | notification                        |
 | ---------------------------- | ----------------------------------- |
