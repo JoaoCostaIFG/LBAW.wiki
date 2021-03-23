@@ -23,13 +23,8 @@ schemas, attributes, domains, primary keys, foreign keys, and other integrity ru
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
-<<<<<<< HEAD
-|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture, reputation **NN DF** 0)                                                    |
-=======
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | R01                | user(**id**, name **NN**, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**, reputation **NN DF** 0)                                             |
->>>>>>> bc152f249fa430e1a929679e044ddf02a2edfcfa
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
 | R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
@@ -65,17 +60,10 @@ because it is overlapping.
 
 ### 2. Domains
 
-<<<<<<< HEAD
-| Domain Name | Domain Specification               |
-|-------------|------------------------------------|
-| Today       | CURRENT_DATE                       |
-| SafeDate    | DATE NOT NULL DEFAULT CURRENT_DATE |
-=======
 | Domain Name  | Domain Specification                     |
 | ------------ | ---------------------------------------- |
 | Today        | DATE DEFAULT CURRENT_DATE                |
 | report_state  | ENUM ('Pending', 'approved', 'rejected') |
->>>>>>> bc152f249fa430e1a929679e044ddf02a2edfcfa
 
 ### 3. Schema validation
 
@@ -197,21 +185,12 @@ relation schemas is accomplished.
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
-<<<<<<< HEAD
-| **TABLE R17**                | report                             |
-|------------------------------|------------------------------------|
-| **Keys**                     | { {id_post, reporter} }            |
-| **Functional Dependencies:** |                                    |
-| FD1701                       | id_post, reporter → {date, reason} |
-| **NORMAL FORM**              | BCNF                               |
-=======
 | **TABLE R17**                | report                                              |
 | ---------------------------- | --------------------------------------------------- |
 | **Keys**                     | { {id_post, reporter} }                             |
 | **Functional Dependencies:** |                                                     |
 | FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
 | **NORMAL FORM**              | BCNF                                                |
->>>>>>> bc152f249fa430e1a929679e044ddf02a2edfcfa
 
 | **TABLE R18**                | notification                        |
 |------------------------------|-------------------------------------|
@@ -601,9 +580,9 @@ $$ LANGUAGE plpgsql;
 | `SQL code`      |                            |
 ```sql
   SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
-  FROM question, post USING(id)
+  FROM question, post ON(question.id = post.id)
     to_tsquery($search) AS query, to_tsvector(question.title || ' ' || post.body) AS textsearch
-  WHERE query @@ textsearch\\ ORDER BY rank DESC;
+  WHERE query @@ textsearch ORDER BY rank DESC;
 ```
 
 | **Query**       | SELECT03                   |
@@ -612,10 +591,12 @@ $$ LANGUAGE plpgsql;
 | **Frequency**   | magnitude per time         |
 | `SQL code`      |                            |
 ```sql
-  SELECT answer.id, post.body, post.date
-  FROM answer
-    JOIN post ON post.id = answer.id
-  WHERE answer.id_question = $questionId;
+SELECT answer.id, post.body, post.date
+FROM answer 
+	JOIN answer_question
+    	ON(answer_question.id_answer = answer.id)
+	JOIN post ON post.id = answer.id
+WHERE answer_question.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT04                   |
@@ -626,7 +607,7 @@ $$ LANGUAGE plpgsql;
 ```sql
   SELECT comment.id, comment_post.body
   FROM comment JOIN post AS comment_post USING(id)
-  WHERE comment.id_question = $idQuestion
+  WHERE comment.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT05                   |
@@ -638,6 +619,76 @@ $$ LANGUAGE plpgsql;
   SELECT comment.id, comment_post.body
   FROM comment JOIN post AS comment_post USING(id)
   WHERE comment.id_answer = $idAnswer
+```
+
+> User Related Queries
+
+| **Query**       | SELECT06                   |
+|-----------------|----------------------------|
+| **Description** | Get User Information |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT id, name, username, email, about, picture, reputation
+  FROM "user"
+  WHERE "user".id = $userId;
+```
+
+| **Query**       | SELECT07                   |
+|-----------------|----------------------------|
+| **Description** | Get User Achievements      |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT achievement.title, achievement.body
+  FROM Achievement 
+    JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
+  WHERE user_id = $userId;
+```
+
+| **Query**       | SELECT08                   |
+|-----------------|----------------------------|
+| **Description** | Get User Achievements      |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+  SELECT achievement.title, achievement.body
+  FROM Achievement 
+    JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
+  WHERE user_id = $userId;
+```
+
+| **Query**       | SELECT09                   |
+|-----------------|----------------------------|
+| **Description** | Get User Notifications     |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+SELECT id, title, body
+FROM notification
+WHERE notification.recipient = $userId;
+```
+
+| **Query**       | SELECT10                   |
+|-----------------|----------------------------|
+| **Description** | Get Pending Topic Proposals |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+SELECT id, topic_name, date, reason
+FROM topic_proposal
+WHERE accepted = false;
+```
+
+| **Query**       | SELECT11                   |
+|-----------------|----------------------------|
+| **Description** | Get All Pending Reports |
+| **Frequency**   | magnitude per time         |
+| `SQL code`      |                            |
+```sql
+SELECT id_post, reporter, date, reason
+FROM report
+WHERE state = 'Pending';
 ```
 
 #### 1.3. Frequent Updates
