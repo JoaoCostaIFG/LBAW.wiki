@@ -359,7 +359,6 @@ CREATE TABLE post(
   id_owner INTEGER NOT NULL,
   body TEXT NOT NULL,
   score INTEGER NOT NULL DEFAULT 0,
-  --  score INTEGER NOT NULL DEFAULT 0,  -- derived attribute => view
   "date" Today NOT NULL CHECK ("date" <= CURRENT_DATE), -- posts can't be made in the future
   CONSTRAINT fk_owner
     FOREIGN KEY(id_owner)
