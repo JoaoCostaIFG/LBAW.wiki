@@ -249,7 +249,7 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 | **Query**       | SELECT01                 |
 | --------------- | ------------------------ |
 | **Description** | Search question by topic |
-| **Frequency**   | magnitude per time       |
+| **Frequency**   | hundreds per day         |
 | `SQL code`      |                          |
 
 ```sql
@@ -262,7 +262,7 @@ WHERE question.id = $questionId;
 | **Query**       | SELECT02                   |
 | --------------- | -------------------------- |
 | **Description** | Search question by content |
-| **Frequency**   | magnitude per time         |
+| **Frequency**   | hundreds per day           |
 | `SQL code`      |                            |
 
 ```sql
@@ -275,7 +275,7 @@ WHERE query @@ textsearch ORDER BY rank DESC;
 | **Query**       | SELECT03                  |
 | --------------- | ------------------------- |
 | **Description** | Get answers of a question |
-| **Frequency**   | magnitude per time        |
+| **Frequency**   | hundreds per day          |
 | `SQL code`      |                           |
 
 ```sql
@@ -290,7 +290,7 @@ WHERE answer_question.id_question = $idQuestion;
 | **Query**       | SELECT04                   |
 | --------------- | -------------------------- |
 | **Description** | Get comments of a question |
-| **Frequency**   | magnitude per time         |
+| **Frequency**   | hundreds per day           |
 | `SQL code`      |                            |
 
 ```sql
@@ -302,7 +302,7 @@ WHERE comment.id_question = $idQuestion;
 | **Query**       | SELECT05                  |
 | --------------- | ------------------------- |
 | **Description** | Get comments of an answer |
-| **Frequency**   | magnitude per time        |
+| **Frequency**   | hundreds per day          |
 | `SQL code`      |                           |
 
 ```sql
@@ -316,7 +316,7 @@ WHERE comment.id_answer = $idAnswer
 | **Query**       | SELECT06             |
 | --------------- | -------------------- |
 | **Description** | Get User Information |
-| **Frequency**   | magnitude per time   |
+| **Frequency**   | hundreds per day     |
 | `SQL code`      |                      |
 
 ```sql
@@ -328,7 +328,7 @@ WHERE "user".id = $userId;
 | **Query**       | SELECT07              |
 | --------------- | --------------------- |
 | **Description** | Get User Achievements |
-| **Frequency**   | magnitude per time    |
+| **Frequency**   | dozens per month      |
 | `SQL code`      |                       |
 
 ```sql
@@ -338,23 +338,10 @@ FROM Achievement
 WHERE user_id = $userId;
 ```
 
-| **Query**       | SELECT08              |
-| --------------- | --------------------- |
-| **Description** | Get User Achievements |
-| **Frequency**   | magnitude per time    |
-| `SQL code`      |                       |
-
-```sql
-SELECT achievement.title, achievement.body
-FROM Achievement
-  JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
-WHERE user_id = $userId;
-```
-
-| **Query**       | SELECT09               |
+| **Query**       | SELECT08               |
 | --------------- | ---------------------- |
 | **Description** | Get User Notifications |
-| **Frequency**   | magnitude per time     |
+| **Frequency**   | hundreds per month     |
 | `SQL code`      |                        |
 
 ```sql
@@ -363,10 +350,10 @@ FROM notification
 WHERE notification.recipient = $userId;
 ```
 
-| **Query**       | SELECT10                    |
+| **Query**       | SELECT09                    |
 | --------------- | --------------------------- |
 | **Description** | Get Pending Topic Proposals |
-| **Frequency**   | magnitude per time          |
+| **Frequency**   | dozens per month            |
 | `SQL code`      |                             |
 
 ```sql
@@ -375,10 +362,10 @@ FROM topic_proposal
 WHERE accepted = false;
 ```
 
-| **Query**       | SELECT11                |
+| **Query**       | SELECT10                |
 | --------------- | ----------------------- |
 | **Description** | Get All Pending Reports |
-| **Frequency**   | magnitude per time      |
+| **Frequency**   | dozens per month        |
 | `SQL code`      |                         |
 
 ```sql
