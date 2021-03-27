@@ -684,7 +684,7 @@ FOR EACH ROW EXECUTE FUNCTION reputation();
 
 | **Trigger**     | TRIGGER03                                                               |
 |-----------------|-------------------------------------------------------------------------|
-| **Description** | ??? |
+| **Description** | Used in order to achieve better search results for users                |
 
 ```sql
 CREATE OR REPLACE FUNCTION user_search_update()
@@ -712,7 +712,7 @@ DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
 
 | **Trigger**     | TRIGGER04                                                               |
 |-----------------|-------------------------------------------------------------------------|
-| **Description** | ???            |
+| **Description** | Used in order to achieve better search results for questions            |
 
 ```sql
 CREATE OR REPLACE FUNCTION question_search_update()
@@ -740,7 +740,7 @@ FOR EACH ROW EXECUTE FUNCTION question_search_update();
 
 | **Trigger**     | TRIGGER05                                                               |
 |-----------------|-------------------------------------------------------------------------|
-| **Description** | ???            |
+| **Description** | Used in order to achieve better search results for topics               |
 
 ```sql
 CREATE OR REPLACE FUNCTION topic_search_update()
@@ -779,13 +779,6 @@ FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
 ## Annex A. SQL Code
 
-> The database scripts are included in this annex to the EBD component.
-> 
-> The database creation script and the population script should be presented as separate elements.
-> The creation script includes the code necessary to build (and rebuild) the database.
-> The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> This code should also be included in the group's git repository and links added here.
 
 ### A.1. Database schema
 
