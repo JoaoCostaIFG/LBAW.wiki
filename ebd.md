@@ -235,7 +235,6 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 
 > Estimate of tuples at each relation.
 
-<<<<<<< HEAD
 | **Relation reference** | **Relation Name**        | **Order of magnitude** | **Estimated growth** |
 |------------------------|--------------------------|------------------------|----------------------|
 | R01                    | user                     | tens of thousands      | dozens per day       |
@@ -259,14 +258,6 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 | R19                    | notification             | hundreds of thousands  | hundreds per day     |
 | R20                    | notification_achievement | hundreds of thousands  | dozens per day       |
 | R21                    | notification_post        | tens of thousands      | dozens per day       |
-=======
-| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
-| ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
->>>>>>> 7c7700ef2f502691bbb16ac62b1cfe4503345b18
 
 #### 1.2. Frequent Queries
 
@@ -364,26 +355,8 @@ FROM Achievement
 WHERE user_id = $userId;
 ```
 
-<<<<<<< HEAD
-| **Query**       | SELECT08              |
-|-----------------|-----------------------|
-| **Description** | Get User Achievements |
-| **Frequency**   | magnitude per time    |
-| `SQL code`      |                       |
-
-```sql
-SELECT achievement.title, achievement.body
-FROM Achievement
-  JOIN Achieved ON (Achievement.id = Achieved.id_achievement)
-WHERE user_id = $userId;
-```
-
-| **Query**       | SELECT09               |
-|-----------------|------------------------|
-=======
 | **Query**       | SELECT08               |
 | --------------- | ---------------------- |
->>>>>>> 7c7700ef2f502691bbb16ac62b1cfe4503345b18
 | **Description** | Get User Notifications |
 | **Frequency**   | hundreds per month     |
 | `SQL code`      |                        |
@@ -394,13 +367,8 @@ FROM notification
 WHERE notification.recipient = $userId;
 ```
 
-<<<<<<< HEAD
-| **Query**       | SELECT10                    |
-|-----------------|-----------------------------|
-=======
 | **Query**       | SELECT09                    |
 | --------------- | --------------------------- |
->>>>>>> 7c7700ef2f502691bbb16ac62b1cfe4503345b18
 | **Description** | Get Pending Topic Proposals |
 | **Frequency**   | dozens per month            |
 | `SQL code`      |                             |
@@ -411,13 +379,8 @@ FROM topic_proposal
 WHERE accepted = false;
 ```
 
-<<<<<<< HEAD
-| **Query**       | SELECT11                |
-|-----------------|-------------------------|
-=======
 | **Query**       | SELECT10                |
 | --------------- | ----------------------- |
->>>>>>> 7c7700ef2f502691bbb16ac62b1cfe4503345b18
 | **Description** | Get All Pending Reports |
 | **Frequency**   | dozens per month        |
 | `SQL code`      |                         |
