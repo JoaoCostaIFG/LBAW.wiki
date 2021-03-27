@@ -227,11 +227,9 @@ relations are also in the BCNF.
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-> Brief presentation of the artefact goals.
+This artefact contains tuple estimations, the most frequent queries, most frequent updates, indices, triggers and transactions.
 
 ### 1. Database Workload
-
-> A study of the predicted system load (database load), organized in subsections.
 
 #### 1.1. Tuple Estimation
 
@@ -470,7 +468,7 @@ WHERE state = 'Pending';
 
 Changes made to the first submission:
 
-1. ---
+None
 
 ---
 
