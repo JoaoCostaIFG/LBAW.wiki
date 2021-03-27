@@ -607,12 +607,164 @@ DELETE FROM post
 
 ### 3. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
-
 | **Trigger**     | TRIGGER01                                                               |
 |-----------------|-------------------------------------------------------------------------|
-| **Description** | Trigger description, including reference to the business rules involved |
-| `SQL code`      |                                                                         |
+| **Description** | The score of a post is the sum of its votes                             |
+
+```sql
+CREATE OR REPLACE FUNCTION score()
+RETURNS TRIGGER
+AS $$
+  DECLARE
+    val integer;
+    post_id integer;
+  BEGIN
+    IF (TG_OP = 'DELETE') THEN
+      val := -OLD.value;
+      post_id := OLD.id_post;
+    ELSIF (TG_OP = 'UPDATE') THEN
+      val := -OLD.value + NEW.value;
+      post_id := NEW.id_post;
+    ELSIF (TG_OP = 'INSERT') THEN
+      val := NEW.value;
+      post_id := NEW.id_post;
+    END IF;
+
+    UPDATE post
+    SET score = score + val
+    WHERE id = post_id;
+    RETURN NULL; -- result is ignored since this is an AFTER trigger
+  END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
+CREATE TRIGGER update_score
+  AFTER DELETE OR INSERT OR UPDATE
+  ON vote
+  FOR EACH ROW EXECUTE FUNCTION score();
+```
+
+| **Trigger**     | TRIGGER02                                                               |
+|-----------------|-------------------------------------------------------------------------|
+| **Description** | The reputation of a user depends on the score of their posts            |
+
+```sql
+CREATE OR REPLACE FUNCTION reputation()
+RETURNS TRIGGER
+AS $$
+  DECLARE
+    val integer;
+    owner_id integer;
+  BEGIN
+    IF (TG_OP = 'DELETE') THEN
+      val := -OLD.reputation;
+      owner_id := OLD.id_owner;
+    ELSIF (TG_OP = 'UPDATE') THEN
+      val := -OLD.reputation + NEW.reputation;
+      owner_id := NEW.id_owner;
+    ELSIF (TG_OP = 'INSERT') THEN
+      val := NEW.value;
+      owner_id := NEW.id_owner;
+    END IF;
+
+    UPDATE "user"
+    SET reputation = reputation + val
+    WHERE id = owner_id;
+
+    RETURN NULL; -- result is ignored since this is an AFTER trigger
+  END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS update_reputation ON post CASCADE;
+CREATE TRIGGER update_reputation
+AFTER DELETE OR INSERT OR UPDATE
+OF score ON post
+FOR EACH ROW EXECUTE FUNCTION reputation();
+```
+
+| **Trigger**     | TRIGGER03                                                               |
+|-----------------|-------------------------------------------------------------------------|
+| **Description** | ??? |
+
+```sql
+CREATE OR REPLACE FUNCTION user_search_update()
+RETURNS TRIGGER
+AS $$
+  BEGIN
+  IF (TG_OP = 'INSERT') THEN
+    NEW.username_tsv = to_tsvector('english', NEW.username);
+  ELSIF (TG_OP = 'UPDATE') THEN
+    IF NEW.username <> OLD.username THEN
+      NEW.username = to_tsvector('english', NEW.username);
+    END IF;
+  END IF;
+
+  RETURN NEW;
+  END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
+  CREATE TRIGGER user_search_update_trigger
+  BEFORE INSERT OR UPDATE
+  ON "user"
+  FOR EACH ROW EXECUTE FUNCTION user_search_update();
+```
+
+| **Trigger**     | TRIGGER04                                                               |
+|-----------------|-------------------------------------------------------------------------|
+| **Description** | ???            |
+
+```sql
+CREATE OR REPLACE FUNCTION question_search_update()
+RETURNS TRIGGER
+AS $$
+  BEGIN
+    IF (TG_OP = 'INSERT') THEN
+      NEW.title_tsv = to_tsvector('english', NEW.title);
+    ELSIF (TG_OP = 'UPDATE') THEN
+      IF NEW.title <> OLD.title THEN
+        NEW.title_tsv = to_tsvector('english', NEW.title);
+      END IF;
+    END IF;
+
+    RETURN NEW;
+  END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS question_search_update_trigger ON question CASCADE;
+CREATE TRIGGER question_search_update_trigger
+BEFORE INSERT OR UPDATE
+ON question
+FOR EACH ROW EXECUTE FUNCTION question_search_update();
+```
+
+| **Trigger**     | TRIGGER05                                                               |
+|-----------------|-------------------------------------------------------------------------|
+| **Description** | ???            |
+
+```sql
+CREATE OR REPLACE FUNCTION topic_search_update()
+RETURNS TRIGGER
+AS $$
+  BEGIN
+    IF (TG_OP = 'INSERT') THEN
+      NEW.name_tsv = to_tsvector('english', NEW.name);
+    ELSIF (TG_OP = 'UPDATE') THEN
+      IF NEW.name <> OLD.name THEN
+        NEW.name_tsv = to_tsvector('english', NEW.name);
+      END IF;
+    END IF;
+
+    RETURN NEW;
+  END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS topic_search_update_trigger ON topic CASCADE;
+CREATE TRIGGER topic_search_update_trigger
+BEFORE INSERT OR UPDATE
+ON topic
+FOR EACH ROW EXECUTE FUNCTION topic_search_update();
+```
 
 ### 4. Transactions
 
