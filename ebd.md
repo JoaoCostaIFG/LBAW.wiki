@@ -233,8 +233,6 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 
 #### 1.1. Tuple Estimation
 
-> Estimate of tuples at each relation.
-
 | **Relation reference** | **Relation Name**        | **Order of magnitude** | **Estimated growth** |
 |------------------------|--------------------------|------------------------|----------------------|
 | R01                    | user                     | tens of thousands      | dozens per day       |
@@ -267,7 +265,6 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 |-----------------|--------------------------|
 | **Description** | Search question by topic |
 | **Frequency**   | hundreds per day         |
-| `SQL code`      |                          |
 
 ```sql
 SELECT question.id, question.title
@@ -280,7 +277,6 @@ WHERE question.id = $questionId;
 |-----------------|----------------------------|
 | **Description** | Search question by content |
 | **Frequency**   | hundreds per day           |
-| `SQL code`      |                            |
 
 ```sql
 SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
@@ -293,7 +289,6 @@ WHERE query @@ textsearch ORDER BY rank DESC;
 |-----------------|---------------------------|
 | **Description** | Get answers of a question |
 | **Frequency**   | hundreds per day          |
-| `SQL code`      |                           |
 
 ```sql
 SELECT answer.id, post.body, post.date
@@ -308,7 +303,6 @@ WHERE answer_question.id_question = $idQuestion;
 |-----------------|----------------------------|
 | **Description** | Get comments of a question |
 | **Frequency**   | hundreds per day           |
-| `SQL code`      |                            |
 
 ```sql
 SELECT comment.id, comment_post.body
@@ -320,7 +314,6 @@ WHERE comment.id_question = $idQuestion;
 |-----------------|---------------------------|
 | **Description** | Get comments of an answer |
 | **Frequency**   | hundreds per day          |
-| `SQL code`      |                           |
 
 ```sql
 SELECT comment.id, comment_post.body
@@ -334,7 +327,6 @@ WHERE comment.id_answer = $idAnswer
 |-----------------|----------------------|
 | **Description** | Get User Information |
 | **Frequency**   | hundreds per day     |
-| `SQL code`      |                      |
 
 ```sql
 SELECT id, name, username, email, about, picture, reputation
@@ -346,7 +338,6 @@ WHERE "user".id = $userId;
 |-----------------|-----------------------|
 | **Description** | Get User Achievements |
 | **Frequency**   | dozens per month      |
-| `SQL code`      |                       |
 
 ```sql
 SELECT achievement.title, achievement.body
@@ -359,7 +350,6 @@ WHERE user_id = $userId;
 |-----------------|------------------------|
 | **Description** | Get User Notifications |
 | **Frequency**   | hundreds per month     |
-| `SQL code`      |                        |
 
 ```sql
 SELECT id, title, body
@@ -371,7 +361,6 @@ WHERE notification.recipient = $userId;
 |-----------------|-----------------------------|
 | **Description** | Get Pending Topic Proposals |
 | **Frequency**   | dozens per month            |
-| `SQL code`      |                             |
 
 ```sql
 SELECT id, topic_name, date, reason
@@ -383,7 +372,6 @@ WHERE accepted = false;
 |-----------------|-------------------------|
 | **Description** | Get All Pending Reports |
 | **Frequency**   | dozens per month        |
-| `SQL code`      |                         |
 
 ```sql
 SELECT id_post, reporter, date, reason
@@ -395,7 +383,6 @@ WHERE state = 'Pending';
 |-----------------|-----------------------------------|
 | **Description** | Get All Posts within a date range |
 | **Frequency**   | dozens per day                    |
-| `SQL code`      |                                   |
 
 ```sql
 SELECT body, score, date
@@ -407,7 +394,6 @@ WHERE date between $start_date AND $end_date
 |-----------------|-------------------------|
 | **Description** | Get All Posts of a User |
 | **Frequency**   | dozens per day          |
-| `SQL code`      |                         |
 
 ```sql
 SELECT body, score, date
@@ -417,13 +403,132 @@ WHERE id_owner = $id_user;
 
 #### 1.3. Frequent Updates
 
-> Most important updates (INSERT, UPDATE, DELETE) and their frequency.
-
 | **Query**       | UPDATE01                               |
 |-----------------|----------------------------------------|
-| **Description** | One sentence describing the query goal |
-| **Frequency**   | magnitude per time                     |
-| `SQL code`      |                                        |
+| **Description** | Votes on a post                        |
+| **Frequency**   | hundreds per day                       |
+
+```sql
+INSERT INTO vote (id_post, id_user, value) VALUES
+  ($id_post, $id_user, $value)
+```
+
+
+| **Query**       | UPDATE02                               |
+|-----------------|----------------------------------------|
+| **Description** | Accept an answer                       |
+| **Frequency**   | dozens per month                       |
+
+```sql
+UPDATE question SET
+  accepted_answer = $accepted_answer, closed = TRUE
+  WHERE id = $id
+```
+
+
+| **Query**       | UPDATE03                               |
+|-----------------|----------------------------------------|
+| **Description** | Update user information                |
+| **Frequency**   | dozens per month                       |
+
+```sql
+UPDATE "user" SET
+  name = $name, about = $about, picture = $picture
+  WHERE id = $id
+```
+
+| **Query**       | UPDATE04                               |
+|-----------------|----------------------------------------|
+| **Description** | Update vote                            |
+| **Frequency**   | hundreds per day                       |
+
+```sql
+UPDATE vote SET
+  value = $value
+  WHERE id_post = $id_post AND id_user = $id_user
+```
+
+| **Query**       | INSERT01                               |
+|-----------------|----------------------------------------|
+| **Description** | Creates new post                       |
+| **Frequency**   | dozens per day                         |
+
+```sql
+INSERT INTO post (id_owner, body) VALUES
+  ($id_user, $body)
+```
+
+| **Query**       | INSERT02                               |
+|-----------------|----------------------------------------|
+| **Description** | Create new question                    |
+| **Frequency**   | dozens per day                         |
+
+```sql
+INSERT INTO question (id, title, bounty) VALUES
+  ($id, $title, $bounty)
+```
+
+| **Query**       | INSERT03                               |
+|-----------------|----------------------------------------|
+| **Description** | Create new answer                      |
+| **Frequency**   | dozens per day                         |
+
+```sql
+INSERT INTO answer (id) VALUES
+  ($id)
+```
+
+| **Query**       | INSERT04                               |
+|-----------------|----------------------------------------|
+| **Description** | Create new comment to a question       |
+| **Frequency**   | units per day                          |
+
+```sql
+INSERT INTO comment (id, id_question) VALUES
+  ($id, $id_question)
+```
+
+| **Query**       | INSERT05                               |
+|-----------------|----------------------------------------|
+| **Description** | Create new comment to an answer        |
+| **Frequency**   | units per day                          |
+
+```sql
+INSERT INTO comment (id, id_answer) VALUES
+  ($id, $id_answer)
+```
+
+| **Query**       | INSERT06                               |
+|-----------------|----------------------------------------|
+| **Description** | New user registered*                   |
+| **Frequency**   | dozens per day                         |
+
+```sql
+INSERT INTO "user" (name, username, password, email) VALUES
+  ($username, $username, $password, $email)
+```
+**When a user registers an account, the name of the account is by default the users' username*
+
+| **Query**       | DELETE01                               |
+|-----------------|----------------------------------------|
+| **Description** | Delete vote                            |
+| **Frequency**   | units per day                          |
+
+```sql
+DELETE FROM vote
+  WHERE id_post = $id_post AND id_user = $id_user
+```
+
+| **Query**       | DELETE02                               |
+|-----------------|----------------------------------------|
+| **Description** | Delete post                            |
+| **Frequency**   | units per day                          |
+
+```sql
+DELETE FROM post
+  WHERE id = $id
+```
+
 
 ### 2. Proposed Indices
 
