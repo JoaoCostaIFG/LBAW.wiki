@@ -235,12 +235,12 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 
 > Estimate of tuples at each relation.
 
-| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |          |     |                  |
-| ---------------------- | ----------------- | ---------------------- | -------------------- | -------- | --- | ---------------- |
-| R01                    | Table1            | units                  | dozens               | hundreds | etc | order per time   |
-| R02                    | Table2            | units                  | dozens               | hundreds | etc | dozens per month |
-| R03                    | Table3            | units                  | dozens               | hundreds | etc | hundreds per day |
-| R04                    | Table4            | units                  | dozens               | hundreds | etc | no growth        |
+| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
+| ------------------ | ------------- | ------------------------- | -------- |
+| R01                | Table1        | units|dozens|hundreds|etc | order per time |
+| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
+| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
+| R04                | Table4        | units|dozens|hundreds|etc | no growth |
 
 #### 1.2. Frequent Queries
 
