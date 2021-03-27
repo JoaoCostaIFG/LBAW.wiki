@@ -354,7 +354,7 @@ WHERE user_id = $userId;
 ```
 
 | **Query**       | SELECT08               |
-| --------------- | ---------------------- |
+|-----------------|------------------------|
 | **Description** | Get User Notifications |
 | **Frequency**   | hundreds per month     |
 | `SQL code`      |                        |
@@ -366,7 +366,7 @@ WHERE notification.recipient = $userId;
 ```
 
 | **Query**       | SELECT09                    |
-| --------------- | --------------------------- |
+|-----------------|-----------------------------|
 | **Description** | Get Pending Topic Proposals |
 | **Frequency**   | dozens per month            |
 | `SQL code`      |                             |
@@ -378,7 +378,7 @@ WHERE accepted = false;
 ```
 
 | **Query**       | SELECT10                |
-| --------------- | ----------------------- |
+|-----------------|-------------------------|
 | **Description** | Get All Pending Reports |
 | **Frequency**   | dozens per month        |
 | `SQL code`      |                         |
@@ -387,6 +387,30 @@ WHERE accepted = false;
 SELECT id_post, reporter, date, reason
 FROM report
 WHERE state = 'Pending';
+```
+
+| **Query**       | SELECT11                          |
+|-----------------|-----------------------------------|
+| **Description** | Get All Posts within a date range |
+| **Frequency**   | dozens per day                    |
+| `SQL code`      |                                   |
+
+```sql
+SELECT body, score, date
+FROM Post
+WHERE date between $start_date AND $end_date
+```
+
+| **Query**       | SELECT12                |
+|-----------------|-------------------------|
+| **Description** | Get All Posts of a User |
+| **Frequency**   | dozens per day          |
+| `SQL code`      |                         |
+
+```sql
+SELECT body, score, date
+FROM Post
+WHERE id_owner = $id_user;
 ```
 
 #### 1.3. Frequent Updates
@@ -544,16 +568,60 @@ DELETE FROM post
 
 > Indices proposed to improve performance of the identified queries.
 
-| **Index**           | IDX01                                  |
-|---------------------|----------------------------------------|
-| **Related queries** | SELECT01, ...                          |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`          |                                        |
+| **Index**           | IDX01                                                                       |
+|---------------------|-----------------------------------------------------------------------------|
+| **Related queries** | SELECT11                                                                    |
+| **Relation**        | post                                                                        |
+| **Attribute**       | date                                                                        |
+| **Type**            | B-tree                                                                      |
+| **Cardinality**     | high                                                                        |
+| **Clustering**      | No                                                                          |
+| **Justification**   | To allow the search of post by range faster; B-Tree to allow ranged queries |
+| `SQL code`          |                                                                             |
+
+| **Index**           | IDX02                                                                                                                     |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------|
+| **Related queries** | SELECT03                                                                                                                  |
+| **Relation**        | answer_question                                                                                                           |
+| **Attribute**       | id_question                                                                                                               |
+| **Type**            | Hash                                                                                                                      |
+| **Cardinality**     | medium                                                                                                                    |
+| **Clustering**      | Yes                                                                                                                       |
+| **Justification**   | To allow searching for all answers of a specific question; Used when loading a question page, so executed very frequently |
+| `SQL code`          |                                                                                                                           |
+
+| **Index**           | IDX03                                                                                          |
+|---------------------|------------------------------------------------------------------------------------------------|
+| **Related queries** | SELECT12                                                                                       |
+| **Relation**        | post                                                                                           |
+| **Attribute**       | id_owner                                                                                       |
+| **Type**            | Hash                                                                                           |
+| **Cardinality**     | high                                                                                           |
+| **Clustering**      | No                                                                                             |
+| **Justification**   | To allow searching for all posts of a given user. Highly used when requesting a user's profile |
+| `SQL code`          |                                                                                                |
+
+| **Index**           | IDX04                                                                                                 |
+|---------------------|-------------------------------------------------------------------------------------------------------|
+| **Related queries** | SELECT08                                                                                              |
+| **Relation**        | achieved                                                                                              |
+| **Attribute**       | user_id                                                                                               |
+| **Type**            | Hash                                                                                                  |
+| **Cardinality**     | high                                                                                                  |
+| **Clustering**      | No                                                                                                    |
+| **Justification**   | To allow searching for all achievements of a given user. Highly used when requesting a user's profile |
+| `SQL code`          |                                                                                                       |
+
+| **Index**           | IDX05                                                                          |
+|---------------------|--------------------------------------------------------------------------------|
+| **Related queries** | SELECT11                                                                       |
+| **Relation**        | report                                                                         |
+| **Attribute**       | state                                                                          |
+| **Type**            | Hash                                                                           |
+| **Cardinality**     | Small                                                                          |
+| **Clustering**      | No                                                                             |
+| **Justification**   | To allow searching for all pending reports. Highly used on the moderation page |
+| `SQL code`          |                                                                                |
 
 #### 2.2. Full-text Search Indices
 
