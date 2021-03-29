@@ -762,7 +762,7 @@ FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
 | **Trigger**     | TRIGGER06                                                 |
 |-----------------|-----------------------------------------------------------|
-| **Description** | Used in order to achieve better search results for topics |
+| **Description** | A closed question cannot be re-opened.                    |
 
 ```sql
 CREATE OR REPLACE FUNCTION reopen_question() RETURNS TRIGGER AS
@@ -778,9 +778,36 @@ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
 CREATE TRIGGER reopen_question_trigger
-  BEFORE UPDATE ON question
-  FOR EACH ROW
-  EXECUTE PROCEDURE reopen_question(); 
+BEFORE UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE reopen_question(); 
+```
+
+| **Trigger**     | TRIGGER07                                                 |
+|-----------------|-----------------------------------------------------------|
+| **Description** | A user cannot vote on its own post.                       |
+
+```sql
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    owner integer;
+  BEGIN
+      owner := (SELECT id_owner FROM post WHERE id = NEW.id_post);
+      
+      IF (owner = NEW.id_user) THEN
+        RAISE EXCEPTION 'A user can not vote on its own post.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS vote_trigger ON vote CASCADE;
+CREATE TRIGGER vote_trigger
+BEFORE INSERT OR UPDATE ON vote
+FOR EACH ROW
+EXECUTE PROCEDURE vote(); 
 ```
 
 ### 4. Transactions
