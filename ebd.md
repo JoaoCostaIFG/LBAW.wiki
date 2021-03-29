@@ -444,6 +444,8 @@ UPDATE vote SET
   WHERE id_post = $id_post AND id_user = $id_user
 ```
 
+#### 1.4. Frequent Inserts
+
 | **Query**       | INSERT01         |
 | --------------- | ---------------- |
 | **Description** | Creates new post |
@@ -500,8 +502,8 @@ INSERT INTO comment (id, id_answer) VALUES
 | **Frequency**   | dozens per day        |
 
 ```sql
-INSERT INTO "user" (name, username, password, email) VALUES
-  ($username, $username, $password, $email)
+INSERT INTO "user" (username, password, email) VALUES
+  ($username, $password, $email)
 ```
 
 | **Query**       | INSERT07         |
@@ -514,7 +516,7 @@ INSERT INTO vote (id_post, id_user, value) VALUES
   ($id_post, $id_user, $value)
 ```
 
-\*_When a user registers an account, the name of the account is by default the users' username_
+#### 1.5. Frequent Deletes
 
 | **Query**       | DELETE01      |
 | --------------- | ------------- |
@@ -812,8 +814,6 @@ EXECUTE PROCEDURE vote();
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
-
 | SQL Reference       | Insert a new Question                                                                                                                                                                                      |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Justification       | When inserting a question, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
@@ -852,16 +852,7 @@ END TRANSACTION;
 
 ## Annex A. SQL Code
 
-> The database scripts are included in this annex to the EBD component.
->
-> The database creation script and the population script should be presented as separate elements.
-> The creation script includes the code necessary to build (and rebuild) the database.
-> The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> This code should also be included in the group's git repository and links added here.
-
 ### A.1. Database schema
-
 ```sql
 -- CLEANUP
 DROP DOMAIN IF EXISTS Today CASCADE;
@@ -900,7 +891,7 @@ CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
   name TEXT,
   username TEXT UNIQUE NOT NULL,
-  username_tsv TSVECTOR NOT NULL,
+  search TSVECTOR NOT NULL,
   password TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
   about TEXT,
@@ -964,7 +955,7 @@ CREATE TABLE topic_proposal(
     FOREIGN KEY(id_user)
       REFERENCES "user"(id),
   CONSTRAINT fk_admin
-    FOREIGN KEY(id_user)
+    FOREIGN KEY(id_admin)
       REFERENCES administrator(id)
 );
 
@@ -1014,7 +1005,7 @@ CREATE TABLE question(
   id INTEGER PRIMARY KEY,
   accepted_answer INTEGER,
   title TEXT UNIQUE NOT NULL,
-  title_tsv TSVECTOR NOT NULL,
+  search TSVECTOR NOT NULL,
   bounty smallint NOT NULL CHECK (
     bounty >= 0
     AND bounty <= 500
@@ -1071,7 +1062,7 @@ CREATE TABLE comment(
 CREATE TABLE vote(
   id_post INTEGER,
   id_user INTEGER,
-  value smallint CHECK (
+  value smallint NOT NULL CHECK (
     value = 1
     OR value = -1
   ),
@@ -1107,7 +1098,7 @@ CREATE TABLE edit_proposal(
 CREATE TABLE topic(
   id SERIAL PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
-  name_tsv TSVECTOR NOT NULL
+  search TSVECTOR NOT NULL
 );
 
 -- R17
@@ -1195,14 +1186,14 @@ CREATE INDEX question_idx ON answer_question USING hash (id_question);
 CREATE INDEX owner_idx ON post USING hash (id_owner);
 CREATE INDEX user_idx ON achieved USING hash (id_user);
 CREATE INDEX state_idx ON report USING hash ("state");
-CREATE INDEX user_search_idx ON "user" USING GiST (username_tsv);
-CREATE INDEX question_search_idx ON question USING GiST (title_tsv);
-CREATE INDEX topic_search_idx ON topic USING GIN (name_tsv);
+CREATE INDEX user_search_idx ON "user" USING GiST (search);
+CREATE INDEX question_search_idx ON question USING GiST (search);
+CREATE INDEX topic_search_idx ON topic USING GIN (search);
 
 
 -- FUNCTIONS
 -- used to store the derived attribute 'score' (see comment in vote table)
-CREATE OR REPLACE FUNCTION score()
+CREATE OR REPLACE FUNCTION on_score_change()
 RETURNS TRIGGER
 AS $$
   DECLARE
@@ -1220,34 +1211,16 @@ AS $$
       post_id := NEW.id_post;
     END IF;
 
+    -- update the question score
     UPDATE post
     SET score = score + val
     WHERE id = post_id;
-    RETURN NULL; -- result is ignored since this is an AFTER trigger
-  END;
-$$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION reputation()
-RETURNS TRIGGER
-AS $$
-  DECLARE
-    val integer;
-    owner_id integer;
-  BEGIN
-    IF (TG_OP = 'DELETE') THEN
-      val := -OLD.reputation;
-      owner_id := OLD.id_owner;
-    ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.reputation + NEW.reputation;
-      owner_id := NEW.id_owner;
-    ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
-      owner_id := NEW.id_owner;
-    END IF;
-
-    UPDATE "user"
+    -- update the question's owner reputation
+    UPDATE "user" as u
     SET reputation = reputation + val
-    WHERE id = owner_id;
+    FROM post as p
+    WHERE p.id = post_id and p.id_owner = u.id;
 
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
@@ -1258,10 +1231,11 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    NEW.username = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
+    --  NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
+    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.username = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
+      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
     END IF;
   END IF;
 
@@ -1272,12 +1246,19 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION question_search_update()
 RETURNS TRIGGER
 AS $$
+  DECLARE
+    b text;
   BEGIN
+    -- get the body
+    b := (SELECT body
+           FROM post
+		   WHERE post.id = NEW.id);
+
     IF (TG_OP = 'INSERT') THEN
-      NEW.title_tsv = to_tsvector('english', NEW.title);
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.title <> OLD.title THEN
-        NEW.title_tsv = to_tsvector('english', NEW.title);
+        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
       END IF;
     END IF;
 
@@ -1290,10 +1271,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
     IF (TG_OP = 'INSERT') THEN
-      NEW.name_tsv = to_tsvector('english', NEW.name);
+      NEW.search = to_tsvector('english', NEW.name);
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.name <> OLD.name THEN
-        NEW.name_tsv = to_tsvector('english', NEW.name);
+        NEW.seach = to_tsvector('english', NEW.name);
       END IF;
     END IF;
 
@@ -1301,19 +1282,38 @@ AS $$
   END;
 $$ LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION reopen_question() RETURNS TRIGGER AS
+$$
+BEGIN
+    IF (OLD.closed <> NEW.closed and OLD.closed = TRUE) THEN
+      RAISE EXCEPTION 'A closed question can not be re-opened.';
+    END IF;
+    RETURN NEW;
+END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    owner integer;
+  BEGIN
+      owner := (SELECT id_owner FROM post WHERE id = NEW.id_post);
+      
+      IF (owner = NEW.id_user) THEN
+        RAISE EXCEPTION 'A user can not vote on its own post.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
 
 -- TRIGGERS
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
 AFTER DELETE OR INSERT OR UPDATE
 ON vote
-FOR EACH ROW EXECUTE FUNCTION score();
-
-DROP TRIGGER IF EXISTS update_reputation ON post CASCADE;
-CREATE TRIGGER update_reputation
-AFTER DELETE OR INSERT OR UPDATE
-OF score ON post
-FOR EACH ROW EXECUTE FUNCTION reputation();
+FOR EACH ROW EXECUTE FUNCTION on_score_change();
 
 DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
 CREATE TRIGGER user_search_update_trigger
@@ -1333,25 +1333,43 @@ BEFORE INSERT OR UPDATE
 ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
+DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
+CREATE TRIGGER reopen_question_trigger
+BEFORE UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE reopen_question(); 
+
+DROP TRIGGER IF EXISTS vote_trigger ON vote CASCADE;
+CREATE TRIGGER vote_trigger
+BEFORE INSERT OR UPDATE ON vote
+FOR EACH ROW
+EXECUTE PROCEDURE vote(); 
+ 
+
 -- TRANSACTIONS
 --1
-BEGIN TRANSACTION;
-INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
-END TRANSACTION;
+-- BEGIN TRANSACTION;
+-- INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
+-- INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
+-- END TRANSACTION;
 
 --2
-BEGIN TRANSACTION;
-SELECT COUNT(*) FROM question
-WHERE id_owner = $user;
+-- BEGIN TRANSACTION;
+-- SELECT COUNT(*) FROM question
+-- WHERE id_owner = $user;
 
-SELECT * FROM question
-JOIN post ON(post.id = question.id)
-WHERE id_owner = $user
-ORDER BY post."date"
-LIMIT 10;
-END TRANSACTION;
+-- SELECT * FROM question
+-- JOIN post ON(post.id = question.id)
+-- WHERE id_owner = $user
+-- ORDER BY post."date"
+-- LIMIT 10;
+-- END TRANSACTION;
 
+```
+
+### A.2. Database population
+
+```sql
 -- R01
 insert into "user" (id, name, username, password, email, about, picture, reputation) values
   (1, 'Torrance Jerrom', 'tjerrom0', 'YeBGgmC', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', 'http://dummyimage.com/102x100.png/ff4444/ffffff', 612),
@@ -1402,47 +1420,70 @@ insert into news (id, author, title, subtitle, body, date) values
   (2, 1, 'We have reached 100 members.', 'Our community is growing.', 'Thank you everyone for trusting us.', '2021-03-15');
 
 -- R06
--- INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES
+INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES 
+  (1, 3, NULL, 'zig', '2020-03-28', 'interesting language', false),
+  (2, 1, 1, 'c++', '2020-03-28','i like c plus plus', false);
+
+-- R07
+INSERT INTO achievement(id, title, body) VALUES
+  (1, 'Post first question', 'You posted your first question on Segmentation Fault'),
+  (2, 'Get first accepted answer', 'An answer you posted was chosen as the accepted answer');
+
+-- R08
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (1, 1, '2008-12-17');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (5, 1, '2008-09-25');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (9, 1, '2011-04-23');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (12, 1, '2021-03-28');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (15, 1, '2019-08-22');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (3, 2, '2010-05-27');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (10, 2, '2011-04-23');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (16, 2, '2020-09-20');
 
 -- R09
 INSERT INTO post(id, id_owner, body, "date") VALUES
   (1, 1, 'If Python does not have a ternary conditional operator, is it possible to simulate one using other language constructs?', '2008-12-17'),
-  (2, 2, "In the Python 3.0 official documentation referenced in a comment above, this is referred to as \"conditional_expressions\" and is very cryptically defined. That documentation doesn't even include the term \"ternary\", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.", '2013-01-10'),
-  (3, 3, '<expression 1> if <condition> else <expression 2>', '2010-05-27'),
+  (2, 2, 'In the Python 3.0 official documentation referenced in a comment above, this is referred to as "conditional_expressions" and is very cryptically defined. That documentation doesn''t even include the term "ternary", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.', '2013-01-10'),
+  (3, 3, '<expression 2> if <condition> else <expression 1>', '2010-05-27'),
   (4, 4, 'This one emphasizes the primary intent of the ternary operator: value selection. It also shows that more than one ternary can be chained together into a single expression.', '2010-10-04'),
   (5, 5, 'What is the difference between a function decorated with @staticmethod and one decorated with @classmethod?', '2008-09-25'),
   (6, 6, 'tl;dr >> when compared to normal methods, the static methods and class methods can also be accessed using the class but unlike class methods, static methods are immutable via inheritance.', '2018-07-11'),
-  (7, 7, "Basically @classmethod makes a method whose first argument is the class it's called from (rather than the class instance), @staticmethod does not have any implicit arguments.",'2008-09-25'),
+  (7, 7, 'Basically @classmethod makes a method whose first argument is the class it''s called from (rather than the class instance), @staticmethod does not have any implicit arguments.','2008-09-25'),
   (8, 8, '@classmethod : can be used to create a shared global access to all the instances created of that class..... like updating a record by multiple users.... I particulary found it use ful when creating singletons as well..:)\n@static method: has nothing to do with the class or instance being associated with ...but for readability can use static method', '2017-09-20'),
-  (9, 9, "I have an array of numbers and I'm using the .push() method to add elements to it.\nIs there a simple way to remove a specific element from an array?\nI'm looking for the equivalent of something like:\narray.remove(number);\nI have to use core JavaScript. Frameworks are not allowed.", '2011-04-23'),
+  (9, 9, 'I have an array of numbers and I''m using the .push() method to add elements to it.\nIs there a simple way to remove a specific element from an array?\nI''m looking for the equivalent of something like:\narray.remove(number);\nI have to use core JavaScript. Frameworks are not allowed.', '2011-04-23'),
   (10, 10, 'Find the index of the array element you want to remove using indexOf, and then remove that index with splice.', '2011-04-23'),
-  (11, 11, "Serious question: why doesn't JavaScript allow the simple and intuitive method of removing an element at an index? A simple, elegant, myArray.remove(index); seems to be the best solution and is implemented in many other languages (a lot of them older than JavaScript.)", '2020-09-10');
--- INSERT INTO post(id, id_owner, body, "date") VALUES (12, );
--- INSERT INTO post(id, id_owner, body, "date") VALUES (13);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (14);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (15);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (16);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (17);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (18);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (19);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (20);
+  (11, 11, 'Serious question: why doesn''t JavaScript allow the simple and intuitive method of removing an element at an index? A simple, elegant, myArray.remove(index); seems to be the best solution and is implemented in many other languages (a lot of them older than JavaScript.)', '2020-09-10'),
+  (12, 12, 'I''m trying to use the code from this repository. The problem is that it isn''t a package (I think?) because it can''t be found on PyPI and there''s no setup.py file (so I can''t use pip install git+<repo link>). How would I then be able to use this code in my project?', '2021-03-28'),
+  (13, 13, 'That repository doesn''t seem to be properly packaged for library use at all. I''d recommend forking it, making the changes you need to make it usable (moving the files into a package, adding a setup.py) and then using that as a git+https:// style requirement.', '2021-03-28'),
+  (14, 14, 'Exactly, the repo is also under an MIT License, which really even allows keeping the source files in the project directly.', '2021-03-28'),
+  (15, 15, 'How do you set, clear, and toggle a bit?', '2019-08-22'),
+  (16, 16, 'Use the bitwise OR operator (|) to set a bit.', '2020-09-20'),
+  (17, 17, 'You are very dumb haha','2020-09-20');
+
 
 -- R10
 INSERT INTO answer(id) VALUES (3);
 INSERT INTO answer(id) VALUES (7);
 INSERT INTO answer(id) VALUES (8);
 INSERT INTO answer(id) VALUES (10);
+INSERT INTO answer(id) VALUES (13);
+INSERT INTO answer(id) VALUES (16);
 
 -- R11
 
 INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (1, 3, 'Does Python have a ternary conditional operator?', 0, true);
 INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (5, NULL, 'Difference between staticmethod and classmethod', 20, false);
 INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (9, 10, 'How can I remove a specific item from an array?', 0, true);
+INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (12, NULL, 'How to use non-packaged Python code from GitHub?', 30, false);
+INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (15, 16, 'How do you set, clear, and toggle a single bit?', 0, true);
 
 
 -- R12
 INSERT INTO answer_question(id_answer, id_question) VALUES (3, 1);
 INSERT INTO answer_question(id_answer, id_question) VALUES (10, 9);
+INSERT INTO answer_question(id_answer, id_question) VALUES (16, 15);
+INSERT INTO answer_question(id_answer, id_question) VALUES (7, 5);
+INSERT INTO answer_question(id_answer, id_question) VALUES (8, 5);
+INSERT INTO answer_question(id_answer, id_question) VALUES (13, 12);
 
 
 -- R13
@@ -1450,6 +1491,25 @@ INSERT INTO comment(id, id_question, id_answer) VALUES (2, 1, NULL);
 INSERT INTO comment(id, id_question, id_answer) VALUES (4, NULL, 3);
 INSERT INTO comment(id, id_question, id_answer) VALUES (6, 5, NULL);
 INSERT INTO comment(id, id_question, id_answer) VALUES (11, NULL, 10);
+INSERT INTO comment(id, id_question, id_answer) VALUES (14, 12, NULL);
+INSERT INTO comment(id, id_question, id_answer) VALUES (17, 15, NULL);
+
+-- R14
+INSERT INTO vote(id_post, id_user, value) VALUES 
+  (1, 1, 1),
+  (1, 2, -1),
+  (1, 3, 1),
+  (1, 4, -1),
+  (3, 6, 1),
+  (3, 7, -1),
+  (5, 10, 1),
+  (5, 15, 1),
+  (5, 11, 1);
+
+-- R15
+INSERT INTO edit_proposal(id, id_post, id_user, id_moderator, body) VALUES
+  (1, 3, 5, NULL, '<expression 2> if <condition> else <expression 1>');
+
 
 -- R16
 INSERT INTO topic (id, name) VALUES (1, 'cpp');
@@ -1460,57 +1520,51 @@ INSERT INTO topic (id, name) VALUES (5, 'sql');
 INSERT INTO topic (id, name) VALUES (6, 'prolog');
 
 --R17
- INSERT INTO topic_question (id_topic, id_question) VALUES (2, 1);
- INSERT INTO topic_question (id_topic, id_question) VALUES (2, 5);
- INSERT INTO topic_question (id_topic, id_question) VALUES (3, 9);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (4, 3);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (6, 4);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (5, 5);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (5, 6);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 1);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 5);
+INSERT INTO topic_question (id_topic, id_question) VALUES (3, 9);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 12);
+INSERT INTO topic_question (id_topic, id_question) VALUES (1, 15);
+INSERT INTO topic_question (id_topic, id_question) VALUES (4, 15);
 
 -- R18
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (1, 2, '2020-07-29', 'He said a bad word', 'approved', 2);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (3, 4, '2020-07-30', 'He said a bad word', 'pending', NULL);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (5, 6, '2020-09-10', NULL, 'rejected', 3);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (7, 7, '2020-11-11', 'Not helpful', 'rejected', 2);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (10, 10, '2020-11-12', NULL, 'pending', NULL);
+INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (15, 15, '2020-07-29', 'He called me dumb', 'pending', 2);
 
 -- R19
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (1, '2021-03-01', 'New achievement', 'You have achieved: ', 9);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (2, '2021-03-02', 'New achievement', 'You have achieved: ', 1);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (3, '2021-03-03', 'New achievement', 'You have achieved: ', 1);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (4, '2021-03-04', 'New achievement', 'You have achieved: ', 19);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (5, '2021-03-05', 'New achievement', 'You have achieved: ', 19);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (6, '2021-03-06', 'New achievement', 'You have achieved: ', 4);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (7, '2021-03-07', 'New achievement', 'You have achieved: ', 20);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (8, '2021-03-08', 'New achievement', 'You have achieved: ', 15);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (9, '2021-03-09', 'New achievement', 'You have achieved: ', 14);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (10, '2021-03-10', 'New upvote', 'Someone upvoted your post: ', 2);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (11, '2021-03-11', 'New upvote', 'Someone upvoted your post: ', 6);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (12, '2021-03-12', 'New upvote', 'Someone upvoted your post: ', 17);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (13, '2021-03-13', 'New upvote', 'Someone upvoted your post: ', 9);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (14, '2021-03-14', 'New upvote', 'Someone upvoted your post: ', 7);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (15, '2021-03-15', 'New upvote', 'Someone upvoted your post: ', 8);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (1, '2021-03-01', 'New achievement', 'You have achieved: ', 1);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (2, '2021-03-02', 'New achievement', 'You have achieved: ', 5);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (3, '2021-03-03', 'New achievement', 'You have achieved: ', 9);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (4, '2021-03-04', 'New achievement', 'You have achieved: ', 12);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (5, '2021-03-05', 'New achievement', 'You have achieved: ', 15);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (6, '2021-03-06', 'New achievement', 'You have achieved: ', 3);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (7, '2021-03-07', 'New achievement', 'You have achieved: ', 10);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (8, '2021-03-08', 'New achievement', 'You have achieved: ', 16);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (9, '2021-03-10', 'New answer', 'Someone answered your question: ', 1);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (10, '2021-03-11', 'New answer', 'Someone answered your question: ', 9);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (11, '2021-03-12', 'New answer', 'Someone answered your question: ', 15);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (12, '2021-03-13', 'New answer', 'Someone answered your question: ', 5);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (13, '2021-03-14', 'New answer', 'Someone answered your question: ', 5);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (14, '2021-03-15', 'New answer', 'Someone answered your question: ', 12);
 
 -- R20
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (1, 6);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (2, 5);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (3, 8);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (4, 8);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (5, 9);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (6, 1);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (7, 2);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (8, 2);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (9, 2);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (1, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (2, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (3, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (4, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (5, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (6, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (7, 2);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (8, 2);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (9, 2);
 
 -- R21
--- TODO: Verificar se estes posts pertencem a quem recebe a notificação
---  INSERT INTO notification_post (id, id_post) VALUES (10, 6);
---  INSERT INTO notification_post (id, id_post) VALUES (11, 5);
---  INSERT INTO notification_post (id, id_post) VALUES (12, 8);
---  INSERT INTO notification_post (id, id_post) VALUES (13, 8);
---  INSERT INTO notification_post (id, id_post) VALUES (14, 9);
---  INSERT INTO notification_post (id, id_post) VALUES (15, 1);
+INSERT INTO notification_post (id, id_post) VALUES (9, 1);
+INSERT INTO notification_post (id, id_post) VALUES (10, 9);
+INSERT INTO notification_post (id, id_post) VALUES (11, 15);
+INSERT INTO notification_post (id, id_post) VALUES (12, 5);
+INSERT INTO notification_post (id, id_post) VALUES (13, 5);
+INSERT INTO notification_post (id, id_post) VALUES (14, 12);
+
 ```
 
 ---
