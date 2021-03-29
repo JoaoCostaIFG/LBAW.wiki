@@ -778,6 +778,29 @@ ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 ```
 
+| **Trigger**     | TRIGGER06                                                 |
+|-----------------|-----------------------------------------------------------|
+| **Description** | Used in order to achieve better search results for topics |
+
+```sql
+CREATE OR REPLACE FUNCTION reopen_question() RETURNS TRIGGER AS
+$$
+BEGIN
+    IF (OLD.closed <> NEW.closed and OLD.closed = TRUE) THEN
+      RAISE EXCEPTION 'A closed question can not be re-opened.';
+    END IF;
+    RETURN NEW;
+END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
+CREATE TRIGGER reopen_question_trigger
+  BEFORE UPDATE ON question
+  FOR EACH ROW
+  EXECUTE PROCEDURE reopen_question(); 
+```
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.
