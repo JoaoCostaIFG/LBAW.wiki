@@ -403,16 +403,6 @@ WHERE id_owner = $id_user;
 
 | **Query**       | UPDATE01         |
 |-----------------|------------------|
-| **Description** | Votes on a post  |
-| **Frequency**   | hundreds per day |
-
-```sql
-INSERT INTO vote (id_post, id_user, value) VALUES
-  ($id_post, $id_user, $value)
-```
-
-| **Query**       | UPDATE02         |
-|-----------------|------------------|
 | **Description** | Accept an answer |
 | **Frequency**   | dozens per month |
 
@@ -422,7 +412,7 @@ UPDATE question SET
   WHERE id = $id
 ```
 
-| **Query**       | UPDATE03                |
+| **Query**       | UPDATE02                |
 |-----------------|-------------------------|
 | **Description** | Update user information |
 | **Frequency**   | dozens per month        |
@@ -433,7 +423,7 @@ UPDATE "user" SET
   WHERE id = $id
 ```
 
-| **Query**       | UPDATE04         |
+| **Query**       | UPDATE03         |
 |-----------------|------------------|
 | **Description** | Update vote      |
 | **Frequency**   | hundreds per day |
@@ -502,6 +492,16 @@ INSERT INTO comment (id, id_answer) VALUES
 ```sql
 INSERT INTO "user" (name, username, password, email) VALUES
   ($username, $username, $password, $email)
+```
+
+| **Query**       | INSERT07         |
+|-----------------|------------------|
+| **Description** | Votes on a post  |
+| **Frequency**   | hundreds per day |
+
+```sql
+INSERT INTO vote (id_post, id_user, value) VALUES
+  ($id_post, $id_user, $value)
 ```
 
 \*_When a user registers an account, the name of the account is by default the users' username_
