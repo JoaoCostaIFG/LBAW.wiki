@@ -23,7 +23,7 @@ schemas, attributes, domains, primary keys, foreign keys, and other integrity ru
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
-|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | R01                | user(**id**, name, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**)                                                                            |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
@@ -62,7 +62,7 @@ because it is overlapping.
 ### 2. Domains
 
 | Domain Name | Domain Specification                     |
-|-------------|------------------------------------------|
+| ----------- | ---------------------------------------- |
 | Today       | DATE DEFAULT CURRENT_DATE                |
 | ReportState | ENUM ('Pending', 'Approved', 'Rejected') |
 
@@ -73,7 +73,7 @@ all functional dependencies are identified and the normalization of all
 relation schemas is accomplished.
 
 | **TABLE R01**                | user                                         |
-|------------------------------|----------------------------------------------|
+| ---------------------------- | -------------------------------------------- |
 | **Keys**                     | { id }, { email }, { username }              |
 | **Functional Dependencies:** |                                              |
 | FD0101                       | id → {email, name, password, about, picture} |
@@ -82,40 +82,40 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                         |
 
 | **TABLE R02**                | moderator |
-|------------------------------|-----------|
+| ---------------------------- | --------- |
 | **Keys**                     | { id }    |
 | **Functional Dependencies:** | ---       |
 | **NORMAL FORM**              | BCNF      |
 
 | **TABLE R03**                | administrator |
-|------------------------------|---------------|
+| ---------------------------- | ------------- |
 | **Keys**                     | { id }        |
 | **Functional Dependencies:** | ---           |
 | **NORMAL FORM**              | BCNF          |
 
 | **TABLE R04**                | ban                                |
-|------------------------------|------------------------------------|
+| ---------------------------- | ---------------------------------- |
 | **Keys**                     | { id_user }                        |
 | **Functional Dependencies:** |                                    |
 | FD0401                       | id_user → {id_admin, date, reason} |
 | **NORMAL FORM**              | BCNF                               |
 
 | **TABLE R05**                | news                             |
-|------------------------------|----------------------------------|
+| ---------------------------- | -------------------------------- |
 | **Keys**                     | { id }                           |
 | **Functional Dependencies:** |                                  |
 | FD0501                       | id → {author, title, body, date} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R06**                | topic_proposal                                               |
-|------------------------------|--------------------------------------------------------------|
+| ---------------------------- | ------------------------------------------------------------ |
 | **Keys**                     | { id }                                                       |
 | **Functional Dependencies:** |                                                              |
 | FD0601                       | id → {id_user, id_admin, topic_name, date, reason, accepted} |
 | **NORMAL FORM**              | BCNF                                                         |
 
 | **TABLE R07**                | achievement        |
-|------------------------------|--------------------|
+| ---------------------------- | ------------------ |
 | **Keys**                     | { id, title }      |
 | **Functional Dependencies:** |                    |
 | FD0701                       | id → {title, body} |
@@ -123,27 +123,27 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF               |
 
 | **TABLE R08**                | achieved                         |
-|------------------------------|----------------------------------|
+| ---------------------------- | -------------------------------- |
 | **Keys**                     | { {id_user, id_achievement} }    |
 | **Functional Dependencies:** |                                  |
 | FD0801                       | id_user, id_achievement → {date} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R09**                | post                        |
-|------------------------------|-----------------------------|
+| ---------------------------- | --------------------------- |
 | **Keys**                     | { id }                      |
 | **Functional Dependencies:** |                             |
 | FD0901                       | id → {id_owner, body, date} |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R10**                | answer |
-|------------------------------|--------|
+| ---------------------------- | ------ |
 | **Keys**                     | { id } |
 | **Functional Dependencies:** |        |
 | **NORMAL FORM**              | BCNF   |
 
 | **TABLE R11**                | question                                      |
-|------------------------------|-----------------------------------------------|
+| ---------------------------- | --------------------------------------------- |
 | **Keys**                     | { id, title }                                 |
 | **Functional Dependencies:** |                                               |
 | FD1401                       | id → {accepted_answer, title, bounty, closed} |
@@ -151,34 +151,34 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                          |
 
 | **TABLE R12**                | answer_question              |
-|------------------------------|------------------------------|
+| ---------------------------- | ---------------------------- |
 | **Keys**                     | { {id_answer, id_question} } |
 | **Functional Dependencies:** |                              |
 | **NORMAL FORM**              | BCNF                         |
 
 | **TABLE R13**                | comment                       |
-|------------------------------|-------------------------------|
+| ---------------------------- | ----------------------------- |
 | **Keys**                     | { id }                        |
 | **Functional Dependencies:** |                               |
 | FD1301                       | id → {id_question, id_answer} |
 | **NORMAL FORM**              | BCNF                          |
 
 | **TABLE R14**                | vote                       |
-|------------------------------|----------------------------|
+| ---------------------------- | -------------------------- |
 | **Keys**                     | { {id_post, id_user} }     |
 | **Functional Dependencies:** |                            |
 | FD1001                       | id_post, id_user → {value} |
 | **NORMAL FORM**              | BCNF                       |
 
 | **TABLE R15**                | edit_proposal                                         |
-|------------------------------|-------------------------------------------------------|
+| ---------------------------- | ----------------------------------------------------- |
 | **Keys**                     | { id }                                                |
 | **Functional Dependencies:** |                                                       |
 | FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
 | **NORMAL FORM**              | BCNF                                                  |
 
 | **TABLE R16**                | topic        |
-|------------------------------|--------------|
+| ---------------------------- | ------------ |
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
 | FD1501                       | id → {name}  |
@@ -186,34 +186,34 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF         |
 
 | **TABLE R17**                | topic_question              |
-|------------------------------|-----------------------------|
+| ---------------------------- | --------------------------- |
 | **Keys**                     | { {id_topic, id_question} } |
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R18**                | report                                              |
-|------------------------------|-----------------------------------------------------|
+| ---------------------------- | --------------------------------------------------- |
 | **Keys**                     | { {id_post, reporter} }                             |
 | **Functional Dependencies:** |                                                     |
 | FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
 | **NORMAL FORM**              | BCNF                                                |
 
 | **TABLE R19**                | notification                        |
-|------------------------------|-------------------------------------|
+| ---------------------------- | ----------------------------------- |
 | **Keys**                     | { id }                              |
 | **Functional Dependencies:** |                                     |
 | FD1801                       | id → {date, title, body, recipient} |
 | **NORMAL FORM**              | BCNF                                |
 
 | **TABLE R20**                | notification_achievement |
-|------------------------------|--------------------------|
+| ---------------------------- | ------------------------ |
 | **Keys**                     | { id }                   |
 | **Functional Dependencies:** |                          |
 | FD1901                       | id → {id_achievement}    |
 | **NORMAL FORM**              | BCNF                     |
 
 | **TABLE R21**                | notification_post |
-|------------------------------|-------------------|
+| ---------------------------- | ----------------- |
 | **Keys**                     | { id }            |
 | **Functional Dependencies:** |                   |
 | FD2001                       | id → {id_post}    |
@@ -234,7 +234,7 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 #### 1.1. Tuple Estimation
 
 | **Relation reference** | **Relation Name**        | **Order of magnitude** | **Estimated growth** |
-|------------------------|--------------------------|------------------------|----------------------|
+| ---------------------- | ------------------------ | ---------------------- | -------------------- |
 | R01                    | user                     | tens of thousands      | dozens per day       |
 | R02                    | moderator                | hundreds               | units per week       |
 | R03                    | administrator            | dozens                 | units per month      |
@@ -260,7 +260,7 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 #### 1.2. Frequent Queries
 
 | **Query**       | SELECT01                 |
-|-----------------|--------------------------|
+| --------------- | ------------------------ |
 | **Description** | Search question by topic |
 | **Frequency**   | hundreds per day         |
 
@@ -272,7 +272,7 @@ WHERE question.id = $questionId;
 ```
 
 | **Query**       | SELECT02                   |
-|-----------------|----------------------------|
+| --------------- | -------------------------- |
 | **Description** | Search question by content |
 | **Frequency**   | hundreds per day           |
 
@@ -284,7 +284,7 @@ WHERE query @@ textsearch ORDER BY rank DESC;
 ```
 
 | **Query**       | SELECT03                  |
-|-----------------|---------------------------|
+| --------------- | ------------------------- |
 | **Description** | Get answers of a question |
 | **Frequency**   | hundreds per day          |
 
@@ -298,7 +298,7 @@ WHERE answer_question.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT04                   |
-|-----------------|----------------------------|
+| --------------- | -------------------------- |
 | **Description** | Get comments of a question |
 | **Frequency**   | hundreds per day           |
 
@@ -309,7 +309,7 @@ WHERE comment.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT05                  |
-|-----------------|---------------------------|
+| --------------- | ------------------------- |
 | **Description** | Get comments of an answer |
 | **Frequency**   | hundreds per day          |
 
@@ -322,7 +322,7 @@ WHERE comment.id_answer = $idAnswer
 > User Related Queries
 
 | **Query**       | SELECT06             |
-|-----------------|----------------------|
+| --------------- | -------------------- |
 | **Description** | Get User Information |
 | **Frequency**   | hundreds per day     |
 
@@ -333,7 +333,7 @@ WHERE "user".id = $userId;
 ```
 
 | **Query**       | SELECT07              |
-|-----------------|-----------------------|
+| --------------- | --------------------- |
 | **Description** | Get User Achievements |
 | **Frequency**   | dozens per month      |
 
@@ -345,7 +345,7 @@ WHERE user_id = $userId;
 ```
 
 | **Query**       | SELECT08               |
-|-----------------|------------------------|
+| --------------- | ---------------------- |
 | **Description** | Get User Notifications |
 | **Frequency**   | hundreds per month     |
 
@@ -356,7 +356,7 @@ WHERE notification.recipient = $userId;
 ```
 
 | **Query**       | SELECT09                    |
-|-----------------|-----------------------------|
+| --------------- | --------------------------- |
 | **Description** | Get Pending Topic Proposals |
 | **Frequency**   | dozens per month            |
 
@@ -367,7 +367,7 @@ WHERE accepted = false;
 ```
 
 | **Query**       | SELECT10                |
-|-----------------|-------------------------|
+| --------------- | ----------------------- |
 | **Description** | Get All Pending Reports |
 | **Frequency**   | dozens per month        |
 
@@ -378,7 +378,7 @@ WHERE state = 'Pending';
 ```
 
 | **Query**       | SELECT11                          |
-|-----------------|-----------------------------------|
+| --------------- | --------------------------------- |
 | **Description** | Get All Posts within a date range |
 | **Frequency**   | dozens per day                    |
 
@@ -389,7 +389,7 @@ WHERE date between $start_date AND $end_date
 ```
 
 | **Query**       | SELECT12                |
-|-----------------|-------------------------|
+| --------------- | ----------------------- |
 | **Description** | Get All Posts of a User |
 | **Frequency**   | dozens per day          |
 
@@ -402,7 +402,7 @@ WHERE id_owner = $id_user;
 #### 1.3. Frequent Updates
 
 | **Query**       | UPDATE01         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Votes on a post  |
 | **Frequency**   | hundreds per day |
 
@@ -412,7 +412,7 @@ INSERT INTO vote (id_post, id_user, value) VALUES
 ```
 
 | **Query**       | UPDATE02         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Accept an answer |
 | **Frequency**   | dozens per month |
 
@@ -423,7 +423,7 @@ UPDATE question SET
 ```
 
 | **Query**       | UPDATE03                |
-|-----------------|-------------------------|
+| --------------- | ----------------------- |
 | **Description** | Update user information |
 | **Frequency**   | dozens per month        |
 
@@ -434,7 +434,7 @@ UPDATE "user" SET
 ```
 
 | **Query**       | UPDATE04         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Update vote      |
 | **Frequency**   | hundreds per day |
 
@@ -445,7 +445,7 @@ UPDATE vote SET
 ```
 
 | **Query**       | INSERT01         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Creates new post |
 | **Frequency**   | dozens per day   |
 
@@ -455,7 +455,7 @@ INSERT INTO post (id_owner, body) VALUES
 ```
 
 | **Query**       | INSERT02            |
-|-----------------|---------------------|
+| --------------- | ------------------- |
 | **Description** | Create new question |
 | **Frequency**   | dozens per day      |
 
@@ -465,7 +465,7 @@ INSERT INTO question (id, title, bounty) VALUES
 ```
 
 | **Query**       | INSERT03          |
-|-----------------|-------------------|
+| --------------- | ----------------- |
 | **Description** | Create new answer |
 | **Frequency**   | dozens per day    |
 
@@ -475,7 +475,7 @@ INSERT INTO answer (id) VALUES
 ```
 
 | **Query**       | INSERT04                         |
-|-----------------|----------------------------------|
+| --------------- | -------------------------------- |
 | **Description** | Create new comment to a question |
 | **Frequency**   | units per day                    |
 
@@ -485,7 +485,7 @@ INSERT INTO comment (id, id_question) VALUES
 ```
 
 | **Query**       | INSERT05                        |
-|-----------------|---------------------------------|
+| --------------- | ------------------------------- |
 | **Description** | Create new comment to an answer |
 | **Frequency**   | units per day                   |
 
@@ -495,7 +495,7 @@ INSERT INTO comment (id, id_answer) VALUES
 ```
 
 | **Query**       | INSERT06              |
-|-----------------|-----------------------|
+| --------------- | --------------------- |
 | **Description** | New user registered\* |
 | **Frequency**   | dozens per day        |
 
@@ -507,7 +507,7 @@ INSERT INTO "user" (name, username, password, email) VALUES
 \*_When a user registers an account, the name of the account is by default the users' username_
 
 | **Query**       | DELETE01      |
-|-----------------|---------------|
+| --------------- | ------------- |
 | **Description** | Delete vote   |
 | **Frequency**   | units per day |
 
@@ -517,7 +517,7 @@ DELETE FROM vote
 ```
 
 | **Query**       | DELETE02      |
-|-----------------|---------------|
+| --------------- | ------------- |
 | **Description** | Delete post   |
 | **Frequency**   | units per day |
 
@@ -531,7 +531,7 @@ DELETE FROM post
 #### 2.1. Performance Indices
 
 | **Index**           | IDX01                                                                       |
-|---------------------|-----------------------------------------------------------------------------|
+| ------------------- | --------------------------------------------------------------------------- |
 | **Related queries** | SELECT11                                                                    |
 | **Relation**        | post                                                                        |
 | **Attribute**       | date                                                                        |
@@ -542,7 +542,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX date_index ON post USING btree ("date")`                      |
 
 | **Index**           | IDX02                                                                                                                     |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT03                                                                                                                  |
 | **Relation**        | answer_question                                                                                                           |
 | **Attribute**       | id_question                                                                                                               |
@@ -553,7 +553,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX question_index ON answer_question USING hash (id_question)`                                                 |
 
 | **Index**           | IDX03                                                                                          |
-|---------------------|------------------------------------------------------------------------------------------------|
+| ------------------- | ---------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT12                                                                                       |
 | **Relation**        | post                                                                                           |
 | **Attribute**       | id_owner                                                                                       |
@@ -564,7 +564,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX owner_index ON post USING hash (id_owner)`                                       |
 
 | **Index**           | IDX04                                                                                                 |
-|---------------------|-------------------------------------------------------------------------------------------------------|
+| ------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT08                                                                                              |
 | **Relation**        | achieved                                                                                              |
 | **Attribute**       | user_id                                                                                               |
@@ -575,7 +575,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX user_index ON achieved USING hash (user_id)`                                            |
 
 | **Index**           | IDX05                                                                          |
-|---------------------|--------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------ |
 | **Related queries** | SELECT11                                                                       |
 | **Relation**        | report                                                                         |
 | **Attribute**       | state                                                                          |
@@ -588,7 +588,7 @@ DELETE FROM post
 #### 2.2. Full-text Search Indices
 
 | **Index**           | IDX01                                                                                                 |
-|---------------------|-------------------------------------------------------------------------------------------------------|
+| ------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                         |
 | **Relation**        | user                                                                                                  |
 | **Attribute**       | username_tsv                                                                                          |
@@ -598,7 +598,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX user_search_idx ON "user" USING GiST (username_tsv)`                                    |
 
 | **Index**           | IDX02                                                                                                                 |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------|
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                                         |
 | **Relation**        | question                                                                                                              |
 | **Attribute**       | title_tsv                                                                                                             |
@@ -608,7 +608,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX question_search_idx ON question USING GiST (title_tsv)`                                                 |
 
 | **Index**           | IDX03                                                                                                   |
-|---------------------|---------------------------------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                           |
 | **Relation**        | topic                                                                                                   |
 | **Attribute**       | name_tsv                                                                                                |
@@ -620,11 +620,11 @@ DELETE FROM post
 ### 3. Triggers
 
 | **Trigger**     | TRIGGER01                                   |
-|-----------------|---------------------------------------------|
+| --------------- | ------------------------------------------- |
 | **Description** | The score of a post is the sum of its votes |
 
 ```sql
-CREATE OR REPLACE FUNCTION score()
+CREATE OR REPLACE FUNCTION on_score_change()
 RETURNS TRIGGER
 AS $$
   DECLARE
@@ -642,60 +642,32 @@ AS $$
       post_id := NEW.id_post;
     END IF;
 
+    -- update the question score
     UPDATE post
     SET score = score + val
     WHERE id = post_id;
+
+    -- update the question's owner reputation
+    UPDATE "user" as u
+    SET reputation = reputation + val
+    FROM post as p
+    WHERE p.id = post_id and p.id_owner = u.id;
+
+    RAISE NOTICE '%', val;
+
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
 $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
-  AFTER DELETE OR INSERT OR UPDATE
-  ON vote
-  FOR EACH ROW EXECUTE FUNCTION score();
-```
-
-| **Trigger**     | TRIGGER02                                                    |
-|-----------------|--------------------------------------------------------------|
-| **Description** | The reputation of a user depends on the score of their posts |
-
-```sql
-CREATE OR REPLACE FUNCTION reputation()
-RETURNS TRIGGER
-AS $$
-  DECLARE
-    val integer;
-    owner_id integer;
-  BEGIN
-    IF (TG_OP = 'DELETE') THEN
-      val := -OLD.reputation;
-      owner_id := OLD.id_owner;
-    ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.reputation + NEW.reputation;
-      owner_id := NEW.id_owner;
-    ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
-      owner_id := NEW.id_owner;
-    END IF;
-
-    UPDATE "user"
-    SET reputation = reputation + val
-    WHERE id = owner_id;
-
-    RETURN NULL; -- result is ignored since this is an AFTER trigger
-  END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS update_reputation ON post CASCADE;
-CREATE TRIGGER update_reputation
 AFTER DELETE OR INSERT OR UPDATE
-OF score ON post
-FOR EACH ROW EXECUTE FUNCTION reputation();
+ON vote
+FOR EACH ROW EXECUTE FUNCTION on_score_change();
 ```
 
-| **Trigger**     | TRIGGER03                                                |
-|-----------------|----------------------------------------------------------|
+| **Trigger**     | TRIGGER02                                                |
+| --------------- | -------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for users |
 
 ```sql
@@ -704,10 +676,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    NEW.username_tsv = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.username = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
     END IF;
   END IF;
 
@@ -716,14 +688,14 @@ AS $$
 $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
-  CREATE TRIGGER user_search_update_trigger
-  BEFORE INSERT OR UPDATE
-  ON "user"
-  FOR EACH ROW EXECUTE FUNCTION user_search_update();
+CREATE TRIGGER user_search_update_trigger
+BEFORE INSERT OR UPDATE
+ON "user"
+FOR EACH ROW EXECUTE FUNCTION user_search_update();
 ```
 
-| **Trigger**     | TRIGGER04                                                    |
-|-----------------|--------------------------------------------------------------|
+| **Trigger**     | TRIGGER03                                                    |
+| --------------- | ------------------------------------------------------------ |
 | **Description** | Used in order to achieve better search results for questions |
 
 ```sql
@@ -732,10 +704,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
     IF (TG_OP = 'INSERT') THEN
-      NEW.title_tsv = to_tsvector('english', NEW.title);
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', NEW.post), 'B'));
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.title <> OLD.title THEN
-        NEW.title_tsv = to_tsvector('english', NEW.title);
+        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', NEW.post), 'B'));
       END IF;
     END IF;
 
@@ -750,8 +722,8 @@ ON question
 FOR EACH ROW EXECUTE FUNCTION question_search_update();
 ```
 
-| **Trigger**     | TRIGGER05                                                 |
-|-----------------|-----------------------------------------------------------|
+| **Trigger**     | TRIGGER04                                                 |
+| --------------- | --------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for topics |
 
 ```sql
@@ -760,10 +732,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
     IF (TG_OP = 'INSERT') THEN
-      NEW.name_tsv = to_tsvector('english', NEW.name);
+      NEW.search = to_tsvector('english', NEW.name);
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.name <> OLD.name THEN
-        NEW.name_tsv = to_tsvector('english', NEW.name);
+        NEW.seach = to_tsvector('english', NEW.name);
       END IF;
     END IF;
 
@@ -782,11 +754,12 @@ FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
 > Transactions needed to assure the integrity of the data.
 
-| SQL Reference       | Insert a new Question                                                                                                                                                                                     |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SQL Reference       | Insert a new Question                                                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Justification       | When inserting a question, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
-| Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
-| `Complete SQL Code` |                                                                                                                                                                                                           |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                            |
+| `Complete SQL Code` |                                                                                                                                                                                                            |
+
 ```sql
 BEGIN TRANSACTION;
 
@@ -796,11 +769,12 @@ INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NUL
 END TRANSACTION;
 ```
 
-| SQL Reference       | Get questions of a User |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SQL Reference       | Get questions of a User                                                                                   |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
 | Justification       | When loading a user's posts, it is useful to retreive the exact number of posts and 10 most recent posts. |
-| Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
-| `Complete SQL Code` |                                                                                                                                                                                                           |
+| Isolation level     | REPEATABLE READ                                                                                           |
+| `Complete SQL Code` |                                                                                                           |
+
 ```sql
 BEGIN TRANSACTION;
 
@@ -1224,10 +1198,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    NEW.username_tsv = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+    NEW.username = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.username = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+      NEW.username = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
     END IF;
   END IF;
 
