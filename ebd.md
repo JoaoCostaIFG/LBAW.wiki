@@ -1299,6 +1299,25 @@ BEFORE INSERT OR UPDATE
 ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
+-- TRANSACTIONS
+--1
+BEGIN TRANSACTION;
+INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
+INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
+END TRANSACTION;
+
+--2
+BEGIN TRANSACTION;
+SELECT COUNT(*) FROM question
+WHERE id_owner = $user;
+
+SELECT * FROM question
+JOIN post ON(post.id = question.id)
+WHERE id_owner = $user
+ORDER BY post."date"
+LIMIT 10;
+END TRANSACTION;
+
 -- R01
 insert into "user" (id, name, username, password, email, about, picture, reputation) values
   (1, 'Torrance Jerrom', 'tjerrom0', 'YeBGgmC', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', 'http://dummyimage.com/102x100.png/ff4444/ffffff', 612),
