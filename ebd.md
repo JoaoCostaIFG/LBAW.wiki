@@ -279,7 +279,7 @@ WHERE question.id = $questionId;
 ```sql
 SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
 FROM question, post ON(question.id = post.id)
-  to_tsquery($search) AS query, to_tsvector(question.title || ' ' || post.body) AS textsearch
+  to_tsquery($search) AS query, question.search AS textsearch
 WHERE query @@ textsearch ORDER BY rank DESC;
 ```
 
@@ -505,7 +505,7 @@ INSERT INTO "user" (name, username, password, email) VALUES
 ```
 
 | **Query**       | INSERT07         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Votes on a post  |
 | **Frequency**   | hundreds per day |
 
@@ -577,7 +577,7 @@ DELETE FROM post
 | ------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT08                                                                                              |
 | **Relation**        | achieved                                                                                              |
-| **Attribute**       | user_id                                                                                               |
+| **Attribute**       | id_user                                                                                               |
 | **Type**            | Hash                                                                                                  |
 | **Cardinality**     | high                                                                                                  |
 | **Clustering**      | No                                                                                                    |
@@ -601,31 +601,31 @@ DELETE FROM post
 | ------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                         |
 | **Relation**        | user                                                                                                  |
-| **Attribute**       | username_tsv                                                                                          |
+| **Attribute**       | name and username                                                                                     |
 | **Type**            | GiST                                                                                                  |
 | **Clustering**      | No                                                                                                    |
 | **Justification**   | The webpage is centered in finding the information you need. The search feature includes user search. |
-| `SQL code`          | `CREATE INDEX user_search_idx ON "user" USING GiST (username_tsv)`                                    |
+| `SQL code`          | `CREATE INDEX user_search_idx ON "user" USING GiST (search)`                                          |
 
 | **Index**           | IDX02                                                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                                         |
 | **Relation**        | question                                                                                                              |
-| **Attribute**       | title_tsv                                                                                                             |
+| **Attribute**       | title and body                                                                                                        |
 | **Type**            | GiST                                                                                                                  |
 | **Clustering**      | No                                                                                                                    |
 | **Justification**   | The webpage is centered in finding the information you need. The search feature includes question searchs (by title). |
-| `SQL code`          | `CREATE INDEX question_search_idx ON question USING GiST (title_tsv)`                                                 |
+| `SQL code`          | `CREATE INDEX question_search_idx ON question USING GiST (search)`                                                    |
 
 | **Index**           | IDX03                                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                           |
 | **Relation**        | topic                                                                                                   |
-| **Attribute**       | name_tsv                                                                                                |
+| **Attribute**       | name                                                                                                    |
 | **Type**            | GIN                                                                                                     |
 | **Clustering**      | No                                                                                                      |
 | **Justification**   | The webpage is centered in finding the information you need. The search feature includes topic searchs. |
-| `SQL code`          | `CREATE INDEX topic_search_idx ON topic USING GIN (name_tsv)`                                           |
+| `SQL code`          | `CREATE INDEX topic_search_idx ON topic USING GIN (search)`                                             |
 
 ### 3. Triggers
 
@@ -712,13 +712,25 @@ FOR EACH ROW EXECUTE FUNCTION user_search_update();
 CREATE OR REPLACE FUNCTION question_search_update()
 RETURNS TRIGGER
 AS $$
+  DECLARE
+    b text;
+    topics text;
   BEGIN
-    IF (TG_OP = 'INSERT') THEN
-      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', NEW.post), 'B'));
-    ELSIF (TG_OP = 'UPDATE') THEN
-      IF NEW.title <> OLD.title THEN
-        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', NEW.post), 'B'));
-      END IF;
+    -- get the body
+    b := (SELECT body
+          FROM post
+          WHERE post.id = NEW.id);
+
+    -- get the topics
+    topics := (SELECT string_agg(name, ' ')
+                FROM topic JOIN topic_question ON (topic.id = topic_question.id_topic)
+                  JOIN question ON (question.id = topic_question.id_question)
+                WHERE question.id = NEW.id);
+
+    IF (TG_OP = 'INSERT' OR TG_OP = 'UPDATE') THEN
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') ||
+                    setweight(to_tsvector('english', b), 'B') ||
+                    setweight(to_tsvector('english', COALESCE(topics, '')), 'C'));
     END IF;
 
     RETURN NEW;
@@ -761,7 +773,7 @@ FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 ```
 
 | **Trigger**     | TRIGGER06                                                 |
-|-----------------|-----------------------------------------------------------|
+| --------------- | --------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for topics |
 
 ```sql
@@ -780,7 +792,7 @@ DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
 CREATE TRIGGER reopen_question_trigger
   BEFORE UPDATE ON question
   FOR EACH ROW
-  EXECUTE PROCEDURE reopen_question(); 
+  EXECUTE PROCEDURE reopen_question();
 ```
 
 ### 4. Transactions
@@ -1245,12 +1257,19 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION question_search_update()
 RETURNS TRIGGER
 AS $$
+  DECLARE
+    b text;
   BEGIN
+    -- get the body
+    b := (SELECT body
+          FROM post
+          WHERE post.id = NEW.id);
+
     IF (TG_OP = 'INSERT') THEN
-      NEW.title_tsv = to_tsvector('english', NEW.title);
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.title <> OLD.title THEN
-        NEW.title_tsv = to_tsvector('english', NEW.title);
+        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
       END IF;
     END IF;
 
