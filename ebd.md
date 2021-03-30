@@ -916,7 +916,7 @@ EXECUTE PROCEDURE post_generalization();
 | **Description** | Trigger for achievement 1: First post of a user |
 
 ```sql
-CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER
+CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER 
 AS $$
   DECLARE
     owner_id integer;
@@ -924,9 +924,11 @@ AS $$
   BEGIN
       owner_id := (SELECT post.id_owner AS owner_id FROM post JOIN question ON(post.id = question.id) WHERE post.id = NEW.id);
       question_amount := (SELECT COUNT(*) FROM post JOIN question ON(post.id = question.id) WHERE post.id_owner = owner_id);
-
+      
       IF (question_amount = 1) THEN
-        INSERT INTO achieved(id_user, id_achievement) VALUES (owner_id, 1);
+        IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = owner_id AND id_achievement = 1) THEN
+          INSERT INTO achieved(id_user, id_achievement) VALUES (owner_id, 1);
+        END IF;
       END IF;
       RETURN NEW;
   END
