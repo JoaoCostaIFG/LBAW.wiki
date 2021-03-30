@@ -812,6 +812,37 @@ FOR EACH ROW
 EXECUTE PROCEDURE vote(); 
 ```
 
+| **Trigger**     | TRIGGER08                                                 |
+|-----------------|-----------------------------------------------------------|
+| **Description** | Notification generalization must be disjoint.             |
+
+```sql
+CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF EXISTS (SELECT * 
+        FROM notification_post, notification_achievement  
+        WHERE notification_post.id = New.id OR notification_achievement.id = New.id) THEN
+        RAISE EXCEPTION 'Notification already exists and must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON vote CASCADE;
+CREATE TRIGGER notification_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_achievement
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization(); 
+
+DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON vote CASCADE;
+CREATE TRIGGER notification_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_post
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization(); 
+```
+
 ### 4. Transactions
 
 | SQL Reference       | Insert a new Question                                                                                                                                                                                      |
