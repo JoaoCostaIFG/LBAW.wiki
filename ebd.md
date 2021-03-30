@@ -789,30 +789,34 @@ FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 | `Complete SQL Code` |                                                                                                                                                                                                           |
 ```sql
 BEGIN TRANSACTION;
-
-INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
-
+INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+INSERT INTO question(id, accepted_answer, title, bounty, closed) 
+  VALUES (currval(pg_get_serial_sequence('post','id')), NULL, Title, Bounty, Closed);
 END TRANSACTION;
 ```
 
-| SQL Reference       | Get questions of a User |
+| SQL Reference       | Insert a new Comment                                                                                                                                                                                     |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Justification       | When loading a user's posts, it is useful to retreive the exact number of posts and 10 most recent posts. |
+| Justification       | When inserting a comment, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
 | Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
 | `Complete SQL Code` |                                                                                                                                                                                                           |
 ```sql
 BEGIN TRANSACTION;
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+  INSERT INTO comment(id, id_question, id_answer) VALUES (currval(pg_get_serial_sequence('post','id')), IdQuestion, IdAnswer);
+END TRANSACTION;
+```
 
-SELECT COUNT(*) FROM question
-WHERE id_owner = $user;
-
-SELECT * FROM question
-JOIN post ON(post.id = question.id)
-WHERE id_owner = $user
-ORDER BY post."date"
-LIMIT 10;
-
+| SQL Reference       | Get questions of a Answer |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When loading a user's answer, it is useful to retreive the exact number of posts and 10 most recent posts. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
+| `Complete SQL Code` |                                                                                                                                                                                                           |
+```sql
+BEGIN TRANSACTION;
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+  INSERT INTO answer(id) VALUES (currval(pg_get_serial_sequence('post','id')));
+  INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
 END TRANSACTION;
 ```
 
@@ -1300,23 +1304,64 @@ ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
 -- TRANSACTIONS
---1
-BEGIN TRANSACTION;
-INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
-END TRANSACTION;
+CREATE OR REPLACE PROCEDURE create_question
+(
+  OwnerUser INT,
+  Body TEXT,
+  DatePost DATE,
+  Title TEXT,
+  Bounty INT,
+  Closed BOOLEAN
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+  -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
+  INSERT INTO question(id, accepted_answer, title, bounty, closed) 
+  	VALUES (currval(pg_get_serial_sequence('post','id')), NULL, Title, Bounty, Closed);
+END
+$$;
 
---2
-BEGIN TRANSACTION;
-SELECT COUNT(*) FROM question
-WHERE id_owner = $user;
+CREATE OR REPLACE PROCEDURE create_comment
+(
+  OwnerUser INT,
+  Body TEXT,
+  DatePost DATE,
+  IdQuestion INT,
+  IdAnswer INT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+  -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
+  INSERT INTO comment(id, id_question, id_answer) VALUES (currval(pg_get_serial_sequence('post','id')), IdQuestion, IdAnswer);
+END
+$$;
 
-SELECT * FROM question
-JOIN post ON(post.id = question.id)
-WHERE id_owner = $user
-ORDER BY post."date"
-LIMIT 10;
-END TRANSACTION;
+CREATE OR REPLACE PROCEDURE create_answer
+(
+  OwnerUser INT,
+  Body TEXT,
+  DatePost DATE,
+  IdQuestion INT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+  -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
+  INSERT INTO answer(id) VALUES (currval(pg_get_serial_sequence('post','id')));
+  INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
+END
+$$;
 
 -- R01
 insert into "user" (id, name, username, password, email, about, picture, reputation) values
