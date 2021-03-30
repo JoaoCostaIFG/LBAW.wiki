@@ -23,7 +23,7 @@ schemas, attributes, domains, primary keys, foreign keys, and other integrity ru
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
-|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | R01                | user(**id**, name, username **UK NN**, password **NN**, email **UK NN**, about, picture **UK**)                                                                            |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
@@ -62,7 +62,7 @@ because it is overlapping.
 ### 2. Domains
 
 | Domain Name | Domain Specification                     |
-|-------------|------------------------------------------|
+| ----------- | ---------------------------------------- |
 | Today       | DATE DEFAULT CURRENT_DATE                |
 | ReportState | ENUM ('Pending', 'Approved', 'Rejected') |
 
@@ -73,7 +73,7 @@ all functional dependencies are identified and the normalization of all
 relation schemas is accomplished.
 
 | **TABLE R01**                | user                                         |
-|------------------------------|----------------------------------------------|
+| ---------------------------- | -------------------------------------------- |
 | **Keys**                     | { id }, { email }, { username }              |
 | **Functional Dependencies:** |                                              |
 | FD0101                       | id → {email, name, password, about, picture} |
@@ -82,40 +82,40 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                         |
 
 | **TABLE R02**                | moderator |
-|------------------------------|-----------|
+| ---------------------------- | --------- |
 | **Keys**                     | { id }    |
 | **Functional Dependencies:** | ---       |
 | **NORMAL FORM**              | BCNF      |
 
 | **TABLE R03**                | administrator |
-|------------------------------|---------------|
+| ---------------------------- | ------------- |
 | **Keys**                     | { id }        |
 | **Functional Dependencies:** | ---           |
 | **NORMAL FORM**              | BCNF          |
 
 | **TABLE R04**                | ban                                |
-|------------------------------|------------------------------------|
+| ---------------------------- | ---------------------------------- |
 | **Keys**                     | { id_user }                        |
 | **Functional Dependencies:** |                                    |
 | FD0401                       | id_user → {id_admin, date, reason} |
 | **NORMAL FORM**              | BCNF                               |
 
 | **TABLE R05**                | news                             |
-|------------------------------|----------------------------------|
+| ---------------------------- | -------------------------------- |
 | **Keys**                     | { id }                           |
 | **Functional Dependencies:** |                                  |
 | FD0501                       | id → {author, title, body, date} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R06**                | topic_proposal                                               |
-|------------------------------|--------------------------------------------------------------|
+| ---------------------------- | ------------------------------------------------------------ |
 | **Keys**                     | { id }                                                       |
 | **Functional Dependencies:** |                                                              |
 | FD0601                       | id → {id_user, id_admin, topic_name, date, reason, accepted} |
 | **NORMAL FORM**              | BCNF                                                         |
 
 | **TABLE R07**                | achievement        |
-|------------------------------|--------------------|
+| ---------------------------- | ------------------ |
 | **Keys**                     | { id, title }      |
 | **Functional Dependencies:** |                    |
 | FD0701                       | id → {title, body} |
@@ -123,27 +123,27 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF               |
 
 | **TABLE R08**                | achieved                         |
-|------------------------------|----------------------------------|
+| ---------------------------- | -------------------------------- |
 | **Keys**                     | { {id_user, id_achievement} }    |
 | **Functional Dependencies:** |                                  |
 | FD0801                       | id_user, id_achievement → {date} |
 | **NORMAL FORM**              | BCNF                             |
 
 | **TABLE R09**                | post                        |
-|------------------------------|-----------------------------|
+| ---------------------------- | --------------------------- |
 | **Keys**                     | { id }                      |
 | **Functional Dependencies:** |                             |
 | FD0901                       | id → {id_owner, body, date} |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R10**                | answer |
-|------------------------------|--------|
+| ---------------------------- | ------ |
 | **Keys**                     | { id } |
 | **Functional Dependencies:** |        |
 | **NORMAL FORM**              | BCNF   |
 
 | **TABLE R11**                | question                                      |
-|------------------------------|-----------------------------------------------|
+| ---------------------------- | --------------------------------------------- |
 | **Keys**                     | { id, title }                                 |
 | **Functional Dependencies:** |                                               |
 | FD1401                       | id → {accepted_answer, title, bounty, closed} |
@@ -151,34 +151,34 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF                                          |
 
 | **TABLE R12**                | answer_question              |
-|------------------------------|------------------------------|
+| ---------------------------- | ---------------------------- |
 | **Keys**                     | { {id_answer, id_question} } |
 | **Functional Dependencies:** |                              |
 | **NORMAL FORM**              | BCNF                         |
 
 | **TABLE R13**                | comment                       |
-|------------------------------|-------------------------------|
+| ---------------------------- | ----------------------------- |
 | **Keys**                     | { id }                        |
 | **Functional Dependencies:** |                               |
 | FD1301                       | id → {id_question, id_answer} |
 | **NORMAL FORM**              | BCNF                          |
 
 | **TABLE R14**                | vote                       |
-|------------------------------|----------------------------|
+| ---------------------------- | -------------------------- |
 | **Keys**                     | { {id_post, id_user} }     |
 | **Functional Dependencies:** |                            |
 | FD1001                       | id_post, id_user → {value} |
 | **NORMAL FORM**              | BCNF                       |
 
 | **TABLE R15**                | edit_proposal                                         |
-|------------------------------|-------------------------------------------------------|
+| ---------------------------- | ----------------------------------------------------- |
 | **Keys**                     | { id }                                                |
 | **Functional Dependencies:** |                                                       |
 | FD1101                       | id → {id_post, id_user, id_moderator, body, accepted} |
 | **NORMAL FORM**              | BCNF                                                  |
 
 | **TABLE R16**                | topic        |
-|------------------------------|--------------|
+| ---------------------------- | ------------ |
 | **Keys**                     | { id, name } |
 | **Functional Dependencies:** |              |
 | FD1501                       | id → {name}  |
@@ -186,34 +186,34 @@ relation schemas is accomplished.
 | **NORMAL FORM**              | BCNF         |
 
 | **TABLE R17**                | topic_question              |
-|------------------------------|-----------------------------|
+| ---------------------------- | --------------------------- |
 | **Keys**                     | { {id_topic, id_question} } |
 | **Functional Dependencies:** | ---                         |
 | **NORMAL FORM**              | BCNF                        |
 
 | **TABLE R18**                | report                                              |
-|------------------------------|-----------------------------------------------------|
+| ---------------------------- | --------------------------------------------------- |
 | **Keys**                     | { {id_post, reporter} }                             |
 | **Functional Dependencies:** |                                                     |
 | FD1701                       | id_post, reporter → {date, reason, state, reviewer} |
 | **NORMAL FORM**              | BCNF                                                |
 
 | **TABLE R19**                | notification                        |
-|------------------------------|-------------------------------------|
+| ---------------------------- | ----------------------------------- |
 | **Keys**                     | { id }                              |
 | **Functional Dependencies:** |                                     |
 | FD1801                       | id → {date, title, body, recipient} |
 | **NORMAL FORM**              | BCNF                                |
 
 | **TABLE R20**                | notification_achievement |
-|------------------------------|--------------------------|
+| ---------------------------- | ------------------------ |
 | **Keys**                     | { id }                   |
 | **Functional Dependencies:** |                          |
 | FD1901                       | id → {id_achievement}    |
 | **NORMAL FORM**              | BCNF                     |
 
 | **TABLE R21**                | notification_post |
-|------------------------------|-------------------|
+| ---------------------------- | ----------------- |
 | **Keys**                     | { id }            |
 | **Functional Dependencies:** |                   |
 | FD2001                       | id → {id_post}    |
@@ -234,7 +234,7 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 #### 1.1. Tuple Estimation
 
 | **Relation reference** | **Relation Name**        | **Order of magnitude** | **Estimated growth** |
-|------------------------|--------------------------|------------------------|----------------------|
+| ---------------------- | ------------------------ | ---------------------- | -------------------- |
 | R01                    | user                     | tens of thousands      | dozens per day       |
 | R02                    | moderator                | hundreds               | units per week       |
 | R03                    | administrator            | dozens                 | units per month      |
@@ -260,7 +260,7 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 #### 1.2. Frequent Queries
 
 | **Query**       | SELECT01                 |
-|-----------------|--------------------------|
+| --------------- | ------------------------ |
 | **Description** | Search question by topic |
 | **Frequency**   | hundreds per day         |
 
@@ -272,19 +272,19 @@ WHERE question.id = $questionId;
 ```
 
 | **Query**       | SELECT02                   |
-|-----------------|----------------------------|
+| --------------- | -------------------------- |
 | **Description** | Search question by content |
 | **Frequency**   | hundreds per day           |
 
 ```sql
 SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
 FROM question, post ON(question.id = post.id)
-  to_tsquery($search) AS query, to_tsvector(question.title || ' ' || post.body) AS textsearch
+  to_tsquery($search) AS query, question.search AS textsearch
 WHERE query @@ textsearch ORDER BY rank DESC;
 ```
 
 | **Query**       | SELECT03                  |
-|-----------------|---------------------------|
+| --------------- | ------------------------- |
 | **Description** | Get answers of a question |
 | **Frequency**   | hundreds per day          |
 
@@ -298,7 +298,7 @@ WHERE answer_question.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT04                   |
-|-----------------|----------------------------|
+| --------------- | -------------------------- |
 | **Description** | Get comments of a question |
 | **Frequency**   | hundreds per day           |
 
@@ -309,7 +309,7 @@ WHERE comment.id_question = $idQuestion;
 ```
 
 | **Query**       | SELECT05                  |
-|-----------------|---------------------------|
+| --------------- | ------------------------- |
 | **Description** | Get comments of an answer |
 | **Frequency**   | hundreds per day          |
 
@@ -322,7 +322,7 @@ WHERE comment.id_answer = $idAnswer
 > User Related Queries
 
 | **Query**       | SELECT06             |
-|-----------------|----------------------|
+| --------------- | -------------------- |
 | **Description** | Get User Information |
 | **Frequency**   | hundreds per day     |
 
@@ -333,7 +333,7 @@ WHERE "user".id = $userId;
 ```
 
 | **Query**       | SELECT07              |
-|-----------------|-----------------------|
+| --------------- | --------------------- |
 | **Description** | Get User Achievements |
 | **Frequency**   | dozens per month      |
 
@@ -345,7 +345,7 @@ WHERE user_id = $userId;
 ```
 
 | **Query**       | SELECT08               |
-|-----------------|------------------------|
+| --------------- | ---------------------- |
 | **Description** | Get User Notifications |
 | **Frequency**   | hundreds per month     |
 
@@ -356,7 +356,7 @@ WHERE notification.recipient = $userId;
 ```
 
 | **Query**       | SELECT09                    |
-|-----------------|-----------------------------|
+| --------------- | --------------------------- |
 | **Description** | Get Pending Topic Proposals |
 | **Frequency**   | dozens per month            |
 
@@ -367,7 +367,7 @@ WHERE accepted = false;
 ```
 
 | **Query**       | SELECT10                |
-|-----------------|-------------------------|
+| --------------- | ----------------------- |
 | **Description** | Get All Pending Reports |
 | **Frequency**   | dozens per month        |
 
@@ -378,7 +378,7 @@ WHERE state = 'Pending';
 ```
 
 | **Query**       | SELECT11                          |
-|-----------------|-----------------------------------|
+| --------------- | --------------------------------- |
 | **Description** | Get All Posts within a date range |
 | **Frequency**   | dozens per day                    |
 
@@ -389,7 +389,7 @@ WHERE date between $start_date AND $end_date
 ```
 
 | **Query**       | SELECT12                |
-|-----------------|-------------------------|
+| --------------- | ----------------------- |
 | **Description** | Get All Posts of a User |
 | **Frequency**   | dozens per day          |
 
@@ -402,7 +402,7 @@ WHERE id_owner = $id_user;
 #### 1.3. Frequent Updates
 
 | **Query**       | UPDATE01         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Votes on a post  |
 | **Frequency**   | hundreds per day |
 
@@ -412,7 +412,7 @@ INSERT INTO vote (id_post, id_user, value) VALUES
 ```
 
 | **Query**       | UPDATE02         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Accept an answer |
 | **Frequency**   | dozens per month |
 
@@ -423,7 +423,7 @@ UPDATE question SET
 ```
 
 | **Query**       | UPDATE03                |
-|-----------------|-------------------------|
+| --------------- | ----------------------- |
 | **Description** | Update user information |
 | **Frequency**   | dozens per month        |
 
@@ -434,7 +434,7 @@ UPDATE "user" SET
 ```
 
 | **Query**       | UPDATE04         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Update vote      |
 | **Frequency**   | hundreds per day |
 
@@ -444,8 +444,10 @@ UPDATE vote SET
   WHERE id_post = $id_post AND id_user = $id_user
 ```
 
+#### 1.4. Frequent Inserts
+
 | **Query**       | INSERT01         |
-|-----------------|------------------|
+| --------------- | ---------------- |
 | **Description** | Creates new post |
 | **Frequency**   | dozens per day   |
 
@@ -455,7 +457,7 @@ INSERT INTO post (id_owner, body) VALUES
 ```
 
 | **Query**       | INSERT02            |
-|-----------------|---------------------|
+| --------------- | ------------------- |
 | **Description** | Create new question |
 | **Frequency**   | dozens per day      |
 
@@ -465,7 +467,7 @@ INSERT INTO question (id, title, bounty) VALUES
 ```
 
 | **Query**       | INSERT03          |
-|-----------------|-------------------|
+| --------------- | ----------------- |
 | **Description** | Create new answer |
 | **Frequency**   | dozens per day    |
 
@@ -475,7 +477,7 @@ INSERT INTO answer (id) VALUES
 ```
 
 | **Query**       | INSERT04                         |
-|-----------------|----------------------------------|
+| --------------- | -------------------------------- |
 | **Description** | Create new comment to a question |
 | **Frequency**   | units per day                    |
 
@@ -485,7 +487,7 @@ INSERT INTO comment (id, id_question) VALUES
 ```
 
 | **Query**       | INSERT05                        |
-|-----------------|---------------------------------|
+| --------------- | ------------------------------- |
 | **Description** | Create new comment to an answer |
 | **Frequency**   | units per day                   |
 
@@ -495,19 +497,29 @@ INSERT INTO comment (id, id_answer) VALUES
 ```
 
 | **Query**       | INSERT06              |
-|-----------------|-----------------------|
+| --------------- | --------------------- |
 | **Description** | New user registered\* |
 | **Frequency**   | dozens per day        |
 
 ```sql
-INSERT INTO "user" (name, username, password, email) VALUES
-  ($username, $username, $password, $email)
+INSERT INTO "user" (username, password, email) VALUES
+  ($username, $password, $email)
 ```
 
-\*_When a user registers an account, the name of the account is by default the users' username_
+| **Query**       | INSERT07         |
+| --------------- | ---------------- |
+| **Description** | Votes on a post  |
+| **Frequency**   | hundreds per day |
+
+```sql
+INSERT INTO vote (id_post, id_user, value) VALUES
+  ($id_post, $id_user, $value)
+```
+
+#### 1.5. Frequent Deletes
 
 | **Query**       | DELETE01      |
-|-----------------|---------------|
+| --------------- | ------------- |
 | **Description** | Delete vote   |
 | **Frequency**   | units per day |
 
@@ -517,7 +529,7 @@ DELETE FROM vote
 ```
 
 | **Query**       | DELETE02      |
-|-----------------|---------------|
+| --------------- | ------------- |
 | **Description** | Delete post   |
 | **Frequency**   | units per day |
 
@@ -531,7 +543,7 @@ DELETE FROM post
 #### 2.1. Performance Indices
 
 | **Index**           | IDX01                                                                       |
-|---------------------|-----------------------------------------------------------------------------|
+| ------------------- | --------------------------------------------------------------------------- |
 | **Related queries** | SELECT11                                                                    |
 | **Relation**        | post                                                                        |
 | **Attribute**       | date                                                                        |
@@ -542,7 +554,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX date_index ON post USING btree ("date")`                      |
 
 | **Index**           | IDX02                                                                                                                     |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT03                                                                                                                  |
 | **Relation**        | answer_question                                                                                                           |
 | **Attribute**       | id_question                                                                                                               |
@@ -553,7 +565,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX question_index ON answer_question USING hash (id_question)`                                                 |
 
 | **Index**           | IDX03                                                                                          |
-|---------------------|------------------------------------------------------------------------------------------------|
+| ------------------- | ---------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT12                                                                                       |
 | **Relation**        | post                                                                                           |
 | **Attribute**       | id_owner                                                                                       |
@@ -564,10 +576,10 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX owner_index ON post USING hash (id_owner)`                                       |
 
 | **Index**           | IDX04                                                                                                 |
-|---------------------|-------------------------------------------------------------------------------------------------------|
+| ------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT08                                                                                              |
 | **Relation**        | achieved                                                                                              |
-| **Attribute**       | user_id                                                                                               |
+| **Attribute**       | id_user                                                                                               |
 | **Type**            | Hash                                                                                                  |
 | **Cardinality**     | high                                                                                                  |
 | **Clustering**      | No                                                                                                    |
@@ -575,7 +587,7 @@ DELETE FROM post
 | `SQL code`          | `CREATE INDEX user_index ON achieved USING hash (user_id)`                                            |
 
 | **Index**           | IDX05                                                                          |
-|---------------------|--------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------ |
 | **Related queries** | SELECT11                                                                       |
 | **Relation**        | report                                                                         |
 | **Attribute**       | state                                                                          |
@@ -588,43 +600,43 @@ DELETE FROM post
 #### 2.2. Full-text Search Indices
 
 | **Index**           | IDX01                                                                                                 |
-|---------------------|-------------------------------------------------------------------------------------------------------|
+| ------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                         |
 | **Relation**        | user                                                                                                  |
-| **Attribute**       | username_tsv                                                                                          |
+| **Attribute**       | name and username                                                                                     |
 | **Type**            | GiST                                                                                                  |
 | **Clustering**      | No                                                                                                    |
 | **Justification**   | The webpage is centered in finding the information you need. The search feature includes user search. |
-| `SQL code`          | `CREATE INDEX user_search_idx ON "user" USING GiST (username_tsv)`                                    |
+| `SQL code`          | `CREATE INDEX user_search_idx ON "user" USING GiST (search)`                                          |
 
 | **Index**           | IDX02                                                                                                                 |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------|
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                                         |
 | **Relation**        | question                                                                                                              |
-| **Attribute**       | title_tsv                                                                                                             |
+| **Attribute**       | title and body                                                                                                        |
 | **Type**            | GiST                                                                                                                  |
 | **Clustering**      | No                                                                                                                    |
 | **Justification**   | The webpage is centered in finding the information you need. The search feature includes question searchs (by title). |
-| `SQL code`          | `CREATE INDEX question_search_idx ON question USING GiST (title_tsv)`                                                 |
+| `SQL code`          | `CREATE INDEX question_search_idx ON question USING GiST (search)`                                                    |
 
 | **Index**           | IDX03                                                                                                   |
-|---------------------|---------------------------------------------------------------------------------------------------------|
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Related queries** | SELECT01, ...                                                                                           |
 | **Relation**        | topic                                                                                                   |
-| **Attribute**       | name_tsv                                                                                                |
+| **Attribute**       | name                                                                                                    |
 | **Type**            | GIN                                                                                                     |
 | **Clustering**      | No                                                                                                      |
 | **Justification**   | The webpage is centered in finding the information you need. The search feature includes topic searchs. |
-| `SQL code`          | `CREATE INDEX topic_search_idx ON topic USING GIN (name_tsv)`                                           |
+| `SQL code`          | `CREATE INDEX topic_search_idx ON topic USING GIN (search)`                                             |
 
 ### 3. Triggers
 
 | **Trigger**     | TRIGGER01                                   |
-|-----------------|---------------------------------------------|
+| --------------- | ------------------------------------------- |
 | **Description** | The score of a post is the sum of its votes |
 
 ```sql
-CREATE OR REPLACE FUNCTION score()
+CREATE OR REPLACE FUNCTION on_score_change()
 RETURNS TRIGGER
 AS $$
   DECLARE
@@ -642,60 +654,32 @@ AS $$
       post_id := NEW.id_post;
     END IF;
 
+    -- update the question score
     UPDATE post
     SET score = score + val
     WHERE id = post_id;
+
+    -- update the question's owner reputation
+    UPDATE "user" as u
+    SET reputation = reputation + val
+    FROM post as p
+    WHERE p.id = post_id and p.id_owner = u.id;
+
+    RAISE NOTICE '%', val;
+
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
 $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
-  AFTER DELETE OR INSERT OR UPDATE
-  ON vote
-  FOR EACH ROW EXECUTE FUNCTION score();
-```
-
-| **Trigger**     | TRIGGER02                                                    |
-|-----------------|--------------------------------------------------------------|
-| **Description** | The reputation of a user depends on the score of their posts |
-
-```sql
-CREATE OR REPLACE FUNCTION reputation()
-RETURNS TRIGGER
-AS $$
-  DECLARE
-    val integer;
-    owner_id integer;
-  BEGIN
-    IF (TG_OP = 'DELETE') THEN
-      val := -OLD.reputation;
-      owner_id := OLD.id_owner;
-    ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.reputation + NEW.reputation;
-      owner_id := NEW.id_owner;
-    ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
-      owner_id := NEW.id_owner;
-    END IF;
-
-    UPDATE "user"
-    SET reputation = reputation + val
-    WHERE id = owner_id;
-
-    RETURN NULL; -- result is ignored since this is an AFTER trigger
-  END;
-$$ LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS update_reputation ON post CASCADE;
-CREATE TRIGGER update_reputation
 AFTER DELETE OR INSERT OR UPDATE
-OF score ON post
-FOR EACH ROW EXECUTE FUNCTION reputation();
+ON vote
+FOR EACH ROW EXECUTE FUNCTION on_score_change();
 ```
 
-| **Trigger**     | TRIGGER03                                                |
-|-----------------|----------------------------------------------------------|
+| **Trigger**     | TRIGGER02                                                |
+| --------------- | -------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for users |
 
 ```sql
@@ -704,10 +688,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    NEW.username_tsv = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.username = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
     END IF;
   END IF;
 
@@ -716,27 +700,39 @@ AS $$
 $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
-  CREATE TRIGGER user_search_update_trigger
-  BEFORE INSERT OR UPDATE
-  ON "user"
-  FOR EACH ROW EXECUTE FUNCTION user_search_update();
+CREATE TRIGGER user_search_update_trigger
+BEFORE INSERT OR UPDATE
+ON "user"
+FOR EACH ROW EXECUTE FUNCTION user_search_update();
 ```
 
-| **Trigger**     | TRIGGER04                                                    |
-|-----------------|--------------------------------------------------------------|
+| **Trigger**     | TRIGGER03                                                    |
+| --------------- | ------------------------------------------------------------ |
 | **Description** | Used in order to achieve better search results for questions |
 
 ```sql
 CREATE OR REPLACE FUNCTION question_search_update()
 RETURNS TRIGGER
 AS $$
+  DECLARE
+    b text;
+    topics text;
   BEGIN
-    IF (TG_OP = 'INSERT') THEN
-      NEW.title_tsv = to_tsvector('english', NEW.title);
-    ELSIF (TG_OP = 'UPDATE') THEN
-      IF NEW.title <> OLD.title THEN
-        NEW.title_tsv = to_tsvector('english', NEW.title);
-      END IF;
+    -- get the body
+    b := (SELECT body
+          FROM post
+          WHERE post.id = NEW.id);
+
+    -- get the topics
+    topics := (SELECT string_agg(name, ' ')
+                FROM topic JOIN topic_question ON (topic.id = topic_question.id_topic)
+                  JOIN question ON (question.id = topic_question.id_question)
+                WHERE question.id = NEW.id);
+
+    IF (TG_OP = 'INSERT' OR TG_OP = 'UPDATE') THEN
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') ||
+                    setweight(to_tsvector('english', b), 'B') ||
+                    setweight(to_tsvector('english', COALESCE(topics, '')), 'C'));
     END IF;
 
     RETURN NEW;
@@ -750,8 +746,8 @@ ON question
 FOR EACH ROW EXECUTE FUNCTION question_search_update();
 ```
 
-| **Trigger**     | TRIGGER05                                                 |
-|-----------------|-----------------------------------------------------------|
+| **Trigger**     | TRIGGER04                                                 |
+| --------------- | --------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for topics |
 
 ```sql
@@ -760,10 +756,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
     IF (TG_OP = 'INSERT') THEN
-      NEW.name_tsv = to_tsvector('english', NEW.name);
+      NEW.search = to_tsvector('english', NEW.name);
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.name <> OLD.name THEN
-        NEW.name_tsv = to_tsvector('english', NEW.name);
+        NEW.seach = to_tsvector('english', NEW.name);
       END IF;
     END IF;
 
@@ -778,15 +774,213 @@ ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 ```
 
+| **Trigger**     | TRIGGER06                              |
+| --------------- | -------------------------------------- |
+| **Description** | A closed question cannot be re-opened. |
+
+```sql
+CREATE OR REPLACE FUNCTION reopen_question() RETURNS TRIGGER AS
+$$
+BEGIN
+    IF (OLD.closed <> NEW.closed and OLD.closed = TRUE) THEN
+      RAISE EXCEPTION 'A closed question can not be re-opened.';
+    END IF;
+    RETURN NEW;
+END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
+CREATE TRIGGER reopen_question_trigger
+BEFORE UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE reopen_question();
+```
+
+| **Trigger**     | TRIGGER07                           |
+| --------------- | ----------------------------------- |
+| **Description** | A user cannot vote on its own post. |
+
+```sql
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
+AS $$
+  DECLARE
+    owner integer;
+  BEGIN
+      owner := (SELECT id_owner FROM post WHERE id = NEW.id_post);
+
+      IF (owner = NEW.id_user) THEN
+        RAISE EXCEPTION 'A user can not vote on its own post.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS vote_trigger ON vote CASCADE;
+CREATE TRIGGER vote_trigger
+BEFORE INSERT OR UPDATE ON vote
+FOR EACH ROW
+EXECUTE PROCEDURE vote();
+```
+
+| **Trigger**     | TRIGGER08                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| **Description** | Notification generalization must be disjoint. Notification_achievement id cannot exist already. |
+
+```sql
+CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER
+AS $$
+  BEGIN
+      IF EXISTS (SELECT *
+        FROM notification_post, notification_achievement
+        WHERE notification_post.id = New.id OR notification_achievement.id = New.id) THEN
+        RAISE EXCEPTION 'Notification must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON notification_achievement CASCADE;
+CREATE TRIGGER notification_achievement_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_achievement
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization();
+```
+
+| **Trigger**     | TRIGGER09                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| **Description** | Notification generalization must be disjoint. Notification_post id cannot exist already. |
+
+```sql
+DROP TRIGGER IF EXISTS notification_post_generalization_trigger ON notification_post CASCADE;
+CREATE TRIGGER notification_post_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_post
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization();
+
+```
+
+| **Trigger**     | TRIGGER10                                                             |
+| --------------- | --------------------------------------------------------------------- |
+| **Description** | Post generalization must be disjoint. Answer id cannot exist already. |
+
+```sql
+CREATE OR REPLACE FUNCTION post_generalization() RETURNS TRIGGER
+AS $$
+  BEGIN
+      IF EXISTS (SELECT *
+        FROM question, answer, comment
+        WHERE question.id = New.id OR answer.id = New.id OR comment.id = New.id) THEN
+        RAISE EXCEPTION 'Post must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS post_answer_generalization_trigger ON answer CASCADE;
+CREATE TRIGGER post_answer_generalization_trigger
+BEFORE INSERT OR UPDATE ON answer
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+```
+
+| **Trigger**     | TRIGGER11                                                               |
+| --------------- | ----------------------------------------------------------------------- |
+| **Description** | Post generalization must be disjoint. Question id cannot exist already. |
+
+```sql
+DROP TRIGGER IF EXISTS post_question_generalization_trigger ON question CASCADE;
+CREATE TRIGGER post_question_generalization_trigger
+BEFORE INSERT OR UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+```
+
+| **Trigger**     | TRIGGER12                                                              |
+| --------------- | ---------------------------------------------------------------------- |
+| **Description** | Post generalization must be disjoint. Comment id cannot exist already. |
+
+```sql
+DROP TRIGGER IF EXISTS post_comment_generalization_trigger ON comment CASCADE;
+CREATE TRIGGER post_comment_generalization_trigger
+BEFORE INSERT OR UPDATE ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+```
+
+| **Trigger**     | TRIGGER13                                       |
+| --------------- | ----------------------------------------------- |
+| **Description** | Trigger for achievement 1: First post of a user |
+
+```sql
+CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    owner_id integer;
+    question_amount integer;
+  BEGIN
+      owner_id := (SELECT post.id_owner AS owner_id FROM post JOIN question ON(post.id = question.id) WHERE post.id = NEW.id);
+      question_amount := (SELECT COUNT(*) FROM post JOIN question ON(post.id = question.id) WHERE post.id_owner = owner_id);
+      
+      IF (question_amount = 1) THEN
+        IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = owner_id AND id_achievement = 1) THEN
+          INSERT INTO achieved(id_user, id_achievement) VALUES (owner_id, 1);
+        END IF;
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS achievement_first_question_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_question_trigger
+AFTER INSERT ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_question(); 
+```
+
+| **Trigger**     | TRIGGER14                                                  |
+| --------------- | ---------------------------------------------------------- |
+| **Description** | Trigger for achievement 2: First accepted answer of a user |
+
+```sql
+CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    accepted_answer_id integer;
+    answer_owner_id integer;
+  BEGIN
+      accepted_answer_id := NEW.accepted_answer;
+
+      IF (accepted_answer_id IS NOT NULL) THEN
+        answer_owner_id := (SELECT id_owner FROM post WHERE id = accepted_answer_id);
+        IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = answer_owner_id AND id_achievement = 2) THEN 
+          INSERT INTO achieved(id_user, id_achievement) VALUES (answer_owner_id, 2);
+        END IF;
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS achievement_first_accepted_answer_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_accepted_answer_trigger
+AFTER INSERT OR UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_accepted_answer();
+```
+
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
-
-| SQL Reference       | Insert a new Question                                                                                                                                                                                     |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| SQL Reference       | Insert a new Question                                                                                                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Justification       | When inserting a question, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
-| Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
-| `Complete SQL Code` |                                                                                                                                                                                                           |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                            |
+| `Complete SQL Code` |                                                                                                                                                                                                            |
+
 ```sql
 BEGIN TRANSACTION;
 INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
@@ -795,11 +989,20 @@ INSERT INTO question(id, accepted_answer, title, bounty, closed)
 END TRANSACTION;
 ```
 
+<<<<<<< HEAD
 | SQL Reference       | Insert a new Comment                                                                                                                                                                                     |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Justification       | When inserting a comment, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
 | Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
 | `Complete SQL Code` |                                                                                                                                                                                                           |
+=======
+| SQL Reference       | Get questions of a User                                                                                   |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
+| Justification       | When loading a user's posts, it is useful to retreive the exact number of posts and 10 most recent posts. |
+| Isolation level     | REPEATABLE READ                                                                                           |
+| `Complete SQL Code` |                                                                                                           |
+
+>>>>>>> 704f63b4b8fe12c985716fdd464d43a9ec4c4a12
 ```sql
 BEGIN TRANSACTION;
   INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
@@ -821,14 +1024,6 @@ END TRANSACTION;
 ```
 
 ## Annex A. SQL Code
-
-> The database scripts are included in this annex to the EBD component.
->
-> The database creation script and the population script should be presented as separate elements.
-> The creation script includes the code necessary to build (and rebuild) the database.
-> The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> This code should also be included in the group's git repository and links added here.
 
 ### A.1. Database schema
 
@@ -870,7 +1065,7 @@ CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
   name TEXT,
   username TEXT UNIQUE NOT NULL,
-  username_tsv TSVECTOR NOT NULL,
+  search TSVECTOR NOT NULL,
   password TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
   about TEXT,
@@ -934,7 +1129,7 @@ CREATE TABLE topic_proposal(
     FOREIGN KEY(id_user)
       REFERENCES "user"(id),
   CONSTRAINT fk_admin
-    FOREIGN KEY(id_user)
+    FOREIGN KEY(id_admin)
       REFERENCES administrator(id)
 );
 
@@ -984,7 +1179,7 @@ CREATE TABLE question(
   id INTEGER PRIMARY KEY,
   accepted_answer INTEGER,
   title TEXT UNIQUE NOT NULL,
-  title_tsv TSVECTOR NOT NULL,
+  search TSVECTOR NOT NULL,
   bounty smallint NOT NULL CHECK (
     bounty >= 0
     AND bounty <= 500
@@ -1041,7 +1236,7 @@ CREATE TABLE comment(
 CREATE TABLE vote(
   id_post INTEGER,
   id_user INTEGER,
-  value smallint CHECK (
+  value smallint NOT NULL CHECK (
     value = 1
     OR value = -1
   ),
@@ -1077,7 +1272,7 @@ CREATE TABLE edit_proposal(
 CREATE TABLE topic(
   id SERIAL PRIMARY KEY,
   name TEXT UNIQUE NOT NULL,
-  name_tsv TSVECTOR NOT NULL
+  search TSVECTOR NOT NULL
 );
 
 -- R17
@@ -1165,14 +1360,14 @@ CREATE INDEX question_idx ON answer_question USING hash (id_question);
 CREATE INDEX owner_idx ON post USING hash (id_owner);
 CREATE INDEX user_idx ON achieved USING hash (id_user);
 CREATE INDEX state_idx ON report USING hash ("state");
-CREATE INDEX user_search_idx ON "user" USING GiST (username_tsv);
-CREATE INDEX question_search_idx ON question USING GiST (title_tsv);
-CREATE INDEX topic_search_idx ON topic USING GIN (name_tsv);
+CREATE INDEX user_search_idx ON "user" USING GiST (search);
+CREATE INDEX question_search_idx ON question USING GiST (search);
+CREATE INDEX topic_search_idx ON topic USING GIN (search);
 
 
 -- FUNCTIONS
 -- used to store the derived attribute 'score' (see comment in vote table)
-CREATE OR REPLACE FUNCTION score()
+CREATE OR REPLACE FUNCTION on_score_change()
 RETURNS TRIGGER
 AS $$
   DECLARE
@@ -1190,34 +1385,16 @@ AS $$
       post_id := NEW.id_post;
     END IF;
 
+    -- update the question score
     UPDATE post
     SET score = score + val
     WHERE id = post_id;
-    RETURN NULL; -- result is ignored since this is an AFTER trigger
-  END;
-$$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION reputation()
-RETURNS TRIGGER
-AS $$
-  DECLARE
-    val integer;
-    owner_id integer;
-  BEGIN
-    IF (TG_OP = 'DELETE') THEN
-      val := -OLD.reputation;
-      owner_id := OLD.id_owner;
-    ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.reputation + NEW.reputation;
-      owner_id := NEW.id_owner;
-    ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
-      owner_id := NEW.id_owner;
-    END IF;
-
-    UPDATE "user"
+    -- update the question's owner reputation
+    UPDATE "user" as u
     SET reputation = reputation + val
-    WHERE id = owner_id;
+    FROM post as p
+    WHERE p.id = post_id and p.id_owner = u.id;
 
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
@@ -1228,10 +1405,11 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    NEW.username_tsv = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+    --  NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
+    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.username = to_tsvector('english', COALESCE(NEW.name, '') || NEW.username);
+      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
     END IF;
   END IF;
 
@@ -1242,12 +1420,19 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION question_search_update()
 RETURNS TRIGGER
 AS $$
+  DECLARE
+    b text;
   BEGIN
+    -- get the body
+    b := (SELECT body
+          FROM post
+          WHERE post.id = NEW.id);
+
     IF (TG_OP = 'INSERT') THEN
-      NEW.title_tsv = to_tsvector('english', NEW.title);
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.title <> OLD.title THEN
-        NEW.title_tsv = to_tsvector('english', NEW.title);
+        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
       END IF;
     END IF;
 
@@ -1260,10 +1445,10 @@ RETURNS TRIGGER
 AS $$
   BEGIN
     IF (TG_OP = 'INSERT') THEN
-      NEW.name_tsv = to_tsvector('english', NEW.name);
+      NEW.search = to_tsvector('english', NEW.name);
     ELSIF (TG_OP = 'UPDATE') THEN
       IF NEW.name <> OLD.name THEN
-        NEW.name_tsv = to_tsvector('english', NEW.name);
+        NEW.seach = to_tsvector('english', NEW.name);
       END IF;
     END IF;
 
@@ -1271,19 +1456,38 @@ AS $$
   END;
 $$ LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION reopen_question() RETURNS TRIGGER AS
+$$
+BEGIN
+    IF (OLD.closed <> NEW.closed and OLD.closed = TRUE) THEN
+      RAISE EXCEPTION 'A closed question can not be re-opened.';
+    END IF;
+    RETURN NEW;
+END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
+AS $$
+  DECLARE
+    owner integer;
+  BEGIN
+      owner := (SELECT id_owner FROM post WHERE id = NEW.id_post);
+
+      IF (owner = NEW.id_user) THEN
+        RAISE EXCEPTION 'A user can not vote on its own post.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
 
 -- TRIGGERS
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
 AFTER DELETE OR INSERT OR UPDATE
 ON vote
-FOR EACH ROW EXECUTE FUNCTION score();
-
-DROP TRIGGER IF EXISTS update_reputation ON post CASCADE;
-CREATE TRIGGER update_reputation
-AFTER DELETE OR INSERT OR UPDATE
-OF score ON post
-FOR EACH ROW EXECUTE FUNCTION reputation();
+FOR EACH ROW EXECUTE FUNCTION on_score_change();
 
 DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
 CREATE TRIGGER user_search_update_trigger
@@ -1303,7 +1507,21 @@ BEFORE INSERT OR UPDATE
 ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
+DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
+CREATE TRIGGER reopen_question_trigger
+BEFORE UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE reopen_question();
+
+DROP TRIGGER IF EXISTS vote_trigger ON vote CASCADE;
+CREATE TRIGGER vote_trigger
+BEFORE INSERT OR UPDATE ON vote
+FOR EACH ROW
+EXECUTE PROCEDURE vote();
+
+
 -- TRANSACTIONS
+<<<<<<< HEAD
 CREATE OR REPLACE PROCEDURE create_question
 (
   OwnerUser INT,
@@ -1362,7 +1580,31 @@ BEGIN
   INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
 END
 $$;
+=======
+--1
+-- BEGIN TRANSACTION;
+-- INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
+-- INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
+-- END TRANSACTION;
 
+--2
+-- BEGIN TRANSACTION;
+-- SELECT COUNT(*) FROM question
+-- WHERE id_owner = $user;
+
+-- SELECT * FROM question
+-- JOIN post ON(post.id = question.id)
+-- WHERE id_owner = $user
+-- ORDER BY post."date"
+-- LIMIT 10;
+-- END TRANSACTION;
+>>>>>>> 704f63b4b8fe12c985716fdd464d43a9ec4c4a12
+
+```
+
+### A.2. Database population
+
+```sql
 -- R01
 insert into "user" (id, name, username, password, email, about, picture, reputation) values
   (1, 'Torrance Jerrom', 'tjerrom0', 'YeBGgmC', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', 'http://dummyimage.com/102x100.png/ff4444/ffffff', 612),
@@ -1413,47 +1655,70 @@ insert into news (id, author, title, subtitle, body, date) values
   (2, 1, 'We have reached 100 members.', 'Our community is growing.', 'Thank you everyone for trusting us.', '2021-03-15');
 
 -- R06
--- INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES
+INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES
+  (1, 3, NULL, 'zig', '2020-03-28', 'interesting language', false),
+  (2, 1, 1, 'c++', '2020-03-28','i like c plus plus', false);
+
+-- R07
+INSERT INTO achievement(id, title, body) VALUES
+  (1, 'Post first question', 'You posted your first question on Segmentation Fault'),
+  (2, 'Get first accepted answer', 'An answer you posted was chosen as the accepted answer');
+
+-- R08
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (1, 1, '2008-12-17');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (5, 1, '2008-09-25');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (9, 1, '2011-04-23');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (12, 1, '2021-03-28');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (15, 1, '2019-08-22');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (3, 2, '2010-05-27');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (10, 2, '2011-04-23');
+INSERT INTO achieved(id_user, id_achievement, "date") VALUES (16, 2, '2020-09-20');
 
 -- R09
 INSERT INTO post(id, id_owner, body, "date") VALUES
   (1, 1, 'If Python does not have a ternary conditional operator, is it possible to simulate one using other language constructs?', '2008-12-17'),
-  (2, 2, "In the Python 3.0 official documentation referenced in a comment above, this is referred to as \"conditional_expressions\" and is very cryptically defined. That documentation doesn't even include the term \"ternary\", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.", '2013-01-10'),
-  (3, 3, '<expression 1> if <condition> else <expression 2>', '2010-05-27'),
+  (2, 2, 'In the Python 3.0 official documentation referenced in a comment above, this is referred to as "conditional_expressions" and is very cryptically defined. That documentation doesn''t even include the term "ternary", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.', '2013-01-10'),
+  (3, 3, '<expression 2> if <condition> else <expression 1>', '2010-05-27'),
   (4, 4, 'This one emphasizes the primary intent of the ternary operator: value selection. It also shows that more than one ternary can be chained together into a single expression.', '2010-10-04'),
   (5, 5, 'What is the difference between a function decorated with @staticmethod and one decorated with @classmethod?', '2008-09-25'),
   (6, 6, 'tl;dr >> when compared to normal methods, the static methods and class methods can also be accessed using the class but unlike class methods, static methods are immutable via inheritance.', '2018-07-11'),
-  (7, 7, "Basically @classmethod makes a method whose first argument is the class it's called from (rather than the class instance), @staticmethod does not have any implicit arguments.",'2008-09-25'),
+  (7, 7, 'Basically @classmethod makes a method whose first argument is the class it''s called from (rather than the class instance), @staticmethod does not have any implicit arguments.','2008-09-25'),
   (8, 8, '@classmethod : can be used to create a shared global access to all the instances created of that class..... like updating a record by multiple users.... I particulary found it use ful when creating singletons as well..:)\n@static method: has nothing to do with the class or instance being associated with ...but for readability can use static method', '2017-09-20'),
-  (9, 9, "I have an array of numbers and I'm using the .push() method to add elements to it.\nIs there a simple way to remove a specific element from an array?\nI'm looking for the equivalent of something like:\narray.remove(number);\nI have to use core JavaScript. Frameworks are not allowed.", '2011-04-23'),
+  (9, 9, 'I have an array of numbers and I''m using the .push() method to add elements to it.\nIs there a simple way to remove a specific element from an array?\nI''m looking for the equivalent of something like:\narray.remove(number);\nI have to use core JavaScript. Frameworks are not allowed.', '2011-04-23'),
   (10, 10, 'Find the index of the array element you want to remove using indexOf, and then remove that index with splice.', '2011-04-23'),
-  (11, 11, "Serious question: why doesn't JavaScript allow the simple and intuitive method of removing an element at an index? A simple, elegant, myArray.remove(index); seems to be the best solution and is implemented in many other languages (a lot of them older than JavaScript.)", '2020-09-10');
--- INSERT INTO post(id, id_owner, body, "date") VALUES (12, );
--- INSERT INTO post(id, id_owner, body, "date") VALUES (13);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (14);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (15);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (16);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (17);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (18);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (19);
--- INSERT INTO post(id, id_owner, body, "date") VALUES (20);
+  (11, 11, 'Serious question: why doesn''t JavaScript allow the simple and intuitive method of removing an element at an index? A simple, elegant, myArray.remove(index); seems to be the best solution and is implemented in many other languages (a lot of them older than JavaScript.)', '2020-09-10'),
+  (12, 12, 'I''m trying to use the code from this repository. The problem is that it isn''t a package (I think?) because it can''t be found on PyPI and there''s no setup.py file (so I can''t use pip install git+<repo link>). How would I then be able to use this code in my project?', '2021-03-28'),
+  (13, 13, 'That repository doesn''t seem to be properly packaged for library use at all. I''d recommend forking it, making the changes you need to make it usable (moving the files into a package, adding a setup.py) and then using that as a git+https:// style requirement.', '2021-03-28'),
+  (14, 14, 'Exactly, the repo is also under an MIT License, which really even allows keeping the source files in the project directly.', '2021-03-28'),
+  (15, 15, 'How do you set, clear, and toggle a bit?', '2019-08-22'),
+  (16, 16, 'Use the bitwise OR operator (|) to set a bit.', '2020-09-20'),
+  (17, 17, 'You are very dumb haha','2020-09-20');
+
 
 -- R10
 INSERT INTO answer(id) VALUES (3);
 INSERT INTO answer(id) VALUES (7);
 INSERT INTO answer(id) VALUES (8);
 INSERT INTO answer(id) VALUES (10);
+INSERT INTO answer(id) VALUES (13);
+INSERT INTO answer(id) VALUES (16);
 
 -- R11
 
 INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (1, 3, 'Does Python have a ternary conditional operator?', 0, true);
 INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (5, NULL, 'Difference between staticmethod and classmethod', 20, false);
 INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (9, 10, 'How can I remove a specific item from an array?', 0, true);
+INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (12, NULL, 'How to use non-packaged Python code from GitHub?', 30, false);
+INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (15, 16, 'How do you set, clear, and toggle a single bit?', 0, true);
 
 
 -- R12
 INSERT INTO answer_question(id_answer, id_question) VALUES (3, 1);
 INSERT INTO answer_question(id_answer, id_question) VALUES (10, 9);
+INSERT INTO answer_question(id_answer, id_question) VALUES (16, 15);
+INSERT INTO answer_question(id_answer, id_question) VALUES (7, 5);
+INSERT INTO answer_question(id_answer, id_question) VALUES (8, 5);
+INSERT INTO answer_question(id_answer, id_question) VALUES (13, 12);
 
 
 -- R13
@@ -1461,6 +1726,25 @@ INSERT INTO comment(id, id_question, id_answer) VALUES (2, 1, NULL);
 INSERT INTO comment(id, id_question, id_answer) VALUES (4, NULL, 3);
 INSERT INTO comment(id, id_question, id_answer) VALUES (6, 5, NULL);
 INSERT INTO comment(id, id_question, id_answer) VALUES (11, NULL, 10);
+INSERT INTO comment(id, id_question, id_answer) VALUES (14, 12, NULL);
+INSERT INTO comment(id, id_question, id_answer) VALUES (17, 15, NULL);
+
+-- R14
+INSERT INTO vote(id_post, id_user, value) VALUES
+  (1, 1, 1),
+  (1, 2, -1),
+  (1, 3, 1),
+  (1, 4, -1),
+  (3, 6, 1),
+  (3, 7, -1),
+  (5, 10, 1),
+  (5, 15, 1),
+  (5, 11, 1);
+
+-- R15
+INSERT INTO edit_proposal(id, id_post, id_user, id_moderator, body) VALUES
+  (1, 3, 5, NULL, '<expression 2> if <condition> else <expression 1>');
+
 
 -- R16
 INSERT INTO topic (id, name) VALUES (1, 'cpp');
@@ -1471,57 +1755,51 @@ INSERT INTO topic (id, name) VALUES (5, 'sql');
 INSERT INTO topic (id, name) VALUES (6, 'prolog');
 
 --R17
- INSERT INTO topic_question (id_topic, id_question) VALUES (2, 1);
- INSERT INTO topic_question (id_topic, id_question) VALUES (2, 5);
- INSERT INTO topic_question (id_topic, id_question) VALUES (3, 9);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (4, 3);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (6, 4);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (5, 5);
---  INSERT INTO topic_question (id_topic, id_question) VALUES (5, 6);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 1);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 5);
+INSERT INTO topic_question (id_topic, id_question) VALUES (3, 9);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 12);
+INSERT INTO topic_question (id_topic, id_question) VALUES (1, 15);
+INSERT INTO topic_question (id_topic, id_question) VALUES (4, 15);
 
 -- R18
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (1, 2, '2020-07-29', 'He said a bad word', 'approved', 2);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (3, 4, '2020-07-30', 'He said a bad word', 'pending', NULL);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (5, 6, '2020-09-10', NULL, 'rejected', 3);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (7, 7, '2020-11-11', 'Not helpful', 'rejected', 2);
---  INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (10, 10, '2020-11-12', NULL, 'pending', NULL);
+INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (15, 15, '2020-07-29', 'He called me dumb', 'pending', 2);
 
 -- R19
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (1, '2021-03-01', 'New achievement', 'You have achieved: ', 9);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (2, '2021-03-02', 'New achievement', 'You have achieved: ', 1);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (3, '2021-03-03', 'New achievement', 'You have achieved: ', 1);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (4, '2021-03-04', 'New achievement', 'You have achieved: ', 19);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (5, '2021-03-05', 'New achievement', 'You have achieved: ', 19);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (6, '2021-03-06', 'New achievement', 'You have achieved: ', 4);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (7, '2021-03-07', 'New achievement', 'You have achieved: ', 20);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (8, '2021-03-08', 'New achievement', 'You have achieved: ', 15);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (9, '2021-03-09', 'New achievement', 'You have achieved: ', 14);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (10, '2021-03-10', 'New upvote', 'Someone upvoted your post: ', 2);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (11, '2021-03-11', 'New upvote', 'Someone upvoted your post: ', 6);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (12, '2021-03-12', 'New upvote', 'Someone upvoted your post: ', 17);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (13, '2021-03-13', 'New upvote', 'Someone upvoted your post: ', 9);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (14, '2021-03-14', 'New upvote', 'Someone upvoted your post: ', 7);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (15, '2021-03-15', 'New upvote', 'Someone upvoted your post: ', 8);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (1, '2021-03-01', 'New achievement', 'You have achieved: ', 1);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (2, '2021-03-02', 'New achievement', 'You have achieved: ', 5);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (3, '2021-03-03', 'New achievement', 'You have achieved: ', 9);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (4, '2021-03-04', 'New achievement', 'You have achieved: ', 12);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (5, '2021-03-05', 'New achievement', 'You have achieved: ', 15);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (6, '2021-03-06', 'New achievement', 'You have achieved: ', 3);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (7, '2021-03-07', 'New achievement', 'You have achieved: ', 10);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (8, '2021-03-08', 'New achievement', 'You have achieved: ', 16);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (9, '2021-03-10', 'New answer', 'Someone answered your question: ', 1);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (10, '2021-03-11', 'New answer', 'Someone answered your question: ', 9);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (11, '2021-03-12', 'New answer', 'Someone answered your question: ', 15);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (12, '2021-03-13', 'New answer', 'Someone answered your question: ', 5);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (13, '2021-03-14', 'New answer', 'Someone answered your question: ', 5);
+INSERT INTO notification (id, "date", title, body, recipient) VALUES (14, '2021-03-15', 'New answer', 'Someone answered your question: ', 12);
 
 -- R20
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (1, 6);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (2, 5);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (3, 8);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (4, 8);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (5, 9);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (6, 1);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (7, 2);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (8, 2);
---  INSERT INTO notification_achievement (id, id_achievement) VALUES (9, 2);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (1, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (2, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (3, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (4, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (5, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (6, 1);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (7, 2);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (8, 2);
+INSERT INTO notification_achievement (id, id_achievement) VALUES (9, 2);
 
 -- R21
--- TODO: Verificar se estes posts pertencem a quem recebe a notificação
---  INSERT INTO notification_post (id, id_post) VALUES (10, 6);
---  INSERT INTO notification_post (id, id_post) VALUES (11, 5);
---  INSERT INTO notification_post (id, id_post) VALUES (12, 8);
---  INSERT INTO notification_post (id, id_post) VALUES (13, 8);
---  INSERT INTO notification_post (id, id_post) VALUES (14, 9);
---  INSERT INTO notification_post (id, id_post) VALUES (15, 1);
+INSERT INTO notification_post (id, id_post) VALUES (9, 1);
+INSERT INTO notification_post (id, id_post) VALUES (10, 9);
+INSERT INTO notification_post (id, id_post) VALUES (11, 15);
+INSERT INTO notification_post (id, id_post) VALUES (12, 5);
+INSERT INTO notification_post (id, id_post) VALUES (13, 5);
+INSERT INTO notification_post (id, id_post) VALUES (14, 12);
+
 ```
 
 ---
