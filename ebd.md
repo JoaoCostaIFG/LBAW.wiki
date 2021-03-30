@@ -911,9 +911,9 @@ FOR EACH ROW
 EXECUTE PROCEDURE post_generalization();
 ```
 
-| **Trigger**     | TRIGGER13                                        |
-| --------------- | ------------------------------------------------ |
-| **Description** | Trigger for achievement 1 (First post of a user) |
+| **Trigger**     | TRIGGER13                                       |
+| --------------- | ----------------------------------------------- |
+| **Description** | Trigger for achievement 1: First post of a user |
 
 ```sql
 CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER
@@ -932,14 +932,20 @@ AS $$
   END
 $$
 LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS achievement_first_question_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_question_trigger
+AFTER INSERT ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_question(); 
 ```
 
-| **Trigger**     | TRIGGER14                                                   |
-| --------------- | ----------------------------------------------------------- |
-| **Description** | Trigger for achievement 2 (First accepted answer of a user) |
+| **Trigger**     | TRIGGER14                                                  |
+| --------------- | ---------------------------------------------------------- |
+| **Description** | Trigger for achievement 2: First accepted answer of a user |
 
 ```sql
-CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER
+CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER 
 AS $$
   DECLARE
     accepted_answer_id integer;
@@ -948,13 +954,21 @@ AS $$
       accepted_answer_id := NEW.accepted_answer;
 
       IF (accepted_answer_id IS NOT NULL) THEN
-        answer_owner_id := (SELECT id_owner FROM post where id = accepted_answer_id);
-        INSERT INTO achieved(id_user, id_achievement) VALUES (answer_owner_id, 2);
+        answer_owner_id := (SELECT id_owner FROM post WHERE id = accepted_answer_id);
+        IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = answer_owner_id AND id_achievement = 2) THEN 
+          INSERT INTO achieved(id_user, id_achievement) VALUES (answer_owner_id, 2);
+        END IF;
       END IF;
       RETURN NEW;
   END
 $$
 LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS achievement_first_accepted_answer_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_accepted_answer_trigger
+AFTER INSERT OR UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_accepted_answer();
 ```
 
 ### 4. Transactions
