@@ -812,9 +812,9 @@ FOR EACH ROW
 EXECUTE PROCEDURE vote(); 
 ```
 
-| **Trigger**     | TRIGGER08                                                 |
-|-----------------|-----------------------------------------------------------|
-| **Description** | Notification generalization must be disjoint.             |
+| **Trigger**     | TRIGGER08                                                                                       |
+|-----------------|------------------------------------------------------------------------------------------------ |
+| **Description** | Notification generalization must be disjoint. Notification_achievement id cannot exist already. |
 
 ```sql
 CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER 
@@ -823,25 +823,82 @@ AS $$
       IF EXISTS (SELECT * 
         FROM notification_post, notification_achievement  
         WHERE notification_post.id = New.id OR notification_achievement.id = New.id) THEN
-        RAISE EXCEPTION 'Notification already exists and must be disjoint.';
+        RAISE EXCEPTION 'Notification must be disjoint.';
       END IF;
       RETURN NEW;
   END
 $$
 LANGUAGE plpgsql;
 
-DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON vote CASCADE;
-CREATE TRIGGER notification_generalization_trigger
+DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON notification_achievement CASCADE;
+CREATE TRIGGER notification_achievement_generalization_trigger
 BEFORE INSERT OR UPDATE ON notification_achievement
 FOR EACH ROW
 EXECUTE PROCEDURE notification_generalization(); 
+```
 
-DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON vote CASCADE;
-CREATE TRIGGER notification_generalization_trigger
+| **Trigger**     | TRIGGER09                                                                                |
+|-----------------|----------------------------------------------------------------------------------------- |
+| **Description** | Notification generalization must be disjoint. Notification_post id cannot exist already. |
+
+```sql
+DROP TRIGGER IF EXISTS notification_post_generalization_trigger ON notification_post CASCADE;
+CREATE TRIGGER notification_post_generalization_trigger
 BEFORE INSERT OR UPDATE ON notification_post
 FOR EACH ROW
-EXECUTE PROCEDURE notification_generalization(); 
+EXECUTE PROCEDURE notification_generalization();
+
 ```
+
+| **Trigger**     | TRIGGER10                                                             |
+|-----------------|---------------------------------------------------------------------- |
+| **Description** | Post generalization must be disjoint. Answer id cannot exist already. |
+
+```sql
+CREATE OR REPLACE FUNCTION post_generalization() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF EXISTS (SELECT * 
+        FROM question, answer, comment  
+        WHERE question.id = New.id OR answer.id = New.id OR comment.id = New.id) THEN
+        RAISE EXCEPTION 'Post must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS post_answer_generalization_trigger ON answer CASCADE;
+CREATE TRIGGER post_answer_generalization_trigger
+BEFORE INSERT OR UPDATE ON answer
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+```
+
+| **Trigger**     | TRIGGER11                                                               |
+|-----------------|------------------------------------------------------------------------ |
+| **Description** | Post generalization must be disjoint. Question id cannot exist already. |
+
+```sql
+DROP TRIGGER IF EXISTS post_question_generalization_trigger ON question CASCADE;
+CREATE TRIGGER post_question_generalization_trigger
+BEFORE INSERT OR UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization(); 
+```
+
+| **Trigger**     | TRIGGER12                                                              |
+|-----------------|----------------------------------------------------------------------- |
+| **Description** | Post generalization must be disjoint. Comment id cannot exist already. |
+
+```sql
+DROP TRIGGER IF EXISTS post_comment_generalization_trigger ON comment CASCADE;
+CREATE TRIGGER post_comment_generalization_trigger
+BEFORE INSERT OR UPDATE ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+```
+
 
 ### 4. Transactions
 
