@@ -1511,7 +1511,6 @@ EXECUTE PROCEDURE vote();
 
 
 -- TRANSACTIONS
-<<<<<<< HEAD
 CREATE OR REPLACE PROCEDURE create_question
 (
   OwnerUser INT,
@@ -1570,25 +1569,6 @@ BEGIN
   INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
 END
 $$;
-=======
---1
--- BEGIN TRANSACTION;
--- INSERT INTO post(id, id_owner, body, "date") VALUES($id, $owner, $body, $date);
--- INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES($id, NULL, $title, $bounty, $closed);
--- END TRANSACTION;
-
---2
--- BEGIN TRANSACTION;
--- SELECT COUNT(*) FROM question
--- WHERE id_owner = $user;
-
--- SELECT * FROM question
--- JOIN post ON(post.id = question.id)
--- WHERE id_owner = $user
--- ORDER BY post."date"
--- LIMIT 10;
--- END TRANSACTION;
->>>>>>> 704f63b4b8fe12c985716fdd464d43a9ec4c4a12
 
 ```
 
