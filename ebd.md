@@ -273,14 +273,17 @@ WHERE question.id = $questionId;
 
 | **Query**       | SELECT02                   |
 |-----------------|----------------------------|
-| **Description** | Search question by content |
+| **Description** | Search question by topic |
 | **Frequency**   | hundreds per day           |
 
 ```sql
-SELECT post.id, question.title, ts_rank_cd(textsearch, query) AS rank
-FROM question, post ON(question.id = post.id)
-  to_tsquery($search) AS query, question.search AS textsearch
-WHERE query @@ textsearch ORDER BY rank DESC;
+SELECT "user".id, name, username, email, about, picture, reputation, 
+	ts_rank_cd("user".search, user_query) AS user_rank, ts_rank_cd(question.search, question_query) AS question_rank
+FROM "user" JOIN post ON(post.id_owner = "user".id) JOIN question ON(question.id = post.id),
+	to_tsquery($user_query) as user_query, to_tsquery($question_query) as question_query
+WHERE "user".search @@ user_query AND
+  question.search @@ question_query
+ORDER BY question_rank, user_rank;
 ```
 
 | **Query**       | SELECT03                  |
@@ -397,6 +400,18 @@ WHERE date between $start_date AND $end_date
 SELECT body, score, date
 FROM Post
 WHERE id_owner = $id_user;
+```
+
+| **Query**       | SELECT13                   |
+|-----------------|----------------------------|
+| **Description** | Search user by his questions and information |
+| **Frequency**   | units per day           |
+
+```sql
+SELECT "user".id, name, username, email, about, picture, reputation
+FROM "user" JOIN post ON(post.id_owner = "user".id) JOIN question ON(question.id = post.id)
+WHERE "user".search @@ to_tsquery($user_info) AND
+  question.search @@ to_tsquery($question_info);
 ```
 
 #### 1.3. Frequent Updates
