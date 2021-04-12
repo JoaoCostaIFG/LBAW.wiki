@@ -403,16 +403,6 @@ WHERE id_owner = $id_user;
 
 | **Query**       | UPDATE01         |
 | --------------- | ---------------- |
-| **Description** | Votes on a post  |
-| **Frequency**   | hundreds per day |
-
-```sql
-INSERT INTO vote (id_post, id_user, value) VALUES
-  ($id_post, $id_user, $value)
-```
-
-| **Query**       | UPDATE02         |
-| --------------- | ---------------- |
 | **Description** | Accept an answer |
 | **Frequency**   | dozens per month |
 
@@ -422,7 +412,7 @@ UPDATE question SET
   WHERE id = $id
 ```
 
-| **Query**       | UPDATE03                |
+| **Query**       | UPDATE02                |
 | --------------- | ----------------------- |
 | **Description** | Update user information |
 | **Frequency**   | dozens per month        |
@@ -433,7 +423,7 @@ UPDATE "user" SET
   WHERE id = $id
 ```
 
-| **Query**       | UPDATE04         |
+| **Query**       | UPDATE03         |
 | --------------- | ---------------- |
 | **Description** | Update vote      |
 | **Frequency**   | hundreds per day |
