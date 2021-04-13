@@ -988,6 +988,50 @@ EXECUTE PROCEDURE achievement_first_accepted_answer();
 
 | **Trigger**     | TRIGGER15                                                  |
 |-----------------|------------------------------------------------------------|
+| **Description** | Trigger for achievements 3: Notification of a user reeaching a reputation threshold |
+
+```sql
+CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER 
+AS $$
+  BEGIN
+    IF (NEW.reputation < 100) THEN
+      RETURN NEW;
+    END IF;
+    IF (NEW.reputation >= 100) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 3)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 3);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 200) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 4)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 4);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 500) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 5)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 5);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 1000) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 6)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 6);
+      END IF;
+    END IF;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS achievement_reputation_trigger ON "user" CASCADE;
+CREATE TRIGGER achievement_reputation_trigger
+AFTER INSERT OR UPDATE ON "user"
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_reputation();
+```
+
+
+| **Trigger**     | TRIGGER16                                                  |
+|-----------------|------------------------------------------------------------|
 | **Description** | Trigger for notifications 1: Notification of receiving an achievement |
 
 ```sql
@@ -1008,7 +1052,7 @@ FOR EACH ROW
 EXECUTE PROCEDURE add_achievement_notification();
 ```
 
-| **Trigger**     | TRIGGER16                                                  |
+| **Trigger**     | TRIGGER17                                                  |
 |-----------------|------------------------------------------------------------|
 | **Description** | Trigger for notifications 2: Notification of someone answering one of the user's questions |
 
@@ -1030,7 +1074,7 @@ FOR EACH ROW
 EXECUTE PROCEDURE add_new_answer_notification();
 ```
 
-| **Trigger**     | TRIGGER17                                                  |
+| **Trigger**     | TRIGGER18                                                  |
 |-----------------|------------------------------------------------------------|
 | **Description** | Trigger for notifications 3: Notification of a new comment on a user's post |
 
