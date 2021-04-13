@@ -986,6 +986,78 @@ FOR EACH ROW
 EXECUTE PROCEDURE achievement_first_accepted_answer();
 ```
 
+| **Trigger**     | TRIGGER15                                                  |
+|-----------------|------------------------------------------------------------|
+| **Description** | Trigger for notifications 1: Notification of receiving an achievement |
+
+```sql
+CREATE OR REPLACE FUNCTION add_achievement_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New achievement', 'You have achieved: ', NEW.id_user);
+      INSERT INTO notification_achievement (id, id_achievement) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_achievement);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS add_achievement_notification ON achieved CASCADE;
+CREATE TRIGGER add_achievement_notification
+AFTER INSERT ON achieved
+FOR EACH ROW
+EXECUTE PROCEDURE add_achievement_notification();
+```
+
+| **Trigger**     | TRIGGER16                                                  |
+|-----------------|------------------------------------------------------------|
+| **Description** | Trigger for notifications 2: Notification of someone answering one of the user's questions |
+
+```sql
+CREATE OR REPLACE FUNCTION add_new_answer_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New answer', 'Someone answered your question: ', NEW.id_question);
+      INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS add_new_answer_notification ON answer_question CASCADE;
+CREATE TRIGGER add_new_answer_notification
+AFTER INSERT ON answer_question
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_answer_notification();
+```
+
+| **Trigger**     | TRIGGER17                                                  |
+|-----------------|------------------------------------------------------------|
+| **Description** | Trigger for notifications 3: Notification of a new comment on a user's post |
+
+```sql
+CREATE OR REPLACE FUNCTION add_new_comment_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF (NEW.id_question IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your question: ', NEW.id_question);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      END IF;
+      IF (NEW.id_answer IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your answer: ', NEW.id_answer);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_answer);
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS add_new_comment_notification ON comment CASCADE;
+CREATE TRIGGER add_new_comment_notification
+AFTER INSERT ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_comment_notification();
+```
+
 ### 4. Transactions
 
 | SQL Reference       | Insert a new Question                                                                                                                                                                                      |
