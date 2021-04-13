@@ -556,7 +556,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                        |
 | **Clustering**      | No                                                                          |
 | **Justification**   | To allow the search of post by range faster; B-Tree to allow ranged queries |
-| `SQL code`          | `CREATE INDEX date_index ON post USING btree ("date")`                      |
+| `SQL code`          | `CREATE INDEX date_idx ON post USING btree ("date")`                      |
 
 | **Index**           | IDX02                                                                                                                     |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------|
@@ -567,7 +567,7 @@ DELETE FROM post
 | **Cardinality**     | medium                                                                                                                    |
 | **Clustering**      | Yes                                                                                                                       |
 | **Justification**   | To allow searching for all answers of a specific question; Used when loading a question page, so executed very frequently |
-| `SQL code`          | `CREATE INDEX question_index ON answer_question USING hash (id_question)`                                                 |
+| `SQL code`          | `CREATE INDEX question_idx ON answer_question USING hash (id_question)`                                                 |
 
 | **Index**           | IDX03                                                                                          |
 |---------------------|------------------------------------------------------------------------------------------------|
@@ -578,7 +578,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                                           |
 | **Clustering**      | No                                                                                             |
 | **Justification**   | To allow searching for all posts of a given user. Highly used when requesting a user's profile |
-| `SQL code`          | `CREATE INDEX owner_index ON post USING hash (id_owner)`                                       |
+| `SQL code`          | `CREATE INDEX owner_idx ON post USING hash (id_owner)`                                       |
 
 | **Index**           | IDX04                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
@@ -589,7 +589,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                                                  |
 | **Clustering**      | No                                                                                                    |
 | **Justification**   | To allow searching for all achievements of a given user. Highly used when requesting a user's profile |
-| `SQL code`          | `CREATE INDEX user_index ON achieved USING hash (user_id)`                                            |
+| `SQL code`          | `CREATE INDEX user_idx ON achieved USING hash (id_user)`                                            |
 
 | **Index**           | IDX05                                                                          |
 |---------------------|--------------------------------------------------------------------------------|
@@ -600,7 +600,7 @@ DELETE FROM post
 | **Cardinality**     | Small                                                                          |
 | **Clustering**      | Yes                                                                            |
 | **Justification**   | To allow searching for all pending reports. Highly used on the moderation page |
-| `SQL code`          | `CREATE INDEX state_index ON report USING hash ("state")`                      |
+| `SQL code`          | `CREATE INDEX state_idx ON report USING hash ("state")`                      |
 
 #### 2.2. Full-text Search Indices
 
