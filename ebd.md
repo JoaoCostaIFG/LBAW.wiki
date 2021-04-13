@@ -24,7 +24,7 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
 |--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| R01                | user(**id**, name*, username* **UK**, password*, email* **UK**, about*, picture* **UK**)                                                                            |
+| R01                | user(**id**, name*, username* **UK**, password*, email* **UK**, about*, picture* **UK**)                                                                                   |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
 | R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
@@ -265,16 +265,18 @@ This artefact contains tuple estimations, the most frequent queries, most freque
 | **Frequency**   | hundreds per day         |
 
 ```sql
-SELECT question.id, question.title
-FROM question JOIN topic_question
-  ON(question.id = topic_question.id_question)
-WHERE question.id = $questionId;
+SELECT post.id, question.title, ts_rank(topic.search, query) AS rank
+FROM question JOIN post ON(question.id = post.id), topic JOIN topic_question ON(topic.id = topic_question.id_topic),
+  to_tsquery($topic_query) as query
+WHERE question.id = topic_question.id_question AND
+  topic.search @@ query
+ORDER BY rank;
 ```
 
-| **Query**       | SELECT02                   |
-|-----------------|----------------------------|
-| **Description** | Search question by topic |
-| **Frequency**   | hundreds per day           |
+| **Query**       | SELECT02                 |
+|-----------------|--------------------------|
+| **Description** | Search question by its content and owner |
+| **Frequency**   | hundreds per day         |
 
 ```sql
 SELECT "user".id, name, username, email, about, picture, reputation, 
@@ -402,16 +404,15 @@ FROM Post
 WHERE id_owner = $id_user;
 ```
 
-| **Query**       | SELECT13                   |
-|-----------------|----------------------------|
-| **Description** | Search user by his questions and information |
-| **Frequency**   | units per day           |
+| **Query**       | SELECT13                                     |
+|-----------------|----------------------------------------------|
+| **Description** | Search user by his personal information |
+| **Frequency**   | units per day                                |
 
 ```sql
 SELECT "user".id, name, username, email, about, picture, reputation
 FROM "user" JOIN post ON(post.id_owner = "user".id) JOIN question ON(question.id = post.id)
-WHERE "user".search @@ to_tsquery($user_info) AND
-  question.search @@ to_tsquery($question_info);
+WHERE "user".search @@ to_tsquery($user_info);
 ```
 
 #### 1.3. Frequent Updates
@@ -556,7 +557,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                        |
 | **Clustering**      | No                                                                          |
 | **Justification**   | To allow the search of post by range faster; B-Tree to allow ranged queries |
-| `SQL code`          | `CREATE INDEX date_idx ON post USING btree ("date")`                      |
+| `SQL code`          | `CREATE INDEX date_idx ON post USING btree ("date")`                        |
 
 | **Index**           | IDX02                                                                                                                     |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------|
@@ -567,7 +568,7 @@ DELETE FROM post
 | **Cardinality**     | medium                                                                                                                    |
 | **Clustering**      | Yes                                                                                                                       |
 | **Justification**   | To allow searching for all answers of a specific question; Used when loading a question page, so executed very frequently |
-| `SQL code`          | `CREATE INDEX question_idx ON answer_question USING hash (id_question)`                                                 |
+| `SQL code`          | `CREATE INDEX question_idx ON answer_question USING hash (id_question)`                                                   |
 
 | **Index**           | IDX03                                                                                          |
 |---------------------|------------------------------------------------------------------------------------------------|
@@ -578,7 +579,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                                           |
 | **Clustering**      | No                                                                                             |
 | **Justification**   | To allow searching for all posts of a given user. Highly used when requesting a user's profile |
-| `SQL code`          | `CREATE INDEX owner_idx ON post USING hash (id_owner)`                                       |
+| `SQL code`          | `CREATE INDEX owner_idx ON post USING hash (id_owner)`                                         |
 
 | **Index**           | IDX04                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
@@ -589,7 +590,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                                                  |
 | **Clustering**      | No                                                                                                    |
 | **Justification**   | To allow searching for all achievements of a given user. Highly used when requesting a user's profile |
-| `SQL code`          | `CREATE INDEX user_idx ON achieved USING hash (id_user)`                                            |
+| `SQL code`          | `CREATE INDEX user_idx ON achieved USING hash (id_user)`                                              |
 
 | **Index**           | IDX05                                                                          |
 |---------------------|--------------------------------------------------------------------------------|
@@ -600,7 +601,7 @@ DELETE FROM post
 | **Cardinality**     | Small                                                                          |
 | **Clustering**      | Yes                                                                            |
 | **Justification**   | To allow searching for all pending reports. Highly used on the moderation page |
-| `SQL code`          | `CREATE INDEX state_idx ON report USING hash ("state")`                      |
+| `SQL code`          | `CREATE INDEX state_idx ON report USING hash ("state")`                        |
 
 #### 2.2. Full-text Search Indices
 
@@ -986,8 +987,8 @@ FOR EACH ROW
 EXECUTE PROCEDURE achievement_first_accepted_answer();
 ```
 
-| **Trigger**     | TRIGGER15                                                  |
-|-----------------|------------------------------------------------------------|
+| **Trigger**     | TRIGGER15                                                                           |
+|-----------------|-------------------------------------------------------------------------------------|
 | **Description** | Trigger for achievements 3: Notification of a user reeaching a reputation threshold |
 
 ```sql
@@ -1030,8 +1031,8 @@ EXECUTE PROCEDURE achievement_reputation();
 ```
 
 
-| **Trigger**     | TRIGGER16                                                  |
-|-----------------|------------------------------------------------------------|
+| **Trigger**     | TRIGGER16                                                             |
+|-----------------|-----------------------------------------------------------------------|
 | **Description** | Trigger for notifications 1: Notification of receiving an achievement |
 
 ```sql
@@ -1052,8 +1053,8 @@ FOR EACH ROW
 EXECUTE PROCEDURE add_achievement_notification();
 ```
 
-| **Trigger**     | TRIGGER17                                                  |
-|-----------------|------------------------------------------------------------|
+| **Trigger**     | TRIGGER17                                                                                  |
+|-----------------|--------------------------------------------------------------------------------------------|
 | **Description** | Trigger for notifications 2: Notification of someone answering one of the user's questions |
 
 ```sql
@@ -1074,8 +1075,8 @@ FOR EACH ROW
 EXECUTE PROCEDURE add_new_answer_notification();
 ```
 
-| **Trigger**     | TRIGGER18                                                  |
-|-----------------|------------------------------------------------------------|
+| **Trigger**     | TRIGGER18                                                                   |
+|-----------------|-----------------------------------------------------------------------------|
 | **Description** | Trigger for notifications 3: Notification of a new comment on a user's post |
 
 ```sql
@@ -1100,6 +1101,28 @@ CREATE TRIGGER add_new_comment_notification
 AFTER INSERT ON comment
 FOR EACH ROW
 EXECUTE PROCEDURE add_new_comment_notification();
+```
+
+| **Trigger**     | TRIGGER19                                            |
+|-----------------|------------------------------------------------------|
+| **Description** | Trigger for preserving user information when deleted |
+
+```sql
+DROP RULE IF EXISTS remove_user ON "user" CASCADE;
+CREATE RULE remove_user
+AS ON DELETE TO "user"
+DO INSTEAD
+    UPDATE "user"
+    SET
+      name = 'Deleted User',
+      username = NULL,
+      search = '',
+      password = NULL,
+      email = NULL,
+      about = NULL,
+      picture = NULL,
+      reputation = NULL
+    WHERE id = Old.id;
 ```
 
 ### 4. Transactions
