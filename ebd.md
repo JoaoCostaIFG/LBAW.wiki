@@ -556,7 +556,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                        |
 | **Clustering**      | No                                                                          |
 | **Justification**   | To allow the search of post by range faster; B-Tree to allow ranged queries |
-| `SQL code`          | `CREATE INDEX date_index ON post USING btree ("date")`                      |
+| `SQL code`          | `CREATE INDEX date_idx ON post USING btree ("date")`                      |
 
 | **Index**           | IDX02                                                                                                                     |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------|
@@ -567,7 +567,7 @@ DELETE FROM post
 | **Cardinality**     | medium                                                                                                                    |
 | **Clustering**      | Yes                                                                                                                       |
 | **Justification**   | To allow searching for all answers of a specific question; Used when loading a question page, so executed very frequently |
-| `SQL code`          | `CREATE INDEX question_index ON answer_question USING hash (id_question)`                                                 |
+| `SQL code`          | `CREATE INDEX question_idx ON answer_question USING hash (id_question)`                                                 |
 
 | **Index**           | IDX03                                                                                          |
 |---------------------|------------------------------------------------------------------------------------------------|
@@ -578,7 +578,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                                           |
 | **Clustering**      | No                                                                                             |
 | **Justification**   | To allow searching for all posts of a given user. Highly used when requesting a user's profile |
-| `SQL code`          | `CREATE INDEX owner_index ON post USING hash (id_owner)`                                       |
+| `SQL code`          | `CREATE INDEX owner_idx ON post USING hash (id_owner)`                                       |
 
 | **Index**           | IDX04                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
@@ -589,7 +589,7 @@ DELETE FROM post
 | **Cardinality**     | high                                                                                                  |
 | **Clustering**      | No                                                                                                    |
 | **Justification**   | To allow searching for all achievements of a given user. Highly used when requesting a user's profile |
-| `SQL code`          | `CREATE INDEX user_index ON achieved USING hash (user_id)`                                            |
+| `SQL code`          | `CREATE INDEX user_idx ON achieved USING hash (id_user)`                                            |
 
 | **Index**           | IDX05                                                                          |
 |---------------------|--------------------------------------------------------------------------------|
@@ -600,7 +600,7 @@ DELETE FROM post
 | **Cardinality**     | Small                                                                          |
 | **Clustering**      | Yes                                                                            |
 | **Justification**   | To allow searching for all pending reports. Highly used on the moderation page |
-| `SQL code`          | `CREATE INDEX state_index ON report USING hash ("state")`                      |
+| `SQL code`          | `CREATE INDEX state_idx ON report USING hash ("state")`                      |
 
 #### 2.2. Full-text Search Indices
 
@@ -647,30 +647,38 @@ AS $$
   DECLARE
     val integer;
     post_id integer;
+    owner_id integer;
   BEGIN
     IF (TG_OP = 'DELETE') THEN
-      val := -OLD.value;
       post_id := OLD.id_post;
     ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.value + NEW.value;
       post_id := NEW.id_post;
     ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
       post_id := NEW.id_post;
     END IF;
 
+    val := (SELECT sum(value)
+            FROM post JOIN vote ON (post.id = vote.id_post)
+            WHERE id = post_id);
+
     -- update the question score
     UPDATE post
-    SET score = score + val
+    SET score = val
     WHERE id = post_id;
 
     -- update the question's owner reputation
-    UPDATE "user" as u
-    SET reputation = reputation + val
-    FROM post as p
-    WHERE p.id = post_id and p.id_owner = u.id;
+    owner_id := (SELECT id_owner
+                  FROM post
+                  WHERE id = post_id);
 
-    RAISE NOTICE '%', val;
+    val := (SELECT count(*)
+            FROM post
+            JOIN "user" ON (post.id_owner = "user".id)
+            WHERE "user".id = owner_id);
+
+    UPDATE "user" as u
+    SET reputation = val
+    WHERE owner_id = u.id;
 
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
@@ -899,7 +907,7 @@ EXECUTE PROCEDURE post_generalization();
 ```sql
 DROP TRIGGER IF EXISTS post_question_generalization_trigger ON question CASCADE;
 CREATE TRIGGER post_question_generalization_trigger
-BEFORE INSERT OR UPDATE ON question
+BEFORE INSERT ON question
 FOR EACH ROW
 EXECUTE PROCEDURE post_generalization();
 ```
@@ -976,6 +984,78 @@ CREATE TRIGGER achievement_first_accepted_answer_trigger
 AFTER INSERT OR UPDATE ON question
 FOR EACH ROW
 EXECUTE PROCEDURE achievement_first_accepted_answer();
+```
+
+| **Trigger**     | TRIGGER15                                                  |
+|-----------------|------------------------------------------------------------|
+| **Description** | Trigger for notifications 1: Notification of receiving an achievement |
+
+```sql
+CREATE OR REPLACE FUNCTION add_achievement_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New achievement', 'You have achieved: ', NEW.id_user);
+      INSERT INTO notification_achievement (id, id_achievement) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_achievement);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS add_achievement_notification ON achieved CASCADE;
+CREATE TRIGGER add_achievement_notification
+AFTER INSERT ON achieved
+FOR EACH ROW
+EXECUTE PROCEDURE add_achievement_notification();
+```
+
+| **Trigger**     | TRIGGER16                                                  |
+|-----------------|------------------------------------------------------------|
+| **Description** | Trigger for notifications 2: Notification of someone answering one of the user's questions |
+
+```sql
+CREATE OR REPLACE FUNCTION add_new_answer_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New answer', 'Someone answered your question: ', NEW.id_question);
+      INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS add_new_answer_notification ON answer_question CASCADE;
+CREATE TRIGGER add_new_answer_notification
+AFTER INSERT ON answer_question
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_answer_notification();
+```
+
+| **Trigger**     | TRIGGER17                                                  |
+|-----------------|------------------------------------------------------------|
+| **Description** | Trigger for notifications 3: Notification of a new comment on a user's post |
+
+```sql
+CREATE OR REPLACE FUNCTION add_new_comment_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF (NEW.id_question IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your question: ', NEW.id_question);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      END IF;
+      IF (NEW.id_answer IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your answer: ', NEW.id_answer);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_answer);
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS add_new_comment_notification ON comment CASCADE;
+CREATE TRIGGER add_new_comment_notification
+AFTER INSERT ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_comment_notification();
 ```
 
 ### 4. Transactions
