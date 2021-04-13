@@ -50,6 +50,18 @@ info:
   version: '1.0'
   title: SegmentationFault
   description: SegmentationFault OpenAPI specification
+servers:
+  - description: Production server
+    url: http://dbm.fe.up.pt
+externalDocs:
+  description: Find more info here
+  url: https://git.fe.up.pt/lbaw/components/-/wikis/eap
+tags:
+  - name: 'M01: Authentication and individual profile'
+  - name: 'M02: Questions'
+  - name: 'M03: Answers and comments'
+  - name: "M04: Other user's profiles"
+  - name: 'M05: Administration and static pages'
 paths:
   /login:
     get:
@@ -165,16 +177,42 @@ paths:
                 302Failure:
                   description: 'Failed user creation. Redirect to register form.'
                   value: '/resgister'
-  /user:
+  /api/user:
     get:
       operationId: R106
       summary: "R106: View own profile"
-      description: "Show the information of the authenticated user's profile. Access: OWN"
+      description: "Returns the information of the authenticated user's profile as JSON. Access: OWN"
       tags:
-        - 'M01: Authentication and individual Profile'
+        - 'M01: Authentication and individual profile'
       responses:
         '200':
-          description: 'Ok.'
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    username:
+                      type: string
+                    email:
+                      type: string
+                    about:
+                      type: string
+                    reputation:
+                      type: integer
+                example:
+                  - id: 1
+                    name: 'Nachos'
+                    username: 'NachosNomNom'
+                    email: 'nachos@outlook.com'
+                    about: "I'm hungry."
+                    reputation: 999999
         '401':
           description: 'Unauthorized (not signed-in).'
 
@@ -182,7 +220,7 @@ paths:
     get:
       operationId: R201
       summary: 'R201: Search questions API'
-      description: 'Searches for questions and returns the results as JSON. Access: PUB.'
+      description: 'Searches for questions and returns the results as JSON. Access: PUB'
       tags: 
         - 'M02: Questions'
       parameters:
@@ -222,8 +260,8 @@ paths:
                       type: string
                     date:
                       type: string
-                    owner:
-                      type: string
+                    author:
+                      type: integer
                     topics:
                       type: string
                     bounty:
@@ -239,7 +277,7 @@ paths:
                     title: 'Why is processing a sorted array faster than processing an unsorted array?'
                     content: 'Here is a piece of C++ code that shows some very peculiar behavior. For some strange reason, sorting the data miraculously makes the code almost six times faster'
                     date: '2012-06-27'
-                    owner: GManNickG
+                    author: 5
                     topics: 'java, c++, performance, optimization, branch-prediction'
                     bounty: 500
                     score: 25407
@@ -251,7 +289,7 @@ paths:
     get:
       operationId: R301
       summary: 'R301: View a question'
-      description: 'Searches for a given question and returns the results as JSON. Access: PUB.'
+      description: 'Searches for a given question and returns the results as JSON. Access: PUB'
       tags: 
         - 'M02: Questions'
       parameters:
@@ -276,8 +314,8 @@ paths:
                       type: string
                     date:
                       type: string
-                    owner:
-                      type: string
+                    author:
+                      type: integer
                     score:
                       type: integer
                     comments:
@@ -286,7 +324,7 @@ paths:
                   - id: 2
                     content: 'You are a victim of branch prediction fail.'
                     date: '2012-06-27'
-                    owner: Mysticial
+                    owner: 6
                     score: 32952
                     comments: '7, 8, 9, 10'
         '404':
@@ -295,7 +333,7 @@ paths:
     get:
       operationId: R302
       summary: 'R302: View a question'
-      description: 'Searches for a given comment and returns the results as JSON. Access: PUB.'
+      description: 'Searches for a given comment and returns the results as JSON. Access: PUB'
       tags: 
         - 'M02: Questions'
       parameters:
@@ -320,15 +358,15 @@ paths:
                       type: string
                     date:
                       type: string
-                    owner:
-                      type: string
+                    author:
+                      type: integer
                     score:
                       type: integer
                 example:
                   - id: 7
                     content: 'this is all C++?'
                     date: '2012-07-01'
-                    owner: 'Hanna Mcquaig'
+                    author: 7
                     score: 24
         '404':
           description: 'Not found.'
@@ -351,14 +389,135 @@ paths:
           description: 'Ok.'
         '404':
           description: 'Not found.'
- 
-servers:
-  - description: Production server
-    url: http://dbm.fe.up.pt
-externalDocs:
-  description: Find more info here
-  url: https://git.fe.up.pt/lbaw/components/-/wikis/eap
-```
+  /api/users/${id}:
+    get:
+      operationId: R402
+      summary: 'R402: View a question'
+      description: 'Searches for a given user and returns the results as JSON. Access: PUB'
+      tags: 
+        - "M04: Other user's profiles"
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    username:
+                      type: string
+                    email:
+                      type: string
+                    about:
+                      type: string
+                    reputation:
+                      type: integer
+                example:
+                  - id: 1
+                    name: 'Nachos'
+                    username: 'NachosNomNom'
+                    email: 'nachos@outlook.com'
+                    about: "I'm hungry."
+                    reputation: 999999
+        '404':
+          description: 'Not found.'
+
+  /administration:
+    get:
+      operationId: R501
+      summary: "R501: View own administration page"
+      description: 'Retreive pending topic proposal and pending user reports forms.'
+      tags:
+        - 'M05: User Administration and Static pages'
+      responses:
+        '200':
+          description: 'Ok.'
+        '401':
+          description: 'Unauthorized (not signed-in or admin).'
+  /api/news:
+    get:
+      operationId: R502
+      summary: "R502: Retreive news"
+      description: "Show the website's news. Access: PUB."
+      tags:
+        - 'M05: User Administration and Static pages'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    title:
+                      type: string
+                    subtitle:
+                      type: string
+                    body:
+                      type: string
+                    date:
+                      type: string
+                    author:
+                      type: integer
+                example:
+                  - id: 1
+                    title: 'Welcome to Segmentation Fault'
+                    subtitle: 'Building a community-driven database of knowledge by asking and answering questions.'
+                    body: 'We are proud to present the Segmentation float website. A site where you can easily find any answer to any question. Help us grow by submiting or asking a question.'
+                    date: '2012-06-27'
+                    author: 2
+        '404':
+          description: 'Not found.'
+    post:
+      operationId: R503
+      summary: 'R503: Submit a news section'
+      description: 'Insert a news section into the website. Access: ADM'
+      tags:
+        - 'M05: User Administration and Static pages'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                subtitle:
+                  type: string
+                body:
+                  type: string
+                date:
+                  type: string
+                author:
+                  type: integer
+              required:
+                - id
+                - title
+                - author
+      responses:
+        '200':
+          description: 'News added successfully'
+        '400':
+          description: 'Failed to add news'```
 
 ---
 
