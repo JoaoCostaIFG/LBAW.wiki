@@ -4,7 +4,7 @@ Assembling a community-driven database of knowledge by asking and answering ques
 
 ## A4: Conceptual Data Model
 
-This component describes the artefacts that will support the storage and retrival of information described in the requirements specification.
+This component describes the artefacts that will support the storage and retrieval of information described in the requirements specification.
 
 ### 1. Class diagram
 
@@ -18,7 +18,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 ### 1. Relational Schema
 
-The following Relational Schema is in the compact notation. It includes the relation
+The following Relational Schema is in compact notation. It includes the relation
 schemas, attributes, domains, primary keys, foreign keys, and other integrity rules,
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
@@ -50,15 +50,15 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 #### 1.1 Generalisation Mapping
 
-The E/R style was chosen to map Users, Moderators and Admins. It was chosen because
+The E/R style was chosen to map Users, Moderators, and Admins. It was chosen because
 it allows hierarchization in a direct way. Ex: A moderator reviewing a topic proposal
 can either be a moderator or an administrator, and this type of schema allows for
-a direct and effiecent query.
+a direct and efficient query.
 
-The E/R style was also chosen to map Post, Quesiton, Answer and Comment, since this
+The E/R style was also chosen to map Post, Question, Answer, and Comment, since this
 generalization is overlapping and has a decent number of subclasses.
 
-Lastly, the E/R method was used aswell when mapping the Notification hierarchy
+Lastly, the E/R method was used as well when mapping the Notification hierarchy
 because it is overlapping.
 
 ### 2. Domains
@@ -72,7 +72,7 @@ because it is overlapping.
 
 To validate the Relational Schema obtained from the Conceptual Model,
 all functional dependencies are identified and the normalization of all
-relation schemas is accomplished.
+relation schemas are accomplished.
 
 | **TABLE R01**                | user                                         |
 |------------------------------|----------------------------------------------|
@@ -227,7 +227,7 @@ relations are also in the BCNF.
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-This artefact contains tuple estimations, the most frequent queries, most frequent updates, indices, triggers and transactions.
+This artefact contains tuple estimations, the most frequent queries, most frequent updates, indices, triggers, and transactions.
 
 ### 1. Database Workload
 
@@ -492,10 +492,10 @@ INSERT INTO comment (id, id_question) VALUES
   ($id, $id_question)
 ```
 
-| **Query**       | INSERT05                        |
-|-----------------|---------------------------------|
-| **Description** | Create new comment to an answer |
-| **Frequency**   | units per day                   |
+| **Query**       | INSERT05                          |
+|-----------------|-----------------------------------|
+| **Description** | Create a new comment to an answer |
+| **Frequency**   | units per day                     |
 
 ```sql
 INSERT INTO comment (id, id_answer) VALUES
@@ -607,7 +607,7 @@ DELETE FROM post
 
 | **Index**           | IDX01                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01, ...                                                                                         |
+| **Related queries** | SELECT13                                                                                         |
 | **Relation**        | user                                                                                                  |
 | **Attribute**       | name and username                                                                                     |
 | **Type**            | GiST                                                                                                  |
@@ -617,7 +617,7 @@ DELETE FROM post
 
 | **Index**           | IDX02                                                                                                                 |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01, ...                                                                                                         |
+| **Related queries** | SELECT02                                                                                                         |
 | **Relation**        | question                                                                                                              |
 | **Attribute**       | title and body                                                                                                        |
 | **Type**            | GiST                                                                                                                  |
@@ -627,7 +627,7 @@ DELETE FROM post
 
 | **Index**           | IDX03                                                                                                   |
 |---------------------|---------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01, ...                                                                                           |
+| **Related queries** | SELECT01                                                                                           |
 | **Relation**        | topic                                                                                                   |
 | **Attribute**       | name                                                                                                    |
 | **Type**            | GIN                                                                                                     |
@@ -811,9 +811,9 @@ FOR EACH ROW
 EXECUTE PROCEDURE reopen_question();
 ```
 
-| **Trigger**     | TRIGGER07                           |
-|-----------------|-------------------------------------|
-| **Description** | A user cannot vote on its own post. |
+| **Trigger**     | TRIGGER07                             |
+|-----------------|---------------------------------------|
+| **Description** | A user cannot vote on their own post. |
 
 ```sql
 CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
@@ -987,9 +987,9 @@ FOR EACH ROW
 EXECUTE PROCEDURE achievement_first_accepted_answer();
 ```
 
-| **Trigger**     | TRIGGER15                                                                           |
-|-----------------|-------------------------------------------------------------------------------------|
-| **Description** | Trigger for achievements 3: Notification of a user reeaching a reputation threshold |
+| **Trigger**     | TRIGGER15                                                                          |
+|-----------------|------------------------------------------------------------------------------------|
+| **Description** | Trigger for achievements 3: Notification of a user reaching a reputation threshold |
 
 ```sql
 CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER 
@@ -1153,11 +1153,19 @@ BEGIN TRANSACTION;
 END TRANSACTION;
 ```
 
+<<<<<<< HEAD
 | SQL Reference       | Insert a new Answer                                                                                                                                                                                       |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Justification       | When inserting an answer, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
 | Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
 | `Complete SQL Code` |                                                                                                                                                                                                           |
+=======
+| SQL Reference       | Get questions of an answer                                                                                  |
+|---------------------|------------------------------------------------------------------------------------------------------------|
+| Justification       | When loading a user's answer, it is useful to retrieve the exact number of posts and 10 most recent posts. |
+| Isolation level     | REPEATABLE READ                                                                                            |
+| `Complete SQL Code` |                                                                                                            |
+>>>>>>> a2a8ef830b1df52dde48af9f93d80d6de9a7eeec
 ```sql
 BEGIN TRANSACTION;
   INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);

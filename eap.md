@@ -39,10 +39,9 @@ features.
 OpenAPI specification in YAML format to describe the web application's web
 resources.
 
-Link to the `.yaml` file in the group's repository.
+[Link to the OpenAPI `.yaml` file](./static/openapi.yaml).
 
-Link to the Swagger generated documentation (e.g.
-`https://app.swaggerhub.com/apis-docs/...`).
+[Swagger generated documentation](https://app.swaggerhub.com/apis/LBAW2113/SegmentationFault/1.0).
 
 ```yaml
 openapi: 3.0.0
