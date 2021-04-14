@@ -1153,19 +1153,11 @@ BEGIN TRANSACTION;
 END TRANSACTION;
 ```
 
-<<<<<<< HEAD
 | SQL Reference       | Insert a new Answer                                                                                                                                                                                       |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Justification       | When inserting an answer, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
 | Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
 | `Complete SQL Code` |                                                                                                                                                                                                           |
-=======
-| SQL Reference       | Get questions of an answer                                                                                  |
-|---------------------|------------------------------------------------------------------------------------------------------------|
-| Justification       | When loading a user's answer, it is useful to retrieve the exact number of posts and 10 most recent posts. |
-| Isolation level     | REPEATABLE READ                                                                                            |
-| `Complete SQL Code` |                                                                                                            |
->>>>>>> a2a8ef830b1df52dde48af9f93d80d6de9a7eeec
 ```sql
 BEGIN TRANSACTION;
   INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
@@ -1199,19 +1191,6 @@ BEGIN TRANSACTION;
 END TRANSACTION;
 ```
 
-| SQL Reference       | Achievement Notification                                                                                                                                                                                      |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Justification       | When loading a user's answer, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
-| Isolation level     | REPEATABLE READ                                                                                                                                                                                               |
-| `Complete SQL Code` |                                                                                                                                                                                                               |
-```sql
-BEGIN TRANSACTION;
-  INSERT INTO notification()
-  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
-  INSERT INTO administrator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
-END TRANSACTION;
-```
-
 | SQL Reference       | Ban a User                                                                                                                            |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------------------|
 | Justification       | When banning a user from the site, it is intended that we mark the user as deleted and that we insert a new tuple into the ban table. |
@@ -1224,17 +1203,6 @@ BEGIN TRANSACTION;
 END TRANSACTION;
 ```
 
-| SQL Reference       | Ban a User                                                                                                                            |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| Justification       | When banning a user from the site, it is intended that we mark the user as deleted and that we insert a new tuple into the ban table. |
-| Isolation level     | REPEATABLE READ                                                                                                                       |
-| `Complete SQL Code` |                                                                                                                                       |
-```sql
-BEGIN TRANSACTION;
-  DELETE FROM "user" WHERE id=idUser;
-  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
-END TRANSACTION;
-```
 
 ## Annex A. SQL Code
 
