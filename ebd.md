@@ -607,7 +607,7 @@ DELETE FROM post
 
 | **Index**           | IDX01                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01, ...                                                                                         |
+| **Related queries** | SELECT13                                                                                         |
 | **Relation**        | user                                                                                                  |
 | **Attribute**       | name and username                                                                                     |
 | **Type**            | GiST                                                                                                  |
@@ -617,7 +617,7 @@ DELETE FROM post
 
 | **Index**           | IDX02                                                                                                                 |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01, ...                                                                                                         |
+| **Related queries** | SELECT02                                                                                                         |
 | **Relation**        | question                                                                                                              |
 | **Attribute**       | title and body                                                                                                        |
 | **Type**            | GiST                                                                                                                  |
@@ -627,7 +627,7 @@ DELETE FROM post
 
 | **Index**           | IDX03                                                                                                   |
 |---------------------|---------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01, ...                                                                                           |
+| **Related queries** | SELECT01                                                                                           |
 | **Relation**        | topic                                                                                                   |
 | **Attribute**       | name                                                                                                    |
 | **Type**            | GIN                                                                                                     |
