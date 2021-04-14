@@ -1180,7 +1180,7 @@ END TRANSACTION;
 
 | SQL Reference       | Insert a new Admin                                                                                                                                                                                                        |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Justification       | When inserting a new admin, inserting a new User and Moderator tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Justification       | When inserting a new admin, inserting new User and Moderator tuples are required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
 | Isolation level     | REPEATABLE READ                                                                                                                                                                                                           |
 | `Complete SQL Code` |                                                                                                                                                                                                                           |
 ```sql
