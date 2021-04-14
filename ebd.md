@@ -273,10 +273,10 @@ WHERE question.id = topic_question.id_question AND
 ORDER BY rank;
 ```
 
-| **Query**       | SELECT02                 |
-|-----------------|--------------------------|
+| **Query**       | SELECT02                                 |
+|-----------------|------------------------------------------|
 | **Description** | Search question by its content and owner |
-| **Frequency**   | hundreds per day         |
+| **Frequency**   | hundreds per day                         |
 
 ```sql
 SELECT "user".id, name, username, email, about, picture, reputation, 
@@ -404,10 +404,10 @@ FROM Post
 WHERE id_owner = $id_user;
 ```
 
-| **Query**       | SELECT13                                     |
-|-----------------|----------------------------------------------|
+| **Query**       | SELECT13                                |
+|-----------------|-----------------------------------------|
 | **Description** | Search user by his personal information |
-| **Frequency**   | units per day                                |
+| **Frequency**   | units per day                           |
 
 ```sql
 SELECT "user".id, name, username, email, about, picture, reputation
@@ -1153,16 +1153,78 @@ BEGIN TRANSACTION;
 END TRANSACTION;
 ```
 
-| SQL Reference       | Get questions of a Answer                                                                                  |
-|---------------------|------------------------------------------------------------------------------------------------------------|
-| Justification       | When loading a user's answer, it is useful to retreive the exact number of posts and 10 most recent posts. |
-| Isolation level     | REPEATABLE READ                                                                                            |
-| `Complete SQL Code` |                                                                                                            |
+| SQL Reference       | Insert a new Answer                                                                                                                                                                                       |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When inserting an answer, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
+| `Complete SQL Code` |                                                                                                                                                                                                           |
 ```sql
 BEGIN TRANSACTION;
   INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
   INSERT INTO answer(id) VALUES (currval(pg_get_serial_sequence('post','id')));
   INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
+END TRANSACTION;
+```
+
+| SQL Reference       | Insert a new Moderator                                                                                                                                                                                          |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When inserting a new moderator, inserting a new User tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                                 |
+| `Complete SQL Code` |                                                                                                                                                                                                                 |
+```sql
+BEGIN TRANSACTION;
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture)
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END TRANSACTION;
+```
+
+| SQL Reference       | Insert a new Admin                                                                                                                                                                                                        |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When inserting a new admin, inserting a new User and Moderator tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                                           |
+| `Complete SQL Code` |                                                                                                                                                                                                                           |
+```sql
+BEGIN TRANSACTION;
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture)
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+  INSERT INTO administrator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END TRANSACTION;
+```
+
+| SQL Reference       | Achievement Notification                                                                                                                                                                                      |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When loading a user's answer, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                               |
+| `Complete SQL Code` |                                                                                                                                                                                                               |
+```sql
+BEGIN TRANSACTION;
+  INSERT INTO notification()
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+  INSERT INTO administrator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END TRANSACTION;
+```
+
+| SQL Reference       | Ban a User                                                                                                                            |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When banning a user from the site, it is intended that we mark the user as deleted and that we insert a new tuple into the ban table. |
+| Isolation level     | REPEATABLE READ                                                                                                                       |
+| `Complete SQL Code` |                                                                                                                                       |
+```sql
+BEGIN TRANSACTION;
+  DELETE FROM "user" WHERE id=idUser;
+  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
+END TRANSACTION;
+```
+
+| SQL Reference       | Ban a User                                                                                                                            |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When banning a user from the site, it is intended that we mark the user as deleted and that we insert a new tuple into the ban table. |
+| Isolation level     | REPEATABLE READ                                                                                                                       |
+| `Complete SQL Code` |                                                                                                                                       |
+```sql
+BEGIN TRANSACTION;
+  DELETE FROM "user" WHERE id=idUser;
+  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
 END TRANSACTION;
 ```
 
