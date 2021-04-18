@@ -607,7 +607,7 @@ DELETE FROM post
 
 | **Index**           | IDX01                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT13                                                                                         |
+| **Related queries** | SELECT13                                                                                              |
 | **Relation**        | user                                                                                                  |
 | **Attribute**       | name and username                                                                                     |
 | **Type**            | GiST                                                                                                  |
@@ -617,7 +617,7 @@ DELETE FROM post
 
 | **Index**           | IDX02                                                                                                                 |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT02                                                                                                         |
+| **Related queries** | SELECT02                                                                                                              |
 | **Relation**        | question                                                                                                              |
 | **Attribute**       | title and body                                                                                                        |
 | **Type**            | GiST                                                                                                                  |
@@ -627,7 +627,7 @@ DELETE FROM post
 
 | **Index**           | IDX03                                                                                                   |
 |---------------------|---------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01                                                                                           |
+| **Related queries** | SELECT01                                                                                                |
 | **Relation**        | topic                                                                                                   |
 | **Attribute**       | name                                                                                                    |
 | **Type**            | GIN                                                                                                     |
@@ -1245,13 +1245,13 @@ CREATE TYPE report_state AS ENUM ('pending', 'approved', 'rejected');
 CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
   name TEXT,
-  username TEXT UNIQUE NOT NULL,
-  search TSVECTOR NOT NULL,
-  password TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL,
+  username TEXT UNIQUE,
+  search TSVECTOR,
+  password TEXT,
+  email TEXT UNIQUE,
   about TEXT,
   picture TEXT,
-  reputation INTEGER NOT NULL DEFAULT 0
+  reputation INTEGER DEFAULT 0
 );
 
 -- R02
@@ -1554,28 +1554,38 @@ AS $$
   DECLARE
     val integer;
     post_id integer;
+    owner_id integer;
   BEGIN
     IF (TG_OP = 'DELETE') THEN
-      val := -OLD.value;
       post_id := OLD.id_post;
     ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.value + NEW.value;
       post_id := NEW.id_post;
     ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
       post_id := NEW.id_post;
     END IF;
 
+    val := (SELECT sum(value)
+            FROM post JOIN vote ON (post.id = vote.id_post)
+            WHERE id = post_id);
+
     -- update the question score
     UPDATE post
-    SET score = score + val
+    SET score = val
     WHERE id = post_id;
 
     -- update the question's owner reputation
+    owner_id := (SELECT id_owner
+                  FROM post
+                  WHERE id = post_id);
+
+    val := (SELECT count(*)
+            FROM post
+            JOIN "user" ON (post.id_owner = "user".id)
+            WHERE "user".id = owner_id);
+
     UPDATE "user" as u
-    SET reputation = reputation + val
-    FROM post as p
-    WHERE p.id = post_id and p.id_owner = u.id;
+    SET reputation = val
+    WHERE owner_id = u.id;
 
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
@@ -1586,11 +1596,12 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    --  NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
-    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
+    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') ||
+      setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
+      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') ||
+        setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
     END IF;
   END IF;
 
@@ -1603,18 +1614,23 @@ RETURNS TRIGGER
 AS $$
   DECLARE
     b text;
+    topics text;
   BEGIN
     -- get the body
     b := (SELECT body
           FROM post
           WHERE post.id = NEW.id);
 
-    IF (TG_OP = 'INSERT') THEN
-      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
-    ELSIF (TG_OP = 'UPDATE') THEN
-      IF NEW.title <> OLD.title THEN
-        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
-      END IF;
+    -- get the topics
+    topics := (SELECT string_agg(name, ' ')
+                FROM topic JOIN topic_question ON (topic.id = topic_question.id_topic)
+                  JOIN question ON (question.id = topic_question.id_question)
+                WHERE question.id = NEW.id);
+
+    IF (TG_OP = 'INSERT' OR TG_OP = 'UPDATE') THEN
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') ||
+                    setweight(to_tsvector('english', b), 'B') ||
+                    setweight(to_tsvector('english', COALESCE(topics, '')), 'C'));
     END IF;
 
     RETURN NEW;
@@ -1648,7 +1664,7 @@ END
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER 
 AS $$
   DECLARE
     owner integer;
@@ -1663,12 +1679,151 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF EXISTS (SELECT *
+        FROM notification_post, notification_achievement
+        WHERE notification_post.id = New.id OR notification_achievement.id = New.id) THEN
+        RAISE EXCEPTION 'Notification must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION post_generalization() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF EXISTS (SELECT * 
+        FROM question, answer, comment  
+        WHERE question.id = New.id OR answer.id = New.id OR comment.id = New.id) THEN
+        RAISE EXCEPTION 'Post must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+-- Achievements
+CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    owner_id integer;
+    question_amount integer;
+  BEGIN
+      owner_id := (SELECT post.id_owner AS owner_id FROM post JOIN question ON(post.id = question.id) WHERE post.id = NEW.id);
+      question_amount := (SELECT COUNT(*) FROM post JOIN question ON(post.id = question.id) WHERE post.id_owner = owner_id);
+      
+      IF (question_amount = 1) THEN
+        IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = owner_id AND id_achievement = 1) THEN
+          INSERT INTO achieved(id_user, id_achievement) VALUES (owner_id, 1);
+        END IF;
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    accepted_answer_id integer;
+    answer_owner_id integer;
+  BEGIN
+    accepted_answer_id := NEW.accepted_answer;
+
+    IF (accepted_answer_id IS NOT NULL) THEN
+      answer_owner_id := (SELECT id_owner FROM post WHERE id = accepted_answer_id);
+      IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = answer_owner_id AND id_achievement = 2) THEN 
+        INSERT INTO achieved(id_user, id_achievement) VALUES (answer_owner_id, 2);
+      END IF;
+    END IF;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER 
+AS $$
+  BEGIN
+    IF (NEW.reputation < 100) THEN
+      RETURN NEW;
+    END IF;
+    IF (NEW.reputation >= 100) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 3)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 3);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 200) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 4)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 4);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 500) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 5)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 5);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 1000) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 6)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 6);
+      END IF;
+    END IF;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+-- NOTIFICATIONS
+CREATE OR REPLACE FUNCTION add_achievement_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New achievement', 'You have achieved: ', NEW.id_user);
+      INSERT INTO notification_achievement (id, id_achievement) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_achievement);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION add_new_answer_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New answer', 'Someone answered your question: ', NEW.id_question);
+      INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION add_new_comment_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF (NEW.id_question IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your question: ', NEW.id_question);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      END IF;
+      IF (NEW.id_answer IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your answer: ', NEW.id_answer);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_answer);
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+
 -- TRIGGERS
+
+-- Update score
+
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
 AFTER DELETE OR INSERT OR UPDATE
 ON vote
-FOR EACH ROW EXECUTE FUNCTION on_score_change();
+EXECUTE FUNCTION on_score_change();
+
+-- Search user
 
 DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
 CREATE TRIGGER user_search_update_trigger
@@ -1676,11 +1831,15 @@ BEFORE INSERT OR UPDATE
 ON "user"
 FOR EACH ROW EXECUTE FUNCTION user_search_update();
 
+-- Search question
+
 DROP TRIGGER IF EXISTS question_search_update_trigger ON question CASCADE;
 CREATE TRIGGER question_search_update_trigger
 BEFORE INSERT OR UPDATE
 ON question
 FOR EACH ROW EXECUTE FUNCTION question_search_update();
+
+-- Search topic
 
 DROP TRIGGER IF EXISTS topic_search_update_trigger ON topic CASCADE;
 CREATE TRIGGER topic_search_update_trigger
@@ -1688,11 +1847,15 @@ BEFORE INSERT OR UPDATE
 ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
+-- Reopen question
+
 DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
 CREATE TRIGGER reopen_question_trigger
 BEFORE UPDATE ON question
 FOR EACH ROW
 EXECUTE PROCEDURE reopen_question();
+
+-- Vote on its own post
 
 DROP TRIGGER IF EXISTS vote_trigger ON vote CASCADE;
 CREATE TRIGGER vote_trigger
@@ -1700,6 +1863,96 @@ BEFORE INSERT OR UPDATE ON vote
 FOR EACH ROW
 EXECUTE PROCEDURE vote();
 
+-- Notification Generalization
+
+DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON notification_achievement CASCADE;
+CREATE TRIGGER notification_achievement_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_achievement
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization(); 
+
+DROP TRIGGER IF EXISTS notification_post_generalization_trigger ON notification_post CASCADE;
+CREATE TRIGGER notification_post_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_post
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization();
+
+--- Post generalization
+
+DROP TRIGGER IF EXISTS post_answer_generalization_trigger ON answer CASCADE;
+CREATE TRIGGER post_answer_generalization_trigger
+BEFORE INSERT OR UPDATE ON answer
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+
+-- This trigger cannot be run on update because when we want to set or change the accepted answer it will not allow it
+DROP TRIGGER IF EXISTS post_question_generalization_trigger ON question CASCADE;
+CREATE TRIGGER post_question_generalization_trigger
+BEFORE INSERT ON question
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization(); 
+
+DROP TRIGGER IF EXISTS post_comment_generalization_trigger ON comment CASCADE;
+CREATE TRIGGER post_comment_generalization_trigger
+BEFORE INSERT OR UPDATE ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+
+DROP RULE IF EXISTS remove_user ON "user" CASCADE;
+CREATE RULE remove_user
+AS ON DELETE TO "user"
+DO INSTEAD
+    UPDATE "user"
+    SET
+      name = 'Deleted User',
+      username = NULL,
+      search = '',
+      password = NULL,
+      email = NULL,
+      about = NULL,
+      picture = NULL,
+      reputation = NULL
+    WHERE id = Old.id;
+
+---- Achievements
+
+DROP TRIGGER IF EXISTS achievement_first_question_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_question_trigger
+AFTER INSERT ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_question(); 
+
+DROP TRIGGER IF EXISTS achievement_first_accepted_answer_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_accepted_answer_trigger
+AFTER INSERT OR UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_accepted_answer();
+
+DROP TRIGGER IF EXISTS achievement_reputation_trigger ON "user" CASCADE;
+CREATE TRIGGER achievement_reputation_trigger
+AFTER INSERT OR UPDATE ON "user"
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_reputation();
+
+---- NOTIFICATIONS
+
+DROP TRIGGER IF EXISTS add_achievement_notification ON achieved CASCADE;
+CREATE TRIGGER add_achievement_notification
+AFTER INSERT ON achieved
+FOR EACH ROW
+EXECUTE PROCEDURE add_achievement_notification();
+
+DROP TRIGGER IF EXISTS add_new_answer_notification ON answer_question CASCADE;
+CREATE TRIGGER add_new_answer_notification
+AFTER INSERT ON answer_question
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_answer_notification();
+
+DROP TRIGGER IF EXISTS add_new_comment_notification ON comment CASCADE;
+CREATE TRIGGER add_new_comment_notification
+AFTER INSERT ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_comment_notification();
 
 -- TRANSACTIONS
 CREATE OR REPLACE PROCEDURE create_question
@@ -1758,6 +2011,62 @@ BEGIN
   -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
   INSERT INTO answer(id) VALUES (currval(pg_get_serial_sequence('post','id')));
   INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
+END
+$$;
+
+CREATE OR REPLACE PROCEDURE create_moderator
+(
+  Name TEXT,
+  Username TEXT,
+  Password TEXT,
+  Email TEXT,
+  About TEXT,
+  Picture TEXT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture)
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END
+$$;
+
+CREATE OR REPLACE PROCEDURE create_admin
+(
+  Name TEXT,
+  Username TEXT,
+  Password TEXT,
+  Email TEXT,
+  About TEXT,
+  Picture TEXT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture)
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+  INSERT INTO administrator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END
+$$;
+
+CREATE OR REPLACE PROCEDURE ban_user
+(
+  idUser INT,
+  idAdmin INT,
+  date TEXT,
+  reason TEXT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  DELETE FROM "user" WHERE id=idUser;
+  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
 END
 $$;
 
