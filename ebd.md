@@ -4,7 +4,7 @@ Assembling a community-driven database of knowledge by asking and answering ques
 
 ## A4: Conceptual Data Model
 
-This component describes the artefacts that will support the storage and retrival of information described in the requirements specification.
+This component describes the artefacts that will support the storage and retrieval of information described in the requirements specification.
 
 ### 1. Class diagram
 
@@ -18,7 +18,7 @@ The goal of this artefact is to present the relational schema obtained from the 
 
 ### 1. Relational Schema
 
-The following Relational Schema is in the compact notation. It includes the relation
+The following Relational Schema is in compact notation. It includes the relation
 schemas, attributes, domains, primary keys, foreign keys, and other integrity rules,
 such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
@@ -50,15 +50,15 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 #### 1.1 Generalisation Mapping
 
-The E/R style was chosen to map Users, Moderators and Admins. It was chosen because
+The E/R style was chosen to map Users, Moderators, and Admins. It was chosen because
 it allows hierarchization in a direct way. Ex: A moderator reviewing a topic proposal
 can either be a moderator or an administrator, and this type of schema allows for
-a direct and effiecent query.
+a direct and efficient query.
 
-The E/R style was also chosen to map Post, Quesiton, Answer and Comment, since this
+The E/R style was also chosen to map Post, Question, Answer, and Comment, since this
 generalization is overlapping and has a decent number of subclasses.
 
-Lastly, the E/R method was used aswell when mapping the Notification hierarchy
+Lastly, the E/R method was used as well when mapping the Notification hierarchy
 because it is overlapping.
 
 ### 2. Domains
@@ -72,7 +72,7 @@ because it is overlapping.
 
 To validate the Relational Schema obtained from the Conceptual Model,
 all functional dependencies are identified and the normalization of all
-relation schemas is accomplished.
+relation schemas are accomplished.
 
 | **TABLE R01**                | user                                         |
 |------------------------------|----------------------------------------------|
@@ -227,7 +227,7 @@ relations are also in the BCNF.
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-This artefact contains tuple estimations, the most frequent queries, most frequent updates, indices, triggers and transactions.
+This artefact contains tuple estimations, the most frequent queries, most frequent updates, indices, triggers, and transactions.
 
 ### 1. Database Workload
 
@@ -273,10 +273,10 @@ WHERE question.id = topic_question.id_question AND
 ORDER BY rank;
 ```
 
-| **Query**       | SELECT02                 |
-|-----------------|--------------------------|
+| **Query**       | SELECT02                                 |
+|-----------------|------------------------------------------|
 | **Description** | Search question by its content and owner |
-| **Frequency**   | hundreds per day         |
+| **Frequency**   | hundreds per day                         |
 
 ```sql
 SELECT "user".id, name, username, email, about, picture, reputation, 
@@ -404,10 +404,10 @@ FROM Post
 WHERE id_owner = $id_user;
 ```
 
-| **Query**       | SELECT13                                     |
-|-----------------|----------------------------------------------|
+| **Query**       | SELECT13                                |
+|-----------------|-----------------------------------------|
 | **Description** | Search user by his personal information |
-| **Frequency**   | units per day                                |
+| **Frequency**   | units per day                           |
 
 ```sql
 SELECT "user".id, name, username, email, about, picture, reputation
@@ -492,10 +492,10 @@ INSERT INTO comment (id, id_question) VALUES
   ($id, $id_question)
 ```
 
-| **Query**       | INSERT05                        |
-|-----------------|---------------------------------|
-| **Description** | Create new comment to an answer |
-| **Frequency**   | units per day                   |
+| **Query**       | INSERT05                          |
+|-----------------|-----------------------------------|
+| **Description** | Create a new comment to an answer |
+| **Frequency**   | units per day                     |
 
 ```sql
 INSERT INTO comment (id, id_answer) VALUES
@@ -607,7 +607,7 @@ DELETE FROM post
 
 | **Index**           | IDX01                                                                                                 |
 |---------------------|-------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT13                                                                                         |
+| **Related queries** | SELECT13                                                                                              |
 | **Relation**        | user                                                                                                  |
 | **Attribute**       | name and username                                                                                     |
 | **Type**            | GiST                                                                                                  |
@@ -617,7 +617,7 @@ DELETE FROM post
 
 | **Index**           | IDX02                                                                                                                 |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT02                                                                                                         |
+| **Related queries** | SELECT02                                                                                                              |
 | **Relation**        | question                                                                                                              |
 | **Attribute**       | title and body                                                                                                        |
 | **Type**            | GiST                                                                                                                  |
@@ -627,7 +627,7 @@ DELETE FROM post
 
 | **Index**           | IDX03                                                                                                   |
 |---------------------|---------------------------------------------------------------------------------------------------------|
-| **Related queries** | SELECT01                                                                                           |
+| **Related queries** | SELECT01                                                                                                |
 | **Relation**        | topic                                                                                                   |
 | **Attribute**       | name                                                                                                    |
 | **Type**            | GIN                                                                                                     |
@@ -811,9 +811,9 @@ FOR EACH ROW
 EXECUTE PROCEDURE reopen_question();
 ```
 
-| **Trigger**     | TRIGGER07                           |
-|-----------------|-------------------------------------|
-| **Description** | A user cannot vote on its own post. |
+| **Trigger**     | TRIGGER07                             |
+|-----------------|---------------------------------------|
+| **Description** | A user cannot vote on their own post. |
 
 ```sql
 CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
@@ -987,9 +987,9 @@ FOR EACH ROW
 EXECUTE PROCEDURE achievement_first_accepted_answer();
 ```
 
-| **Trigger**     | TRIGGER15                                                                           |
-|-----------------|-------------------------------------------------------------------------------------|
-| **Description** | Trigger for achievements 3: Notification of a user reeaching a reputation threshold |
+| **Trigger**     | TRIGGER15                                                                          |
+|-----------------|------------------------------------------------------------------------------------|
+| **Description** | Trigger for achievements 3: Notification of a user reaching a reputation threshold |
 
 ```sql
 CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER 
@@ -1153,11 +1153,11 @@ BEGIN TRANSACTION;
 END TRANSACTION;
 ```
 
-| SQL Reference       | Get questions of a Answer                                                                                  |
-|---------------------|------------------------------------------------------------------------------------------------------------|
-| Justification       | When loading a user's answer, it is useful to retreive the exact number of posts and 10 most recent posts. |
-| Isolation level     | REPEATABLE READ                                                                                            |
-| `Complete SQL Code` |                                                                                                            |
+| SQL Reference       | Insert a new Answer                                                                                                                                                                                       |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When inserting an answer, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                           |
+| `Complete SQL Code` |                                                                                                                                                                                                           |
 ```sql
 BEGIN TRANSACTION;
   INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
@@ -1165,6 +1165,44 @@ BEGIN TRANSACTION;
   INSERT INTO answer_question(id_answer, id_question) VALUES(currval(pg_get_serial_sequence('post','id')), IdQuestion);
 END TRANSACTION;
 ```
+
+| SQL Reference       | Insert a new Moderator                                                                                                                                                                                          |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When inserting a new moderator, inserting a new User tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                                 |
+| `Complete SQL Code` |                                                                                                                                                                                                                 |
+```sql
+BEGIN TRANSACTION;
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture)
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END TRANSACTION;
+```
+
+| SQL Reference       | Insert a new Admin                                                                                                                                                                                                        |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When inserting a new admin, inserting new User and Moderator tuples are required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Isolation level     | REPEATABLE READ                                                                                                                                                                                                           |
+| `Complete SQL Code` |                                                                                                                                                                                                                           |
+```sql
+BEGIN TRANSACTION;
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture)
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+  INSERT INTO administrator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END TRANSACTION;
+```
+
+| SQL Reference       | Ban a User                                                                                                                            |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| Justification       | When banning a user from the site, it is intended that we mark the user as deleted and that we insert a new tuple into the ban table. |
+| Isolation level     | REPEATABLE READ                                                                                                                       |
+| `Complete SQL Code` |                                                                                                                                       |
+```sql
+BEGIN TRANSACTION;
+  DELETE FROM "user" WHERE id=idUser;
+  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
+END TRANSACTION;
+```
+
 
 ## Annex A. SQL Code
 
@@ -1207,13 +1245,13 @@ CREATE TYPE report_state AS ENUM ('pending', 'approved', 'rejected');
 CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
   name TEXT,
-  username TEXT UNIQUE NOT NULL,
-  search TSVECTOR NOT NULL,
-  password TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL,
+  username TEXT UNIQUE,
+  search TSVECTOR,
+  password TEXT,
+  email TEXT UNIQUE,
   about TEXT,
   picture TEXT,
-  reputation INTEGER NOT NULL DEFAULT 0
+  reputation INTEGER DEFAULT 0
 );
 
 -- R02
@@ -1516,28 +1554,38 @@ AS $$
   DECLARE
     val integer;
     post_id integer;
+    owner_id integer;
   BEGIN
     IF (TG_OP = 'DELETE') THEN
-      val := -OLD.value;
       post_id := OLD.id_post;
     ELSIF (TG_OP = 'UPDATE') THEN
-      val := -OLD.value + NEW.value;
       post_id := NEW.id_post;
     ELSIF (TG_OP = 'INSERT') THEN
-      val := NEW.value;
       post_id := NEW.id_post;
     END IF;
 
+    val := (SELECT sum(value)
+            FROM post JOIN vote ON (post.id = vote.id_post)
+            WHERE id = post_id);
+
     -- update the question score
     UPDATE post
-    SET score = score + val
+    SET score = val
     WHERE id = post_id;
 
     -- update the question's owner reputation
+    owner_id := (SELECT id_owner
+                  FROM post
+                  WHERE id = post_id);
+
+    val := (SELECT count(*)
+            FROM post
+            JOIN "user" ON (post.id_owner = "user".id)
+            WHERE "user".id = owner_id);
+
     UPDATE "user" as u
-    SET reputation = reputation + val
-    FROM post as p
-    WHERE p.id = post_id and p.id_owner = u.id;
+    SET reputation = val
+    WHERE owner_id = u.id;
 
     RETURN NULL; -- result is ignored since this is an AFTER trigger
   END;
@@ -1548,11 +1596,12 @@ RETURNS TRIGGER
 AS $$
   BEGIN
   IF (TG_OP = 'INSERT') THEN
-    --  NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') || setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
-    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
+    NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') ||
+      setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
   ELSIF (TG_OP = 'UPDATE') THEN
     IF NEW.username <> OLD.username or NEW.name <> OLD.name THEN
-      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A'));
+      NEW.search = (setweight(to_tsvector('english', NEW.username), 'A') ||
+        setweight(to_tsvector('english', COALESCE(NEW.name, '')), 'B'));
     END IF;
   END IF;
 
@@ -1565,18 +1614,23 @@ RETURNS TRIGGER
 AS $$
   DECLARE
     b text;
+    topics text;
   BEGIN
     -- get the body
     b := (SELECT body
           FROM post
           WHERE post.id = NEW.id);
 
-    IF (TG_OP = 'INSERT') THEN
-      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
-    ELSIF (TG_OP = 'UPDATE') THEN
-      IF NEW.title <> OLD.title THEN
-        NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') || setweight(to_tsvector('english', b), 'B'));
-      END IF;
+    -- get the topics
+    topics := (SELECT string_agg(name, ' ')
+                FROM topic JOIN topic_question ON (topic.id = topic_question.id_topic)
+                  JOIN question ON (question.id = topic_question.id_question)
+                WHERE question.id = NEW.id);
+
+    IF (TG_OP = 'INSERT' OR TG_OP = 'UPDATE') THEN
+      NEW.search = (setweight(to_tsvector('english', NEW.title), 'A') ||
+                    setweight(to_tsvector('english', b), 'B') ||
+                    setweight(to_tsvector('english', COALESCE(topics, '')), 'C'));
     END IF;
 
     RETURN NEW;
@@ -1610,7 +1664,7 @@ END
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER 
 AS $$
   DECLARE
     owner integer;
@@ -1625,12 +1679,151 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF EXISTS (SELECT *
+        FROM notification_post, notification_achievement
+        WHERE notification_post.id = New.id OR notification_achievement.id = New.id) THEN
+        RAISE EXCEPTION 'Notification must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION post_generalization() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF EXISTS (SELECT * 
+        FROM question, answer, comment  
+        WHERE question.id = New.id OR answer.id = New.id OR comment.id = New.id) THEN
+        RAISE EXCEPTION 'Post must be disjoint.';
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+-- Achievements
+CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    owner_id integer;
+    question_amount integer;
+  BEGIN
+      owner_id := (SELECT post.id_owner AS owner_id FROM post JOIN question ON(post.id = question.id) WHERE post.id = NEW.id);
+      question_amount := (SELECT COUNT(*) FROM post JOIN question ON(post.id = question.id) WHERE post.id_owner = owner_id);
+      
+      IF (question_amount = 1) THEN
+        IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = owner_id AND id_achievement = 1) THEN
+          INSERT INTO achieved(id_user, id_achievement) VALUES (owner_id, 1);
+        END IF;
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER 
+AS $$
+  DECLARE
+    accepted_answer_id integer;
+    answer_owner_id integer;
+  BEGIN
+    accepted_answer_id := NEW.accepted_answer;
+
+    IF (accepted_answer_id IS NOT NULL) THEN
+      answer_owner_id := (SELECT id_owner FROM post WHERE id = accepted_answer_id);
+      IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = answer_owner_id AND id_achievement = 2) THEN 
+        INSERT INTO achieved(id_user, id_achievement) VALUES (answer_owner_id, 2);
+      END IF;
+    END IF;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER 
+AS $$
+  BEGIN
+    IF (NEW.reputation < 100) THEN
+      RETURN NEW;
+    END IF;
+    IF (NEW.reputation >= 100) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 3)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 3);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 200) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 4)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 4);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 500) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 5)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 5);
+      END IF;
+    END IF;
+    IF (NEW.reputation >= 1000) THEN
+      IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 6)) THEN
+        INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 6);
+      END IF;
+    END IF;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+-- NOTIFICATIONS
+CREATE OR REPLACE FUNCTION add_achievement_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New achievement', 'You have achieved: ', NEW.id_user);
+      INSERT INTO notification_achievement (id, id_achievement) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_achievement);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION add_new_answer_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      INSERT INTO notification (title, body, recipient) VALUES ('New answer', 'Someone answered your question: ', NEW.id_question);
+      INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION add_new_comment_notification() RETURNS TRIGGER 
+AS $$
+  BEGIN
+      IF (NEW.id_question IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your question: ', NEW.id_question);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_question);
+      END IF;
+      IF (NEW.id_answer IS NOT NULL) THEN
+        INSERT INTO notification (title, body, recipient) VALUES ('New Comment', 'Someone commented your answer: ', NEW.id_answer);
+        INSERT INTO notification_post (id, id_post) VALUES (currval(pg_get_serial_sequence('notification', 'id')), NEW.id_answer);
+      END IF;
+      RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+
 -- TRIGGERS
+
+-- Update score
+
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
 AFTER DELETE OR INSERT OR UPDATE
 ON vote
-FOR EACH ROW EXECUTE FUNCTION on_score_change();
+EXECUTE FUNCTION on_score_change();
+
+-- Search user
 
 DROP TRIGGER IF EXISTS user_search_update_trigger ON "user" CASCADE;
 CREATE TRIGGER user_search_update_trigger
@@ -1638,11 +1831,15 @@ BEFORE INSERT OR UPDATE
 ON "user"
 FOR EACH ROW EXECUTE FUNCTION user_search_update();
 
+-- Search question
+
 DROP TRIGGER IF EXISTS question_search_update_trigger ON question CASCADE;
 CREATE TRIGGER question_search_update_trigger
 BEFORE INSERT OR UPDATE
 ON question
 FOR EACH ROW EXECUTE FUNCTION question_search_update();
+
+-- Search topic
 
 DROP TRIGGER IF EXISTS topic_search_update_trigger ON topic CASCADE;
 CREATE TRIGGER topic_search_update_trigger
@@ -1650,11 +1847,15 @@ BEFORE INSERT OR UPDATE
 ON topic
 FOR EACH ROW EXECUTE FUNCTION topic_search_update();
 
+-- Reopen question
+
 DROP TRIGGER IF EXISTS reopen_question_trigger ON question CASCADE;
 CREATE TRIGGER reopen_question_trigger
 BEFORE UPDATE ON question
 FOR EACH ROW
 EXECUTE PROCEDURE reopen_question();
+
+-- Vote on its own post
 
 DROP TRIGGER IF EXISTS vote_trigger ON vote CASCADE;
 CREATE TRIGGER vote_trigger
@@ -1662,6 +1863,96 @@ BEFORE INSERT OR UPDATE ON vote
 FOR EACH ROW
 EXECUTE PROCEDURE vote();
 
+-- Notification Generalization
+
+DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON notification_achievement CASCADE;
+CREATE TRIGGER notification_achievement_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_achievement
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization(); 
+
+DROP TRIGGER IF EXISTS notification_post_generalization_trigger ON notification_post CASCADE;
+CREATE TRIGGER notification_post_generalization_trigger
+BEFORE INSERT OR UPDATE ON notification_post
+FOR EACH ROW
+EXECUTE PROCEDURE notification_generalization();
+
+--- Post generalization
+
+DROP TRIGGER IF EXISTS post_answer_generalization_trigger ON answer CASCADE;
+CREATE TRIGGER post_answer_generalization_trigger
+BEFORE INSERT OR UPDATE ON answer
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+
+-- This trigger cannot be run on update because when we want to set or change the accepted answer it will not allow it
+DROP TRIGGER IF EXISTS post_question_generalization_trigger ON question CASCADE;
+CREATE TRIGGER post_question_generalization_trigger
+BEFORE INSERT ON question
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization(); 
+
+DROP TRIGGER IF EXISTS post_comment_generalization_trigger ON comment CASCADE;
+CREATE TRIGGER post_comment_generalization_trigger
+BEFORE INSERT OR UPDATE ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE post_generalization();
+
+DROP RULE IF EXISTS remove_user ON "user" CASCADE;
+CREATE RULE remove_user
+AS ON DELETE TO "user"
+DO INSTEAD
+    UPDATE "user"
+    SET
+      name = 'Deleted User',
+      username = NULL,
+      search = '',
+      password = NULL,
+      email = NULL,
+      about = NULL,
+      picture = NULL,
+      reputation = NULL
+    WHERE id = Old.id;
+
+---- Achievements
+
+DROP TRIGGER IF EXISTS achievement_first_question_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_question_trigger
+AFTER INSERT ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_question(); 
+
+DROP TRIGGER IF EXISTS achievement_first_accepted_answer_trigger ON question CASCADE;
+CREATE TRIGGER achievement_first_accepted_answer_trigger
+AFTER INSERT OR UPDATE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_first_accepted_answer();
+
+DROP TRIGGER IF EXISTS achievement_reputation_trigger ON "user" CASCADE;
+CREATE TRIGGER achievement_reputation_trigger
+AFTER INSERT OR UPDATE ON "user"
+FOR EACH ROW
+EXECUTE PROCEDURE achievement_reputation();
+
+---- NOTIFICATIONS
+
+DROP TRIGGER IF EXISTS add_achievement_notification ON achieved CASCADE;
+CREATE TRIGGER add_achievement_notification
+AFTER INSERT ON achieved
+FOR EACH ROW
+EXECUTE PROCEDURE add_achievement_notification();
+
+DROP TRIGGER IF EXISTS add_new_answer_notification ON answer_question CASCADE;
+CREATE TRIGGER add_new_answer_notification
+AFTER INSERT ON answer_question
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_answer_notification();
+
+DROP TRIGGER IF EXISTS add_new_comment_notification ON comment CASCADE;
+CREATE TRIGGER add_new_comment_notification
+AFTER INSERT ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE add_new_comment_notification();
 
 -- TRANSACTIONS
 CREATE OR REPLACE PROCEDURE create_question
@@ -1723,43 +2014,99 @@ BEGIN
 END
 $$;
 
+CREATE OR REPLACE PROCEDURE create_moderator
+(
+  Name TEXT,
+  Username TEXT,
+  Password TEXT,
+  Email TEXT,
+  About TEXT,
+  Picture TEXT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture);
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END
+$$;
+
+CREATE OR REPLACE PROCEDURE create_admin
+(
+  Name TEXT,
+  Username TEXT,
+  Password TEXT,
+  Email TEXT,
+  About TEXT,
+  Picture TEXT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO "user" (name, username, password, email, about, picture) VALUES(Name, Username, Password, Email, About, Picture);
+  INSERT INTO moderator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+  INSERT INTO administrator (id) VALUES(currval(pg_get_serial_sequence('user','id')));
+END
+$$;
+
+CREATE OR REPLACE PROCEDURE ban_user
+(
+  idUser INT,
+  idAdmin INT,
+  date TEXT,
+  reason TEXT
+)
+LANGUAGE plpgsql
+AS
+$$
+DECLARE
+BEGIN
+  DELETE FROM "user" WHERE id=idUser;
+  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
+END
+$$;
+
 ```
 
 ### A.2. Database population
 
 ```sql
 -- R01
-insert into "user" (id, name, username, password, email, about, picture, reputation) values
-  (1, 'Torrance Jerrom', 'tjerrom0', 'YeBGgmC', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', 'http://dummyimage.com/102x100.png/ff4444/ffffff', 612),
-  (2, 'Keenan O''Bruen', 'kobruen1', 'BTFYEdJ', 'kobruen1@yolasite.com', 'Tax Accountant', 'http://dummyimage.com/135x100.png/dddddd/000000', 215),
-  (3, 'Joey Kores', 'jkores2', 'hSpFcNF', 'jkores2@parallels.com', 'Administrative Officer', 'http://dummyimage.com/169x100.png/5fa2dd/ffffff', 449),
-  (4, 'Berky Shakespeare', 'bshakespeare3', 'UlBGb5', 'bshakespeare3@deliciousdays.com', 'Biostatistician IV', 'http://dummyimage.com/110x100.png/dddddd/000000', 901),
-  (5, 'Ives Shinn', 'ishinn4', 'ct4ESru', 'ishinn4@topsy.com', 'Programmer Analyst IV', 'http://dummyimage.com/226x100.png/cc0000/ffffff', 741),
-  (6, 'Ian Franklyn', 'ifranklyn5', 'zLrS0M6kj', 'ifranklyn5@oracle.com', 'Senior Quality Engineer', 'http://dummyimage.com/231x100.png/ff4444/ffffff', 712),
-  (7, 'Pernell Danelut', 'pdanelut6', 'Ev58adsWg', 'pdanelut6@shareasale.com', 'Marketing Manager', 'http://dummyimage.com/233x100.png/ff4444/ffffff', 84),
-  (8, 'Malachi Rilings', 'mrilings7', 'KzNfOzPGNf0', 'mrilings7@tinypic.com', 'Nurse', 'http://dummyimage.com/248x100.png/ff4444/ffffff', 850),
-  (9, 'Gill Lehrian', 'glehrian8', '5so0kMf9N7D9', 'glehrian8@sina.com.cn', 'Junior Executive', 'http://dummyimage.com/170x100.png/ff4444/ffffff', 153),
-  (10, 'Baily Bernet', 'bbernet9', 'TTXdHTpMu3N', 'bbernet9@weather.com', 'Chemical Engineer', 'http://dummyimage.com/199x100.png/ff4444/ffffff', 669),
-  (11, 'Miner Abazi', 'mabazia', 'EllP4J8DVM', 'mabazia@mashable.com', 'Payment Adjustment Coordinator', 'http://dummyimage.com/141x100.png/dddddd/000000', 345),
-  (12, 'Kleon Olech', 'kolechb', 'Nau0PYH5ZS', 'kolechb@studiopress.com', 'Environmental Specialist', 'http://dummyimage.com/198x100.png/5fa2dd/ffffff', 788),
-  (13, 'Emmy Sisley', 'esisleyc', 'VICwW4yX', 'esisleyc@noaa.gov', 'Account Representative II', 'http://dummyimage.com/174x100.png/5fa2dd/ffffff', 104),
-  (14, 'Olav Zanetto', 'ozanettod', 'OJJLPwNPIIf', 'ozanettod@hostgator.com', 'Senior Developer', 'http://dummyimage.com/116x100.png/dddddd/000000', 655),
-  (15, 'Paulina Habbeshaw', 'phabbeshawe', 'QZkZLn', 'phabbeshawe@time.com', 'Librarian', 'http://dummyimage.com/224x100.png/ff4444/ffffff', 91),
-  (16, 'Karil Peoples', 'kpeoplesf', '9mLVnY1Fkksm', 'kpeoplesf@behance.net', 'Occupational Therapist', 'http://dummyimage.com/200x100.png/5fa2dd/ffffff', 968),
-  (17, 'Daisi Worters', 'dwortersg', 'WEwGru55Bl4a', 'dwortersg@icio.us', 'Help Desk Operator', 'http://dummyimage.com/143x100.png/dddddd/000000', 953),
-  (18, 'Cathee Carthy', 'ccarthyh', 'rhfqZj3kV02', 'ccarthyh@twitter.com', 'Senior Quality Engineer', 'http://dummyimage.com/177x100.png/ff4444/ffffff', 360),
-  (19, 'Dusty Maxwaile', 'dmaxwailei', 'oZJFF9', 'dmaxwailei@google.nl', 'Systems Administrator II', 'http://dummyimage.com/235x100.png/ff4444/ffffff', 455),
-  (20, 'Tybalt Russan', 'trussanj', '1rlJ9S3', 'trussanj@linkedin.com', 'Editor', 'http://dummyimage.com/179x100.png/ff4444/ffffff', 349),
-  (21, 'Rhona Kemmett', 'rkemmettk', 'xCrizjpI', 'rkemmettk@lulu.com', 'Information Systems Manager', 'http://dummyimage.com/120x100.png/ff4444/ffffff', 221),
-  (22, 'Rubetta Molesworth', 'rmolesworthl', 'HebsnJ7jD1nH', 'rmolesworthl@hexun.com', 'Geologist I', 'http://dummyimage.com/227x100.png/ff4444/ffffff', 375),
-  (23, 'Magdaia Volcker', 'mvolckerm', '7B8AVrNiv7FK', 'mvolckerm@bluehost.com', 'VP Product Management', 'http://dummyimage.com/122x100.png/dddddd/000000', 739),
-  (24, 'Eleen Bullin', 'ebullinn', 'LrZT0WxXi', 'ebullinn@vk.com', 'Software Engineer IV', 'http://dummyimage.com/172x100.png/5fa2dd/ffffff', 525),
-  (25, 'Anallese Thoma', 'athomao', 'DBlMQm', 'athomao@flickr.com', 'Research Assistant III', 'http://dummyimage.com/150x100.png/5fa2dd/ffffff', 330),
-  (26, 'Gib Kipping', 'gkippingp', 'f0GXcvW1l', 'gkippingp@joomla.org', 'Operator', 'http://dummyimage.com/120x100.png/cc0000/ffffff', 812),
-  (27, 'Jasun Deverock', 'jdeverockq', 'T7ELVdowbl0', 'jdeverockq@addthis.com', 'Statistician IV', 'http://dummyimage.com/115x100.png/cc0000/ffffff', 493),
-  (28, 'Jodee Burmaster', 'jburmasterr', 'mffWNq', 'jburmasterr@foxnews.com', 'Biostatistician I', 'http://dummyimage.com/148x100.png/5fa2dd/ffffff', 934),
-  (29, 'Glynn Baytrop', 'gbaytrops', 'r4HP1rmMuAfo', 'gbaytrops@ed.gov', 'Sales Representative', 'http://dummyimage.com/218x100.png/5fa2dd/ffffff', 778),
-  (30, 'Zilvia Marvell', 'zmarvellt', 'uudLf0', 'zmarvellt@cbslocal.com', 'Senior Quality Engineer', 'http://dummyimage.com/139x100.png/ff4444/ffffff', 928);
+insert into "user" (name, username, password, email, about, picture) values
+  ('Torrance Jerrom', 'tjerrom0', 'YeBGgmC', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', 'http://dummyimage.com/102x100.png/ff4444/ffffff'),
+  ('Keenan O''Bruen', 'kobruen1', 'BTFYEdJ', 'kobruen1@yolasite.com', 'Tax Accountant', 'http://dummyimage.com/135x100.png/dddddd/000000'),
+  ('Joey Kores', 'jkores2', 'hSpFcNF', 'jkores2@parallels.com', 'Administrative Officer', 'http://dummyimage.com/169x100.png/5fa2dd/ffffff'),
+  ('Berky Shakespeare', 'bshakespeare3', 'UlBGb5', 'bshakespeare3@deliciousdays.com', 'Biostatistician IV', 'http://dummyimage.com/110x100.png/dddddd/000000'),
+  ('Ives Shinn', 'ishinn4', 'ct4ESru', 'ishinn4@topsy.com', 'Programmer Analyst IV', 'http://dummyimage.com/226x100.png/cc0000/ffffff'),
+  ('Ian Franklyn', 'ifranklyn5', 'zLrS0M6kj', 'ifranklyn5@oracle.com', 'Senior Quality Engineer', 'http://dummyimage.com/231x100.png/ff4444/ffffff'),
+  ('Pernell Danelut', 'pdanelut6', 'Ev58adsWg', 'pdanelut6@shareasale.com', 'Marketing Manager', 'http://dummyimage.com/233x100.png/ff4444/ffffff'),
+  ('Malachi Rilings', 'mrilings7', 'KzNfOzPGNf0', 'mrilings7@tinypic.com', 'Nurse', 'http://dummyimage.com/248x100.png/ff4444/ffffff'),
+  ('Gill Lehrian', 'glehrian8', '5so0kMf9N7D9', 'glehrian8@sina.com.cn', 'Junior Executive', 'http://dummyimage.com/170x100.png/ff4444/ffffff'),
+  ('Baily Bernet', 'bbernet9', 'TTXdHTpMu3N', 'bbernet9@weather.com', 'Chemical Engineer', 'http://dummyimage.com/199x100.png/ff4444/ffffff'),
+  ('Miner Abazi', 'mabazia', 'EllP4J8DVM', 'mabazia@mashable.com', 'Payment Adjustment Coordinator', 'http://dummyimage.com/141x100.png/dddddd/000000'),
+  ('Kleon Olech', 'kolechb', 'Nau0PYH5ZS', 'kolechb@studiopress.com', 'Environmental Specialist', 'http://dummyimage.com/198x100.png/5fa2dd/ffffff'),
+  ('Emmy Sisley', 'esisleyc', 'VICwW4yX', 'esisleyc@noaa.gov', 'Account Representative II', 'http://dummyimage.com/174x100.png/5fa2dd/ffffff'),
+  ('Olav Zanetto', 'ozanettod', 'OJJLPwNPIIf', 'ozanettod@hostgator.com', 'Senior Developer', 'http://dummyimage.com/116x100.png/dddddd/000000'),
+  ('Paulina Habbeshaw', 'phabbeshawe', 'QZkZLn', 'phabbeshawe@time.com', 'Librarian', 'http://dummyimage.com/224x100.png/ff4444/ffffff'),
+  ('Karil Peoples', 'kpeoplesf', '9mLVnY1Fkksm', 'kpeoplesf@behance.net', 'Occupational Therapist', 'http://dummyimage.com/200x100.png/5fa2dd/ffffff'),
+  ('Daisi Worters', 'dwortersg', 'WEwGru55Bl4a', 'dwortersg@icio.us', 'Help Desk Operator', 'http://dummyimage.com/143x100.png/dddddd/000000'),
+  ('Cathee Carthy', 'ccarthyh', 'rhfqZj3kV02', 'ccarthyh@twitter.com', 'Senior Quality Engineer', 'http://dummyimage.com/177x100.png/ff4444/ffffff'),
+  ('Dusty Maxwaile', 'dmaxwailei', 'oZJFF9', 'dmaxwailei@google.nl', 'Systems Administrator II', 'http://dummyimage.com/235x100.png/ff4444/ffffff'),
+  ('Tybalt Russan', 'trussanj', '1rlJ9S3', 'trussanj@linkedin.com', 'Editor', 'http://dummyimage.com/179x100.png/ff4444/ffffff'),
+  ('Rhona Kemmett', 'rkemmettk', 'xCrizjpI', 'rkemmettk@lulu.com', 'Information Systems Manager', 'http://dummyimage.com/120x100.png/ff4444/ffffff'),
+  ('Rubetta Molesworth', 'rmolesworthl', 'HebsnJ7jD1nH', 'rmolesworthl@hexun.com', 'Geologist I', 'http://dummyimage.com/227x100.png/ff4444/ffffff'),
+  ('Magdaia Volcker', 'mvolckerm', '7B8AVrNiv7FK', 'mvolckerm@bluehost.com', 'VP Product Management', 'http://dummyimage.com/122x100.png/dddddd/000000'),
+  ('Eleen Bullin', 'ebullinn', 'LrZT0WxXi', 'ebullinn@vk.com', 'Software Engineer IV', 'http://dummyimage.com/172x100.png/5fa2dd/ffffff'),
+  ('Anallese Thoma', 'athomao', 'DBlMQm', 'athomao@flickr.com', 'Research Assistant III', 'http://dummyimage.com/150x100.png/5fa2dd/ffffff'),
+  ('Gib Kipping', 'gkippingp', 'f0GXcvW1l', 'gkippingp@joomla.org', 'Operator', 'http://dummyimage.com/120x100.png/cc0000/ffffff'),
+  ('Jasun Deverock', 'jdeverockq', 'T7ELVdowbl0', 'jdeverockq@addthis.com', 'Statistician IV', 'http://dummyimage.com/115x100.png/cc0000/ffffff'),
+  ('Jodee Burmaster', 'jburmasterr', 'mffWNq', 'jburmasterr@foxnews.com', 'Biostatistician I', 'http://dummyimage.com/148x100.png/5fa2dd/ffffff'),
+  ('Glynn Baytrop', 'gbaytrops', 'r4HP1rmMuAfo', 'gbaytrops@ed.gov', 'Sales Representative', 'http://dummyimage.com/218x100.png/5fa2dd/ffffff'),
+  ('Zilvia Marvell', 'zmarvellt', 'uudLf0', 'zmarvellt@cbslocal.com', 'Senior Quality Engineer', 'http://dummyimage.com/139x100.png/ff4444/ffffff');
 
 -- R02
 insert into moderator (id) values (1), (2), (3);
@@ -1778,83 +2125,50 @@ insert into news (id, author, title, subtitle, body, date) values
   (2, 1, 'We have reached 100 members.', 'Our community is growing.', 'Thank you everyone for trusting us.', '2021-03-15');
 
 -- R06
-INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES
+INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES 
   (1, 3, NULL, 'zig', '2020-03-28', 'interesting language', false),
   (2, 1, 1, 'c++', '2020-03-28','i like c plus plus', false);
 
 -- R07
 INSERT INTO achievement(id, title, body) VALUES
   (1, 'Post first question', 'You posted your first question on Segmentation Fault'),
-  (2, 'Get first accepted answer', 'An answer you posted was chosen as the accepted answer');
+  (2, 'Get first accepted answer', 'An answer you posted was chosen as the accepted answer'),
+  (3, 'Reached 100 reputation', 'You have reached 100 reputation! Thank you for your contribution'),
+  (4, 'Reached 200 reputation', 'You have reached 200 reputation! Thank you for your contribution'),
+  (5, 'Reached 500 reputation', 'You have reached 500 reputation! Thank you for your contribution'),
+  (6, 'Reached 1000 reputation', 'You have reached 1000 reputation! Thank you for your contribution');
 
--- R08
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (1, 1, '2008-12-17');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (5, 1, '2008-09-25');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (9, 1, '2011-04-23');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (12, 1, '2021-03-28');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (15, 1, '2019-08-22');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (3, 2, '2010-05-27');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (10, 2, '2011-04-23');
-INSERT INTO achieved(id_user, id_achievement, "date") VALUES (16, 2, '2020-09-20');
+-- CREATE OR REPLACE PROCEDURE create_question(OwnerUser INT, Body TEXT, DatePost DATE, Title TEXT, Bounty INT, Closed BOOLEAN)
+-- CREATE OR REPLACE PROCEDURE create_answer(OwnerUser INT, Body TEXT, DatePost DATE, IdQuestion INT)
+-- CREATE OR REPLACE PROCEDURE create_comment(OwnerUser INT, Body TEXT, DatePost DATE, IdQuestion INT, IdAnswer INT)
+CALL create_question(1, 'If Python does not have a ternary conditional operator, is it possible to simulate one using other language constructs?', '2008-12-17', 'Does Python have a ternary conditional operator?', 0, true);
+CALL create_comment(2, 'In the Python 3.0 official documentation referenced in a comment above, this is referred to as "conditional_expressions" and is very cryptically defined. That documentation doesn''t even include the term "ternary", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.', '2013-01-10', 1, NULL);
+CALL create_answer(3, '<expression 2> if <condition> else <expression 1>', '2010-05-27', 1);
+CALL create_comment(4, 'This one emphasizes the primary intent of the ternary operator: value selection. It also shows that more than one ternary can be chained together into a single expression.', '2010-10-04', NULL, 3);
+CALL create_question(5, 'What is the difference between a function decorated with @staticmethod and one decorated with @classmethod?', '2008-09-25', 'Difference between staticmethod and classmethod', 20, false);
+CALL create_comment(6, 'tl;dr >> when compared to normal methods, the static methods and class methods can also be accessed using the class but unlike class methods, static methods are immutable via inheritance.', '2018-07-11', 5, NULL);
+CALL create_answer(7, 'Basically @classmethod makes a method whose first argument is the class it''s called from (rather than the class instance), @staticmethod does not have any implicit arguments.','2008-09-25', 5);
+CALL create_answer(8, '@classmethod : can be used to create a shared global access to all the instances created of that class..... like updating a record by multiple users.... I particulary found it use ful when creating singletons as well..:)\n@static method: has nothing to do with the class or instance being associated with ...but for readability can use static method', '2017-09-20', 5);
+CALL create_question(9, 'If Python does not have a ternary conditional operator, is it possible to simulate one using other language constructs?', '2008-12-17', 'How can I remove a specific item from an array?', 0, true);
+CALL create_answer(10, 'Find the index of the array element you want to remove using indexOf, and then remove that index with splice.', '2011-04-23', 9);
+CALL create_comment(11, 'Serious question: why doesn''t JavaScript allow the simple and intuitive method of removing an element at an index? A simple, elegant, myArray.remove(index); seems to be the best solution and is implemented in many other languages (a lot of them older than JavaScript.)', '2020-09-10', NULL, 10);
+CALL create_question(12, 'I have an array of numbers and I''m using the .push() method to add elements to it.\nIs there a simple way to remove a specific element from an array?\nI''m looking for the equivalent of something like:\narray.remove(number);\nI have to use core JavaScript. Frameworks are not allowed.', '2011-04-23', 'How to use non-packaged Python code from GitHub?', 30, false);
+CALL create_answer(13, 'That repository doesn''t seem to be properly packaged for library use at all. I''d recommend forking it, making the changes you need to make it usable (moving the files into a package, adding a setup.py) and then using that as a git+https:// style requirement.', '2021-03-28', 12);
+CALL create_comment(14, 'Exactly, the repo is also under an MIT License, which really even allows keeping the source files in the project directly.', '2021-03-28', 12, NULL);
+CALL create_question(15, 'How do you set, clear, and toggle a bit?', '2019-08-22', 'How do you set, clear, and toggle a single bit?', 0, true);
+CALL create_answer(16, 'Use the bitwise OR operator (|) to set a bit.', '2020-09-20', 15);
+CALL create_comment(17, 'You are very dumb haha','2020-09-20', 15, NULL);
 
--- R09
-INSERT INTO post(id, id_owner, body, "date") VALUES
-  (1, 1, 'If Python does not have a ternary conditional operator, is it possible to simulate one using other language constructs?', '2008-12-17'),
-  (2, 2, 'In the Python 3.0 official documentation referenced in a comment above, this is referred to as "conditional_expressions" and is very cryptically defined. That documentation doesn''t even include the term "ternary", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.', '2013-01-10'),
-  (3, 3, '<expression 2> if <condition> else <expression 1>', '2010-05-27'),
-  (4, 4, 'This one emphasizes the primary intent of the ternary operator: value selection. It also shows that more than one ternary can be chained together into a single expression.', '2010-10-04'),
-  (5, 5, 'What is the difference between a function decorated with @staticmethod and one decorated with @classmethod?', '2008-09-25'),
-  (6, 6, 'tl;dr >> when compared to normal methods, the static methods and class methods can also be accessed using the class but unlike class methods, static methods are immutable via inheritance.', '2018-07-11'),
-  (7, 7, 'Basically @classmethod makes a method whose first argument is the class it''s called from (rather than the class instance), @staticmethod does not have any implicit arguments.','2008-09-25'),
-  (8, 8, '@classmethod : can be used to create a shared global access to all the instances created of that class..... like updating a record by multiple users.... I particulary found it use ful when creating singletons as well..:)\n@static method: has nothing to do with the class or instance being associated with ...but for readability can use static method', '2017-09-20'),
-  (9, 9, 'I have an array of numbers and I''m using the .push() method to add elements to it.\nIs there a simple way to remove a specific element from an array?\nI''m looking for the equivalent of something like:\narray.remove(number);\nI have to use core JavaScript. Frameworks are not allowed.', '2011-04-23'),
-  (10, 10, 'Find the index of the array element you want to remove using indexOf, and then remove that index with splice.', '2011-04-23'),
-  (11, 11, 'Serious question: why doesn''t JavaScript allow the simple and intuitive method of removing an element at an index? A simple, elegant, myArray.remove(index); seems to be the best solution and is implemented in many other languages (a lot of them older than JavaScript.)', '2020-09-10'),
-  (12, 12, 'I''m trying to use the code from this repository. The problem is that it isn''t a package (I think?) because it can''t be found on PyPI and there''s no setup.py file (so I can''t use pip install git+<repo link>). How would I then be able to use this code in my project?', '2021-03-28'),
-  (13, 13, 'That repository doesn''t seem to be properly packaged for library use at all. I''d recommend forking it, making the changes you need to make it usable (moving the files into a package, adding a setup.py) and then using that as a git+https:// style requirement.', '2021-03-28'),
-  (14, 14, 'Exactly, the repo is also under an MIT License, which really even allows keeping the source files in the project directly.', '2021-03-28'),
-  (15, 15, 'How do you set, clear, and toggle a bit?', '2019-08-22'),
-  (16, 16, 'Use the bitwise OR operator (|) to set a bit.', '2020-09-20'),
-  (17, 17, 'You are very dumb haha','2020-09-20');
+UPDATE question SET accepted_answer = 3 WHERE id = 1;
+UPDATE question SET accepted_answer = 10 WHERE id = 9;
+UPDATE question SET accepted_answer = 16 WHERE id = 15;
 
-
--- R10
-INSERT INTO answer(id) VALUES (3);
-INSERT INTO answer(id) VALUES (7);
-INSERT INTO answer(id) VALUES (8);
-INSERT INTO answer(id) VALUES (10);
-INSERT INTO answer(id) VALUES (13);
-INSERT INTO answer(id) VALUES (16);
-
--- R11
-
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (1, 3, 'Does Python have a ternary conditional operator?', 0, true);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (5, NULL, 'Difference between staticmethod and classmethod', 20, false);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (9, 10, 'How can I remove a specific item from an array?', 0, true);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (12, NULL, 'How to use non-packaged Python code from GitHub?', 30, false);
-INSERT INTO question(id, accepted_answer, title, bounty, closed) VALUES (15, 16, 'How do you set, clear, and toggle a single bit?', 0, true);
-
-
--- R12
-INSERT INTO answer_question(id_answer, id_question) VALUES (3, 1);
-INSERT INTO answer_question(id_answer, id_question) VALUES (10, 9);
-INSERT INTO answer_question(id_answer, id_question) VALUES (16, 15);
-INSERT INTO answer_question(id_answer, id_question) VALUES (7, 5);
-INSERT INTO answer_question(id_answer, id_question) VALUES (8, 5);
-INSERT INTO answer_question(id_answer, id_question) VALUES (13, 12);
-
-
--- R13
-INSERT INTO comment(id, id_question, id_answer) VALUES (2, 1, NULL);
-INSERT INTO comment(id, id_question, id_answer) VALUES (4, NULL, 3);
-INSERT INTO comment(id, id_question, id_answer) VALUES (6, 5, NULL);
-INSERT INTO comment(id, id_question, id_answer) VALUES (11, NULL, 10);
-INSERT INTO comment(id, id_question, id_answer) VALUES (14, 12, NULL);
-INSERT INTO comment(id, id_question, id_answer) VALUES (17, 15, NULL);
+UPDATE "user" SET reputation = 550 WHERE id = 1;
+UPDATE "user" SET reputation = 1050 WHERE id = 2;
+UPDATE "user" SET reputation = 150 WHERE id = 3;
 
 -- R14
-INSERT INTO vote(id_post, id_user, value) VALUES
-  (1, 1, 1),
+INSERT INTO vote(id_post, id_user, value) VALUES 
   (1, 2, -1),
   (1, 3, 1),
   (1, 4, -1),
@@ -1865,17 +2179,17 @@ INSERT INTO vote(id_post, id_user, value) VALUES
   (5, 11, 1);
 
 -- R15
-INSERT INTO edit_proposal(id, id_post, id_user, id_moderator, body) VALUES
-  (1, 3, 5, NULL, '<expression 2> if <condition> else <expression 1>');
+INSERT INTO edit_proposal(id_post, id_user, id_moderator, body) VALUES
+  (3, 5, NULL, '<expression 2> if <condition> else <expression 1>');
 
 
 -- R16
-INSERT INTO topic (id, name) VALUES (1, 'cpp');
-INSERT INTO topic (id, name) VALUES (2, 'python');
-INSERT INTO topic (id, name) VALUES (3, 'javascript');
-INSERT INTO topic (id, name) VALUES (4, 'c');
-INSERT INTO topic (id, name) VALUES (5, 'sql');
-INSERT INTO topic (id, name) VALUES (6, 'prolog');
+INSERT INTO topic (name) VALUES ('cpp');
+INSERT INTO topic (name) VALUES ('python');
+INSERT INTO topic (name) VALUES ('javascript');
+INSERT INTO topic (name) VALUES ('c');
+INSERT INTO topic (name) VALUES ('sql');
+INSERT INTO topic (name) VALUES ('prolog');
 
 --R17
 INSERT INTO topic_question (id_topic, id_question) VALUES (2, 1);
@@ -1888,40 +2202,6 @@ INSERT INTO topic_question (id_topic, id_question) VALUES (4, 15);
 -- R18
 INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (15, 15, '2020-07-29', 'He called me dumb', 'pending', 2);
 
--- R19
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (1, '2021-03-01', 'New achievement', 'You have achieved: ', 1);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (2, '2021-03-02', 'New achievement', 'You have achieved: ', 5);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (3, '2021-03-03', 'New achievement', 'You have achieved: ', 9);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (4, '2021-03-04', 'New achievement', 'You have achieved: ', 12);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (5, '2021-03-05', 'New achievement', 'You have achieved: ', 15);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (6, '2021-03-06', 'New achievement', 'You have achieved: ', 3);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (7, '2021-03-07', 'New achievement', 'You have achieved: ', 10);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (8, '2021-03-08', 'New achievement', 'You have achieved: ', 16);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (9, '2021-03-10', 'New answer', 'Someone answered your question: ', 1);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (10, '2021-03-11', 'New answer', 'Someone answered your question: ', 9);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (11, '2021-03-12', 'New answer', 'Someone answered your question: ', 15);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (12, '2021-03-13', 'New answer', 'Someone answered your question: ', 5);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (13, '2021-03-14', 'New answer', 'Someone answered your question: ', 5);
-INSERT INTO notification (id, "date", title, body, recipient) VALUES (14, '2021-03-15', 'New answer', 'Someone answered your question: ', 12);
-
--- R20
-INSERT INTO notification_achievement (id, id_achievement) VALUES (1, 1);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (2, 1);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (3, 1);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (4, 1);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (5, 1);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (6, 1);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (7, 2);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (8, 2);
-INSERT INTO notification_achievement (id, id_achievement) VALUES (9, 2);
-
--- R21
-INSERT INTO notification_post (id, id_post) VALUES (9, 1);
-INSERT INTO notification_post (id, id_post) VALUES (10, 9);
-INSERT INTO notification_post (id, id_post) VALUES (11, 15);
-INSERT INTO notification_post (id, id_post) VALUES (12, 5);
-INSERT INTO notification_post (id, id_post) VALUES (13, 5);
-INSERT INTO notification_post (id, id_post) VALUES (14, 12);
 
 ```
 
