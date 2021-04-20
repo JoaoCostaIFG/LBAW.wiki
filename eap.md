@@ -41,7 +41,7 @@ resources.
 
 [Link to the OpenAPI `.yaml` file](./static/openapi.yaml).
 
-[Swagger generated documentation](https://app.swaggerhub.com/apis/LBAW2113/SegmentationFault/1.0).
+[Swagger generated documentation](https://app.swaggerhub.com/apis-docs/LBAW2113/SegmentationFault/1.0).
 
 ```yaml
 openapi: 3.0.0
@@ -516,7 +516,8 @@ paths:
         '200':
           description: 'News added successfully'
         '400':
-          description: 'Failed to add news'```
+          description: 'Failed to add news'
+```
 
 ---
 
