@@ -616,40 +616,40 @@ The aim of this artefact is to validate the architecture presented, also serving
 | R0103: Logout action | POST /logout |
 | R0104: Register form | [/register](https://lbaw2113.lbaw-prod.fe.up.pt/register) |
 | R0105: Register action | POST /register |
-| R0106: View own profile | [/profile/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/profile/1) |
-| R0107: User deletion action |  |
+| R0106: View own profile | [/api/user](https://lbaw2113.lbaw-prod.fe.up.pt/api/user) |
+| R0107: User deletion action | DELETE /user |
 
 > Module M02: Questions
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R201: Search questions API |  |
-| R202: Question submission form |  |
-| R203: Question submission action |  |
+| R201: Search questions API | [/api/questions](https://lbaw2113.lbaw-prod.fe.up.pt/api/questions) |
+| R202: Question submission form | [/user/ask](https://lbaw2113.lbaw-prod.fe.up.pt/user/ask) |
+| R203: Question submission action | POST /user/ask |
 
 > Module M03: Answers and comments
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R301: Answer submission form |  |
-| R302: Answer submission action |  |
-| R303: View a question |  |
-| R304: View a comment |  |
+| R301: Answer submission form | [/question/{id}/answer](https://lbaw2113.lbaw-prod.fe.up.pt/question/1/answer) |
+| R302: Answer submission action | PUT /question/{id}/answer |
+| R303: View a question | [/api/answers/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/answers/1) |
+| R304: View a comment | [/api/comments/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/comments/1) |
 
 > Module M04: Other user's profiles
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R401: View a user's profile |  |
-| R402: View a user |  |
+| R401: View a user's profile | [/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/users/1) |
+| R402: View a user | [/api/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/users/1) |
 
 > Module M05: Administration and static pages
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R501: View own administration page |  |
-| R502: Retrieve news |  |
-| R503: Submit a news section |  |
+| R501: View own administration page | [/administration](https://lbaw2113.lbaw-prod.fe.up.pt/administration ) |
+| R502: Retrieve news | [/api/news](https://lbaw2113.lbaw-prod.fe.up.pt/api/news) |
+| R503: Submit a news section | POST /api/news |
 
 ### 2. Prototype
 
