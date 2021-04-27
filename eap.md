@@ -41,7 +41,7 @@ features.
 OpenAPI specification in YAML format to describe the web application's web
 resources.
 
-[Link to the OpenAPI `.yaml` file](./static/openapi.yaml).
+[Link to the OpenAPI `.yaml` file](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/a7_openapi.yaml).
 
 [Swagger generated documentation](https://app.swaggerhub.com/apis-docs/LBAW2113/SegmentationFault/1.0).
 
