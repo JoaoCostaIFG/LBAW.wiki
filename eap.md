@@ -825,53 +825,51 @@ to gain familiarity with the technologies used in the project.
 
 #### 1.2. Implemented Web Resources
 
-> Module M01: Authentication and individual profile
+**Module M01**: Authentication and individual profile
 
-| Web Resource Reference      | URL                                                       |
-| --------------------------- | --------------------------------------------------------- |
-| R101: Login Form            | [/login](https://lbaw2113.lbaw-prod.fe.up.pt/login)       |
-| R0102: Login action         | POST /login                                               |
-| R0103: Logout action        | POST /logout                                              |
-| R0104: Register form        | [/register](https://lbaw2113.lbaw-prod.fe.up.pt/register) |
-| R0105: Register action      | POST /register                                            |
-| R0106: View own profile API | [/api/user](https://lbaw2113.lbaw-prod.fe.up.pt/api/user) |
-| R0107: User deletion action | DELETE /user                                              |
+| Web Resource Reference     | URL                                                       |
+| -------------------------- | --------------------------------------------------------- |
+| R101: Login Form           | [/login](https://lbaw2113.lbaw-prod.fe.up.pt/login)       |
+| R102: Login action         | POST /login                                               |
+| R103: Logout action        | POST /logout                                              |
+| R104: Register form        | [/register](https://lbaw2113.lbaw-prod.fe.up.pt/register) |
+| R105: Register action      | POST /register                                            |
+| R106: View own profile API | [/api/user](https://lbaw2113.lbaw-prod.fe.up.pt/api/user) |
+| R107: User deletion action | DELETE /user                                              |
 
-> Module M02: Questions
+**Module M02**: Posts
 
-| Web Resource Reference           | URL                                                                 |
-| -------------------------------- | ------------------------------------------------------------------- |
-| R201: Search questions API       | [/api/questions](https://lbaw2113.lbaw-prod.fe.up.pt/api/questions) |
-| R202: Question submission form   | [/user/ask](https://lbaw2113.lbaw-prod.fe.up.pt/user/ask)           |
-| R203: Question submission action | POST /user/ask                                                      |
+| Web Resource Reference           | URL                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| R201: Search questions API       | [/api/questions](https://lbaw2113.lbaw-prod.fe.up.pt/api/questions)                 |
+| R202: Question submission form   | [/user/ask](https://lbaw2113.lbaw-prod.fe.up.pt/user/ask)                           |
+| R203: Question submission action | POST /user/ask                                                                      |
+| R204: Answer submission form     | [/question/${id}/answer](https://lbaw2113.lbaw-prod.fe.up.pt/question/${id}/answer) |
+| R205: Answer submission action   | PUT /question/${id}/answer                                                          |
+| R206: Get a post's score         | [/post/${id}/vote](https://lbaw2113.lbaw-prod.fe.up.pt/post/${id}/vote)             |
+| R207: Vote on post               | PUT /post/${id}/vote                                                                |
+| R208: Vote deletion action       | DELETE /post/${id}/vote                                                             |
+| R209: View a question API        | [/api/answers/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/answers/${id})         |
+| R210: View a comment API         | [/api/comments/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/comments/${id})       |
 
-> Module M03: Answers and comments
-
-| Web Resource Reference         | URL                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------ |
-| R301: Answer submission form   | [/question/{id}/answer](https://lbaw2113.lbaw-prod.fe.up.pt/question/1/answer) |
-| R302: Answer submission action | PUT /question/{id}/answer                                                      |
-| R303: View a question API      | [/api/answers/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/answers/1)         |
-| R304: View a comment API       | [/api/comments/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/comments/1)       |
-
-> Module M04: Other user's profiles
+**Module M03**: Other user's profiles
 
 | Web Resource Reference      | URL                                                                |
 | --------------------------- | ------------------------------------------------------------------ |
-| R401: View a user's profile | [/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/users/1)         |
-| R402: View a user API       | [/api/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/users/1) |
+| R301: View a user's profile | [/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/users/1)         |
+| R302: View a user API       | [/api/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/users/1) |
 
-> Module M05: Administration and static pages
+**Module M04**: Administration and static pages
 
 | Web Resource Reference             | URL                                                                   |
 | ---------------------------------- | --------------------------------------------------------------------- |
-| R501: View own administration page | [/administration](https://lbaw2113.lbaw-prod.fe.up.pt/administration) |
-| R502: Retrieve news API            | [/api/news](https://lbaw2113.lbaw-prod.fe.up.pt/api/news)             |
-| R503: Submit a news section API    | POST /api/news                                                        |
+| R401: View own administration page | [/administration](https://lbaw2113.lbaw-prod.fe.up.pt/administration) |
+| R402: Retrieve news API            | [/api/news](https://lbaw2113.lbaw-prod.fe.up.pt/api/news)             |
+| R403: Submit a news section API    | POST /api/news                                                        |
 
 ### 2. Prototype
 
-The prototype is available at https://lbaw2113.lbaw-prod.fe.up.pt/
+The prototype is available [here](https://lbaw2113.lbaw-prod.fe.up.pt/)
 
 Credentials:
 
@@ -879,7 +877,7 @@ Credentials:
 - moderator user: tjerrom0@deliciousdays.com/123456
 - regular user: bshakespeare3@deliciousdays.com/123455
 
-The code is available at https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113
+The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113)
 
 ---
 
@@ -897,4 +895,3 @@ GROUP2113, 27/04/2021
 - João de Jesus Costa, up201806560@fe.up.pt
 - João Lucas Silva Martins, up201806436@fe.up.pt (Editor)
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
-
