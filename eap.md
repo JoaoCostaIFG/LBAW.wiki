@@ -22,11 +22,11 @@ later in the document.
 | M01: Authentication and individual profile | Web resources associated with user authentication and own individual profile management. These include the following features: login/logout, registration, credential recovery, viewing and editing own personal information, and account deletion.                                 |
 | M02: Posts                                 | Web resources associated with questions, answers, and comments posted by users. These include the following features: question searching, question posting, and viewing questions, ratings of posts, answering questions, commenting on posts, and editing posted answers/comments. |
 | M03: Other user's profiles                 | Web resources associated with viewing other user's profiles. These include the following features: viewing user's public personal information, contributions, achievements, and reputation.                                                                                         |
-| M04: Administration and static pages       | Web resources associated with the administration of the web application and its users. These include the following features: adding/editing the news, about and contact informations on the page, accepting post edition proposals, handling user reports, and banning users.       |
+| M04: Administration and static pages       | Web resources associated with the administration of the web application and its users. These include the following features: adding/editing the news, about and contact information on the page, accepting post edition proposals, handling user reports, and banning users.       |
 
 ### 2. Permissions
 
-This section define the permissions used by each module to access its data and
+This section defines the permissions used by each module to access its data and
 features.
 
 | Identification | Full name     | Description                                                      |
@@ -895,7 +895,7 @@ paths:
 
 ## A8: Vertical prototype
 
-The aim of this artefact is to validate the architecture presented, also serving
+This artefact aims to validate the architecture presented, also serving
 to gain familiarity with the technologies used in the project.
 
 ### 1. Implemented Features
@@ -943,7 +943,7 @@ to gain familiarity with the technologies used in the project.
 
 | User Story reference | Name                           | Priority   | Description                                                                                            |
 | -------------------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
-| US51                 | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users~~                               |
+| US51                 | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users                               |
 | US53                 | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals                                     |
 
 #### 1.2. Implemented Web Resources
@@ -1023,4 +1023,3 @@ GROUP2113, 2/05/2021
 - João de Jesus Costa, up201806560@fe.up.pt
 - João Lucas Silva Martins, up201806436@fe.up.pt (Editor)
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
-
