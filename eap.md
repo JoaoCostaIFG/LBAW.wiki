@@ -776,21 +776,21 @@ to gain familiarity with the technologies used in the project.
 | ~~US21~~             | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                                                  |
 | ~~US22~~             | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                                                        |
 | ~~US23~~             | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                                                |
-| ~~US24~~             | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
-| ~~US25~~             | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
+| US24             | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
+| US25             | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
 | US26                 | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                                                          |
 | US27                 | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
 | ~~US28~~             | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
 | ~~US29~~             | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
 | US210                | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
 | ~~US211~~            | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
-| ~~US212~~            | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
+| US212            | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
 | ~~US213~~            | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
 | ~~US214~~            | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
 | ~~US215~~            | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                                                         |
 | ~~US216~~            | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
 | ~~US217~~            | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
-| ~~US218~~            | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
+| US218            | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
 
 #### Author
 
