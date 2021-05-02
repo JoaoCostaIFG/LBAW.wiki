@@ -758,7 +758,7 @@ to gain familiarity with the technologies used in the project.
 | US02                 | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
 | US03                 | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                   |
 | US04                 | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
-| US05                 | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
+| ~~US05~~                 | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
 | US06                 | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
 | US07                 | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
 
@@ -782,10 +782,10 @@ to gain familiarity with the technologies used in the project.
 | US27                 | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
 | ~~US28~~             | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
 | ~~US29~~             | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
-| US210                | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
+| ~~US210~~                | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
 | ~~US211~~            | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
 | US212            | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
-| ~~US213~~            | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
+| US213            | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
 | ~~US214~~            | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
 | ~~US215~~            | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                                                         |
 | ~~US216~~            | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
