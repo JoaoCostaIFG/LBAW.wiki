@@ -934,7 +934,7 @@ to gain familiarity with the technologies used in the project.
 | US27                 | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
 | ~~US28~~             | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
 | ~~US29~~             | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
-| ~~US210~~            | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
+| US210            | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
 | ~~US211~~            | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
 | US212                | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
 | US213                | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
@@ -1031,8 +1031,8 @@ The prototype is available [here](https://lbaw2113.lbaw-prod.fe.up.pt/)
 Credentials:
 
 - admin user: admin/123456
-- moderator user: tjerrom0@deliciousdays.com/123456
-- regular user: bshakespeare3@deliciousdays.com/123455
+- moderator user: kobruen1/123456
+- regular user: bshakespeare3/123456
 
 The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113)
 
