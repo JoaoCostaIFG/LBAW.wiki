@@ -836,6 +836,7 @@ to gain familiarity with the technologies used in the project.
 | R105: Register action      | POST /register                                            |
 | R106: View own profile API | [/api/user](https://lbaw2113.lbaw-prod.fe.up.pt/api/user) |
 | R107: User deletion action | DELETE /user                                              |
+| R108: Edit user's profile | PUT /user |
 
 **Module M02**: Posts
 
