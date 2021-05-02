@@ -112,7 +112,7 @@ paths:
     post:
       operationId: R103
       summary: "R103: Logout action"
-      description: "Logout the current authenticated used. Access: USR, ADM"
+      description: "Logout the current authenticated used. Access: USR"
       tags:
         - "M01: Authentication and individual profile"
       responses:
@@ -245,6 +245,46 @@ paths:
                   description:
                     "Failed user deletion. Redirect to user profile page."
                   value: "/user"
+    patch:
+      operationId: R108
+      summary: "R108: Edit user's profile"
+      description: "Processes the new user profile information. Access: OWN"
+      tags:
+        - "M01: Authentication and individual profile"
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                username:
+                  type: string
+                password:
+                  type: string
+                  format: password
+                repeat_password:
+                  type: string
+                  format: password
+      responses:
+        "302":
+          description:
+            "Redirect after processing the updated user profile information."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description:
+                    "Successful profile editing. Redirect to user profile."
+                  value: "/user"
+                302Failure:
+                  description:
+                    "Failed profile editing. Redirect to profile editing page."
+                  value: "/user"
 
   /api/questions:
     get:
@@ -352,6 +392,8 @@ paths:
                   type: string
                 bounty:
                   type: integer
+                tags:
+                  type: string
               required:
                 - title
                 - body
@@ -375,7 +417,7 @@ paths:
   /question/${id}/answer:
     get:
       operationId: R204
-      summary: "R204: Answer submission form."
+      summary: "R204: Answer submission form"
       description: "Posts an answer to a question. Access: USR"
       tags:
         - "M02: Posts"
@@ -390,7 +432,7 @@ paths:
           description: "Ok."
     put:
       operationId: R205
-      summary: "R205: Answer submission action."
+      summary: "R205: Answer submission action"
       description:
         "Processes the new question answer form submission. Access: USR"
       tags:
@@ -429,10 +471,34 @@ paths:
                     "Failed question answer posting. Redirect to question answer
                     posting form."
                   value: "/question/${id}/answer"
+  /question/${id}/close:
+    post:
+      operationId: R206
+      summary: "R206: Close question"
+      description: "Close the given question. Access: OWN, ADM"
+      tags:
+        - "M02: Posts"
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "302":
+          description: "Redirect after closing the question."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful close. Redirect to question page."
+                  value: "/post/${id}"
   /post/${id}/vote:
     get:
-      operationId: R206
-      summary: "R206: Get a post's score."
+      operationId: R207
+      summary: "R207: Get a post's score"
       description: "Get the score of a post. Access: PUB"
       tags:
         - "M02: Posts"
@@ -446,8 +512,8 @@ paths:
         "200":
           description: "Ok."
     put:
-      operationId: R207
-      summary: "R207: Vote on post."
+      operationId: R208
+      summary: "R208: Vote on post"
       description: "Votes on a post. Access: USR"
       tags:
         - "M02: Posts"
@@ -476,8 +542,8 @@ paths:
         "500":
           description: "Internal server error."
     delete:
-      operationId: R208
-      summary: "R208: Vote deletion action"
+      operationId: R209
+      summary: "R209: Vote deletion action"
       description: "Deletes a vote on a post. Access: OWN"
       tags:
         - "M02: Posts"
@@ -492,10 +558,67 @@ paths:
           description: "Ok."
         "500":
           description: "Internal server error."
+  /post/${id}/edit:
+    get:
+      operationId: R210
+      summary: "R210: Post edit form"
+      description: "Provide post editing form. Access: OWN"
+      tags:
+        - "M02: Posts"
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: "Ok."
+    patch:
+      operationId: R211
+      summary: "R211: Post edit action"
+      description: "Process the post editing form. Access: OWN"
+      tags:
+        - "M02: Posts"
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                body:
+                  type: string
+                tags:
+                  type: string
+      responses:
+        "302":
+          description: "Redirect after processing the post editing information."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description:
+                    "Successful post editing. Redirect to post's page."
+                  value: "/post/${id}"
+                302Error:
+                  description:
+                    "Failed authentication. Redirect to post editing form."
+                  value: "/post/${id}/edit"
   /api/answers/${id}:
     get:
-      operationId: R209
-      summary: "R209: View a question API"
+      operationId: R212
+      summary: "R212: View a question API"
       description:
         "Searches for a given answer and returns the results as JSON. Access:
         PUB"
@@ -540,8 +663,8 @@ paths:
           description: "Not found."
   /api/comments/${id}:
     get:
-      operationId: R210
-      summary: "R210: View a comment API"
+      operationId: R213
+      summary: "R213: View a comment API"
       description:
         "Searches for a given comment and returns the results as JSON. Access:
         PUB"
@@ -601,10 +724,39 @@ paths:
           description: "Ok."
         "404":
           description: "Not found."
+  /users/{id}/ban:
+    post:
+      operationId: R302
+      summary: "R302: Ban a user"
+      description: "Ban a user from the website. Access: ADM"
+      tags:
+        - "M03: Other user's profiles"
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "302":
+          description: "Redirect after processing the ban."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description:
+                    "Successful user ban. Redirect to administration page."
+                  value: "/administration"
+                302Failure:
+                  description:
+                    "Failed user ban. Redirect to administration page."
+                  value: "/administration"
   /api/users/${id}:
     get:
-      operationId: R302
-      summary: "R302: View a user API"
+      operationId: R303
+      summary: "R303: View a user API"
       description:
         "Searches for a given user and returns the results as JSON. Access: PUB"
       tags:
@@ -650,9 +802,9 @@ paths:
   /administration:
     get:
       operationId: R401
-      summary: "R401: View own administration page"
+      summary: "R401: View administration page"
       description:
-        "Retreive pending topic proposal and pending user reports forms."
+        "Retrieve pending topic proposal and user reports forms. Access: ADM"
       tags:
         - "M04: Administration and static pages"
       responses:
@@ -758,7 +910,7 @@ to gain familiarity with the technologies used in the project.
 | US02                 | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
 | US03                 | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                   |
 | US04                 | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
-| ~~US05~~                 | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
+| ~~US05~~             | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
 | US06                 | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
 | US07                 | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
 
@@ -776,21 +928,21 @@ to gain familiarity with the technologies used in the project.
 | ~~US21~~             | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                                                  |
 | ~~US22~~             | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                                                        |
 | ~~US23~~             | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                                                |
-| US24             | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
-| US25             | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
+| US24                 | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
+| US25                 | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
 | US26                 | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                                                          |
 | US27                 | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
 | ~~US28~~             | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
 | ~~US29~~             | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
-| ~~US210~~                | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
+| ~~US210~~            | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
 | ~~US211~~            | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
-| US212            | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
-| US213            | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
+| US212                | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
+| US213                | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
 | ~~US214~~            | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
 | ~~US215~~            | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                                                         |
 | ~~US216~~            | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
 | ~~US217~~            | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
-| US218            | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
+| US218                | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
 
 #### Author
 
@@ -836,7 +988,7 @@ to gain familiarity with the technologies used in the project.
 | R105: Register action      | POST /register                                            |
 | R106: View own profile API | [/api/user](https://lbaw2113.lbaw-prod.fe.up.pt/api/user) |
 | R107: User deletion action | DELETE /user                                              |
-| R108: Edit user's profile | PUT /user |
+| R108: Edit user's profile  | PATCH /user                                               |
 
 **Module M02**: Posts
 
@@ -847,18 +999,22 @@ to gain familiarity with the technologies used in the project.
 | R203: Question submission action | POST /user/ask                                                                      |
 | R204: Answer submission form     | [/question/${id}/answer](https://lbaw2113.lbaw-prod.fe.up.pt/question/${id}/answer) |
 | R205: Answer submission action   | PUT /question/${id}/answer                                                          |
-| R206: Get a post's score         | [/post/${id}/vote](https://lbaw2113.lbaw-prod.fe.up.pt/post/${id}/vote)             |
-| R207: Vote on post               | PUT /post/${id}/vote                                                                |
-| R208: Vote deletion action       | DELETE /post/${id}/vote                                                             |
-| R209: View a question API        | [/api/answers/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/answers/${id})         |
-| R210: View a comment API         | [/api/comments/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/comments/${id})       |
+| R206: Close question             | POST /question/${id}/close                                                          |
+| R207: Get a post's score         | [/post/${id}/vote](https://lbaw2113.lbaw-prod.fe.up.pt/post/${id}/vote)             |
+| R208: Vote on post               | PUT /post/${id}/vote                                                                |
+| R209: Vote deletion action       | DELETE /post/${id}/vote                                                             |
+| R210: Post edit form             | [/post/${id}/edit](https://lbaw2113.lbaw-prod.fe.up.pt/post/${id}/edit)             |
+| R211: Post edit action           | PATCH /post/${id}/edit                                                              |
+| R212: View a question API        | [/api/answers/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/answers/${id})         |
+| R213: View a comment API         | [/api/comments/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/comments/${id})       |
 
 **Module M03**: Other user's profiles
 
 | Web Resource Reference      | URL                                                                |
 | --------------------------- | ------------------------------------------------------------------ |
 | R301: View a user's profile | [/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/users/1)         |
-| R302: View a user API       | [/api/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/users/1) |
+| R302: Ban a User            | POST /users/{id}/ban                                               |
+| R303: View a user API       | [/api/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/users/1) |
 
 **Module M04**: Administration and static pages
 
@@ -896,3 +1052,4 @@ GROUP2113, 27/04/2021
 - João de Jesus Costa, up201806560@fe.up.pt
 - João Lucas Silva Martins, up201806436@fe.up.pt (Editor)
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
+
