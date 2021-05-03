@@ -18,7 +18,7 @@ resources associated with these are detailed in their individual documentation
 later in the document.
 
 | Module identification                      | Description                                                                                                                                                                                                                                                                         |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|--------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | M01: Authentication and individual profile | Web resources associated with user authentication and own individual profile management. These include the following features: login/logout, registration, credential recovery, viewing and editing own personal information, and account deletion.                                 |
 | M02: Posts                                 | Web resources associated with questions, answers, and comments posted by users. These include the following features: question searching, question posting, and viewing questions, ratings of posts, answering questions, commenting on posts, and editing posted answers/comments. |
 | M03: Other user's profiles                 | Web resources associated with viewing other user's profiles. These include the following features: viewing user's public personal information, contributions, achievements, and reputation.                                                                                         |
@@ -30,7 +30,7 @@ This section define the permissions used by each module to access its data and
 features.
 
 | Identification | Full name     | Description                                                      |
-| -------------- | ------------- | ---------------------------------------------------------------- |
+|----------------|---------------|------------------------------------------------------------------|
 | PUB            | Public        | Users without privileges (not authenticated).                    |
 | USR            | User          | Authenticated users                                              |
 | OWN            | Owner         | Users that own the information, e.g.: own profile and questions. |
@@ -905,7 +905,7 @@ to gain familiarity with the technologies used in the project.
 #### User
 
 | User Story reference | Name             | Priority   | Description                                                                               |
-| -------------------- | ---------------- | ---------- | ----------------------------------------------------------------------------------------- |
+|----------------------|------------------|------------|-------------------------------------------------------------------------------------------|
 | US01                 | View questions   | **high**   | As a user, I want to be able to see all questions                                         |
 | US02                 | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
 | US03                 | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                   |
@@ -917,14 +917,14 @@ to gain familiarity with the technologies used in the project.
 #### Guest
 
 | User Story reference | Name     | Priority | Description                                                                                        |
-| -------------------- | -------- | -------- | -------------------------------------------------------------------------------------------------- |
+|----------------------|----------|----------|----------------------------------------------------------------------------------------------------|
 | US11                 | Register | **high** | As a guest, I want to be able to register a new account so that I can become an authenticated user |
 | US12                 | Login    | **high** | As a guest, I want to be able to login to my registered account                                    |
 
 #### Authenticated
 
 | User Story reference | Name                  | Priority   | Description                                                                                                                                     |
-| -------------------- | --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+|----------------------|-----------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
 | ~~US21~~             | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                                                  |
 | ~~US22~~             | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                                                        |
 | ~~US23~~             | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                                                |
@@ -934,7 +934,7 @@ to gain familiarity with the technologies used in the project.
 | US27                 | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
 | ~~US28~~             | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
 | ~~US29~~             | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
-| US210            | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
+| US210                | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
 | ~~US211~~            | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
 | US212                | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
 | US213                | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
@@ -947,7 +947,7 @@ to gain familiarity with the technologies used in the project.
 #### Author
 
 | User Story reference | Name           | Priority   | Description                                                                                               |
-| -------------------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
+|----------------------|----------------|------------|-----------------------------------------------------------------------------------------------------------|
 | ~~US31~~             | Close question | **high**   | As an author, I want to be able to mark an answer to my question as accepted, closing the question thread |
 | ~~US22~~             | Tag questions  | **high**   | As an author, I want to be able to tag my questions with topics                                           |
 | ~~US33~~             | Edit questions | **medium** | As an author, I want to be able to edit my questions                                                      |
@@ -956,7 +956,7 @@ to gain familiarity with the technologies used in the project.
 #### Moderator
 
 | User Story reference | Name               | Priority   | Description                                                                                                |
-| -------------------- | ------------------ | ---------- | ---------------------------------------------------------------------------------------------------------- |
+|----------------------|--------------------|------------|------------------------------------------------------------------------------------------------------------|
 | ~~US41~~             | Edit answers       | **medium** | As a moderator, I want to be able to edit a user's answer                                                  |
 | ~~US42~~             | Edit questions     | **medium** | As a moderator, I want to be able to edit a user's question                                                |
 | ~~US43~~             | Edit comments      | **medium** | As a moderator, I want to be able to edit a user's comment                                                 |
@@ -967,7 +967,7 @@ to gain familiarity with the technologies used in the project.
 #### Administrator
 
 | User Story reference | Name                           | Priority   | Description                                                                                            |
-| -------------------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
+|----------------------|--------------------------------|------------|--------------------------------------------------------------------------------------------------------|
 | US51                 | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users~~                               |
 | ~~US52~~             | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user                                          |
 | US53                 | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals                                     |
@@ -980,7 +980,7 @@ to gain familiarity with the technologies used in the project.
 **Module M01**: Authentication and individual profile
 
 | Web Resource Reference     | URL                                                       |
-| -------------------------- | --------------------------------------------------------- |
+|----------------------------|-----------------------------------------------------------|
 | R101: Login Form           | [/login](https://lbaw2113.lbaw-prod.fe.up.pt/login)       |
 | R102: Login action         | POST /login                                               |
 | R103: Logout action        | POST /logout                                              |
@@ -988,41 +988,25 @@ to gain familiarity with the technologies used in the project.
 | R105: Register action      | POST /register                                            |
 | R106: View own profile API | [/api/user](https://lbaw2113.lbaw-prod.fe.up.pt/api/user) |
 | R107: User deletion action | DELETE /user                                              |
-| R108: Edit user's profile  | PATCH /user                                               |
 
 **Module M02**: Posts
 
-| Web Resource Reference           | URL                                                                                 |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| R201: Search questions API       | [/api/questions](https://lbaw2113.lbaw-prod.fe.up.pt/api/questions)                 |
-| R202: Question submission form   | [/user/ask](https://lbaw2113.lbaw-prod.fe.up.pt/user/ask)                           |
-| R203: Question submission action | POST /user/ask                                                                      |
-| R204: Answer submission form     | [/question/${id}/answer](https://lbaw2113.lbaw-prod.fe.up.pt/question/${id}/answer) |
-| R205: Answer submission action   | PUT /question/${id}/answer                                                          |
-| R206: Close question             | POST /question/${id}/close                                                          |
-| R207: Get a post's score         | [/post/${id}/vote](https://lbaw2113.lbaw-prod.fe.up.pt/post/${id}/vote)             |
-| R208: Vote on post               | PUT /post/${id}/vote                                                                |
-| R209: Vote deletion action       | DELETE /post/${id}/vote                                                             |
-| R210: Post edit form             | [/post/${id}/edit](https://lbaw2113.lbaw-prod.fe.up.pt/post/${id}/edit)             |
-| R211: Post edit action           | PATCH /post/${id}/edit                                                              |
-| R212: View a question API        | [/api/answers/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/answers/${id})         |
-| R213: View a comment API         | [/api/comments/${id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/comments/${id})       |
+| Web Resource Reference     | URL                     |
+|----------------------------|-------------------------|
+| R208: Vote on post         | PUT /post/${id}/vote    |
+| R209: Vote deletion action | DELETE /post/${id}/vote |
 
 **Module M03**: Other user's profiles
 
-| Web Resource Reference      | URL                                                                |
-| --------------------------- | ------------------------------------------------------------------ |
-| R301: View a user's profile | [/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/users/1)         |
-| R302: Ban a User            | POST /users/{id}/ban                                               |
-| R303: View a user API       | [/api/users/{id}](https://lbaw2113.lbaw-prod.fe.up.pt/api/users/1) |
+| Web Resource Reference | URL   |
+|------------------------|-------|
+| ---------------------- | ----- |
 
 **Module M04**: Administration and static pages
 
 | Web Resource Reference             | URL                                                                   |
-| ---------------------------------- | --------------------------------------------------------------------- |
+|------------------------------------|-----------------------------------------------------------------------|
 | R401: View own administration page | [/administration](https://lbaw2113.lbaw-prod.fe.up.pt/administration) |
-| R402: Retrieve news API            | [/api/news](https://lbaw2113.lbaw-prod.fe.up.pt/api/news)             |
-| R403: Submit a news section API    | POST /api/news                                                        |
 
 ### 2. Prototype
 
