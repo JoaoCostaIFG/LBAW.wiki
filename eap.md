@@ -22,11 +22,11 @@ later in the document.
 | M01: Authentication and individual profile | Web resources associated with user authentication and own individual profile management. These include the following features: login/logout, registration, credential recovery, viewing and editing own personal information, and account deletion.                                 |
 | M02: Posts                                 | Web resources associated with questions, answers, and comments posted by users. These include the following features: question searching, question posting, and viewing questions, ratings of posts, answering questions, commenting on posts, and editing posted answers/comments. |
 | M03: Other user's profiles                 | Web resources associated with viewing other user's profiles. These include the following features: viewing user's public personal information, contributions, achievements, and reputation.                                                                                         |
-| M04: Administration and static pages       | Web resources associated with the administration of the web application and its users. These include the following features: adding/editing the news, about and contact informations on the page, accepting post edition proposals, handling user reports, and banning users.       |
+| M04: Administration and static pages       | Web resources associated with the administration of the web application and its users. These include the following features: adding/editing the news, about and contact information on the page, accepting post edition proposals, handling user reports, and banning users.        |
 
 ### 2. Permissions
 
-This section define the permissions used by each module to access its data and
+This section defines the permissions used by each module to access its data and
 features.
 
 | Identification | Full name     | Description                                                      |
@@ -895,7 +895,7 @@ paths:
 
 ## A8: Vertical prototype
 
-The aim of this artefact is to validate the architecture presented, also serving
+This artefact aims to validate the architecture presented, also serving
 to gain familiarity with the technologies used in the project.
 
 ### 1. Implemented Features
@@ -910,8 +910,6 @@ to gain familiarity with the technologies used in the project.
 | US02                 | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
 | US03                 | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                   |
 | US04                 | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
-| ~~US05~~             | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
-| US06                 | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
 | US07                 | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
 
 #### Guest
@@ -923,57 +921,30 @@ to gain familiarity with the technologies used in the project.
 
 #### Authenticated
 
-| User Story reference | Name                  | Priority   | Description                                                                                                                                     |
-|----------------------|-----------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| ~~US21~~             | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                                                  |
-| ~~US22~~             | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                                                        |
-| ~~US23~~             | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                                                |
-| US24                 | Vote a question       | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
-| US25                 | Vote an answer        | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
-| US26                 | Log out               | **high**   | As an authenticated user, I want to be able to log out from my account                                                                          |
-| US27                 | Add comment           | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
-| ~~US28~~             | Vote a comment        | **medium** | As an authenticated user, I want to be able to upvote and downvote a comment                                                                    |
-| ~~US29~~             | Edit own comments     | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
-| US210                | See notification      | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
-| ~~US211~~            | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
-| US212                | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
-| US213                | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
-| ~~US214~~            | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
-| ~~US215~~            | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                                                         |
-| ~~US216~~            | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
-| ~~US217~~            | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
-| US218                | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
-
-#### Author
-
-| User Story reference | Name           | Priority   | Description                                                                                               |
-|----------------------|----------------|------------|-----------------------------------------------------------------------------------------------------------|
-| ~~US31~~             | Close question | **high**   | As an author, I want to be able to mark an answer to my question as accepted, closing the question thread |
-| ~~US22~~             | Tag questions  | **high**   | As an author, I want to be able to tag my questions with topics                                           |
-| ~~US33~~             | Edit questions | **medium** | As an author, I want to be able to edit my questions                                                      |
-| ~~US34~~             | Edit tags      | **medium** | As an author, I want to be able to edit my question's tags                                                |
+| User Story reference | Name                 | Priority   | Description                                                                                                                                     |
+|----------------------|----------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| US24                 | Vote a question      | **high**   | As an authenticated user, I want to be able to upvote and downvote a question                                                                   |
+| US25                 | Vote an answer       | **high**   | As an authenticated user, I want to be able to upvote and downvote an answer                                                                    |
+| US26                 | Log out              | **high**   | As an authenticated user, I want to be able to log out from my account                                                                          |
+| US27                 | Add comment          | **medium** | As an authenticated user, I want to be able to add a comment to a question or answer                                                            |
+| US29                 | Edit own comments    | **medium** | As an authenticated user, I want to edit my own comments                                                                                        |
+| US210                | See notification     | **medium** | As an authenticated user, I want to be able to see my notifications so that I can be informed of relevant events                                |
+| US212                | Delete account       | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
+| US213                | Receive reputation   | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
+| US218                | Receive achievements | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
 
 #### Moderator
 
-| User Story reference | Name               | Priority   | Description                                                                                                |
-|----------------------|--------------------|------------|------------------------------------------------------------------------------------------------------------|
-| ~~US41~~             | Edit answers       | **medium** | As a moderator, I want to be able to edit a user's answer                                                  |
-| ~~US42~~             | Edit questions     | **medium** | As a moderator, I want to be able to edit a user's question                                                |
-| ~~US43~~             | Edit comments      | **medium** | As a moderator, I want to be able to edit a user's comment                                                 |
-| ~~US44~~             | Edit question tags | **medium** | As a moderator, I want to be able to edit a question's tags (topics)                                       |
-| ~~US45~~             | Accept/Reject edit | **medium** | As a moderator, I want to be able to accept or reject a user's edit proposal                               |
-| ~~US46~~             | Close question     | **medium** | As a moderator, I want to close a user's question, marking it as duplicate or deleting it if inappropriate |
-
+| User Story reference | Name          | Priority   | Description                                                |
+|----------------------|---------------|------------|------------------------------------------------------------|
+| US43                 | Edit comments | **medium** | As a moderator, I want to be able to edit a user's comment |
+  
 #### Administrator
 
-| User Story reference | Name                           | Priority   | Description                                                                                            |
-|----------------------|--------------------------------|------------|--------------------------------------------------------------------------------------------------------|
-| US51                 | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users~~                               |
-| ~~US52~~             | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user                                          |
-| US53                 | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals                                     |
-| ~~US54~~             | Accept/decline topic proposals | **medium** | As an administrator, I want to be able to accept/decline topic proposals                               |
-| ~~US55~~             | Remove moderator status        | **low**    | As an administrator, I want to be able to remove moderator status from an authenticated user if needed |
-| ~~US56~~             | Add News                       | **low**    | As an administrator, I want to be able to add news posts to the web site's news section                |
+| User Story reference | Name                 | Priority   | Description                                                            |
+|----------------------|----------------------|------------|------------------------------------------------------------------------|
+| US51                 | View reported users  | **high**   | As an administrator, I want to be able to see a list of reported users |
+| US53                 | View topic proposals | **medium** | As an administrator, I want to be able to view all topic proposals     |
 
 #### 1.2. Implemented Web Resources
 
@@ -1030,10 +1001,9 @@ No changes were made.
 
 ---
 
-GROUP2113, 27/04/2021
+GROUP2113, 2/05/2021
 
 - Ana Inês Oliveira de Barros, up201806593@fe.up.pt
 - João de Jesus Costa, up201806560@fe.up.pt
 - João Lucas Silva Martins, up201806436@fe.up.pt (Editor)
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
-
