@@ -1245,13 +1245,14 @@ CREATE TYPE report_state AS ENUM ('pending', 'approved', 'rejected');
 CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
   name TEXT,
-  username TEXT UNIQUE,
+  username TEXT UNIQUE NOT NULL,
   search TSVECTOR,
   password TEXT,
-  email TEXT UNIQUE,
+  email TEXT UNIQUE NOT NULL,
   about TEXT,
   picture TEXT,
-  reputation INTEGER DEFAULT 0
+  reputation INTEGER NOT NULL DEFAULT 0,
+  isdeleted boolean NOT NULL DEFAULT false
 );
 
 -- R02
@@ -2211,7 +2212,8 @@ INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (
 
 Changes made to the first submission:
 
-None
+- Restored 'NOT NULL' constraints to username and email of each user.
+- Added 'isdeleted' boolean to users to signify deletion.
 
 ---
 
