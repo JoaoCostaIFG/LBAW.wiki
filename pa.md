@@ -1,10 +1,15 @@
 # PA: Product and Presentation
 
-> Project vision
+Assembling a community-driven database of knowledge by asking and answering questions.
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+Many times, asking a question is the fastest path to get help with a problem, and
+teaching is known to be an outstanding way to learn more about a topic. Our product
+aggregates these qualities into a web service that grows over time and promotes
+sharing knowledge. Users of our web site are able to ask questions from a variety 
+of themes and have the rest of the community answer them. This knowledge exchange 
+accumulates into a knowledge database available to every one.  
 
 ### 1. Installation
 
@@ -13,22 +18,23 @@
 
 ### 2. Usage
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
+URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration  
 
 | Username | Password |
-|----------|----------|
-| admin    | password |
+| -------- | -------- |
+| admin    | 123456   |
 
 #### 2.2. User Credentials
 
-| Type          | Username | Password |
-|---------------|----------|----------|
-| basic account | user 1   | password |
-| news editor   | user 1   | password |
+| Type          | Username      | Password |
+| ------------- | ------------- | -------- |
+| basic account | bshakespeare3 | 123456   |
+| moderator     | kobruen1      | 123456   |
+| owner         | tjerrom0      | 123456   |
 
 ### 3. Application Help
 
@@ -125,7 +131,7 @@
 
 > Brief presentation of the product and its main features (2 paragraphs max).  
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
+URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt 
 
 ### 2. Video presentation
 
@@ -140,13 +146,12 @@
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
+- No changes were made since the first submission.
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2113, 30/05/2021
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+- Ana Inês Oliveira de Barros, up201806593@fe.up.pt 
+- João de Jesus Costa, up201806560@fe.up.pt (Editor)
+- João Lucas Silva Martins, up201806436@fe.up.pt
+- Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
