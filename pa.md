@@ -71,57 +71,64 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 > This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
 
+| Id  | Name                                  |
+|-----|---------------------------------------|
+| M01 | Authentication and individual profile |
+| M02 | Posts                                 |
+| M03 | Other user's profiles                 |
+| M04 | Administration and static pages       |
+
 > If there are new user stories, also include them in this table. 
 > The owner of the user story should have the name in **bold**.
 > This table should be updated when a user story is completed and another one started. 
 
-| US Identifier | Name                           | Module | Priority   | Team Members                         | State |
-|---------------|--------------------------------|--------|------------|--------------------------------------|-------|
-| US01          | View questions                 | M02    | **high**   | Ricardo Fontão                       | 100%  |
-| US02          | View other profiles            | M03    | **high**   | Ana Barros, Ricardo Fontão           | 100%  |
-| US08          | View own profile               | M01    | **high**   | Ana Barros, Ricardo Fontão           | 100%  |
-| US06          | Filter topics                  | M02    | **medium** | Ana Barros, João Martins             | 100%  |
-| US07          | View users leaderboard         | M03    | **medium** | Ana Barros                           | 100%  |
-| US09          | View questions leaderboard     | M02    | **medium** | Ana Barros                           | 100%  |
-| US12          | Login                          | M01    | **high**   | Ricardo Fontão, João Costa           | 100%  |
-| US11          | Register                       | M01    | **high**   | Ricardo Fontão, João Costa           | 100%  |
-| US24          | Vote a question                | M02    | **high**   | João Martins                         | 100%  |
-| US25          | Vote an answer                 | M02    | **high**   | João Martins                         | 100%  |
-| US26          | Log out                        | M01    | **high**   | Ricardo Fontão                       | 100%  |
-| US27          | Add comment                    | M02    | **medium** | Ricardo Fontão                       | 100%  |
-| US29          | Edit own comments              | M02    | **medium** | Ricardo Fontão                       | 100%  |
-| US04          | Filter question                | M02    | **high**   | Ana Barros, João Martins             | 100%  |
-| US212         | Delete account                 | M01    | **medium** | João Costa, João Martins             | 100%  |
-| US43          | Edit comments                  | M04    | **medium** | Ricardo Fontão                       | 100%  |
-| US51          | View reported users            | M04    | **high**   | João Martins                         | 100%  |
-| US53          | View topic proposals           | M04    | **medium** | João Martins                         | 100%  |
-| US218         | Receive achievements           | M01    | **medium** | Ricardo Fontão                       | 100%  |
-| US03          | Question search                | M02    | **high**   | Ana Barros, João Martins, João Costa | 90%   |
-| US010         | User search                    | M03    | **high**   | Ana Barros, João Martins             | 90%   |
-| US210         | See notification               | M01    | **medium** | Ricardo Fontão                       | 75%   |
-| US213         | Receive reputation             | M01    | **medium** | João Costa                           | 50%   |
-| US011         | Topic search                   | M02    | **high**   | João Martins, João Costa             | 40%   |
-| US22          | Ask question                   | M02    | **high**   | João Martins                         | 0%    |
-| US22          | Tag questions                  | M02    | **high**   | João Costa                           | 0%    |
-| US23          | Post answer                    | M02    | **high**   | Ricardo Fontão                       | 0%    |
-| US21          | Edit profile                   | M01    | **high**   | Ana Barros, João Costa               | 0%    |
-| US219         | Edit profile picture           | M01    | **medium** | Ana Barros, João Costa               | 0%    |
-| US28          | Vote a comment                 | M02    | **medium** | João Martins                         | 0%    |
-| US31          | Close question                 | M02    | **high**   | João Martins                         | 0%    |
-| US52          | Ban User                       | M04    | **high**   | João Martins                         | 0%    |
-| US05          | View topics                    | M02    | **medium** | João Martins, João Costa             | 0%    |
-| US33          | Edit questions                 | M02    | **medium** | Ricardo Fontão                       | 0%    |
-| US13          | Password recovery              | M01    | **medium** | Ricardo Fontão                       | 0%    |
-| US211         | Submit topic proposal          | M02    | **medium** | João Costa                           | 0%    |
-| US46          | Close question                 | M04    | **medium** | Ana Barros                           | 0%    |
-| US45          | Accept/Reject edit             | M04    | **medium** | Ana Barros                           | 0%    |
-| US54          | Accept/decline topic proposals | M04    | **medium** | Ana Barros                           | 0%    |
-| US34          | Edit tags                      | M02    | **medium** | João Costa                           | 0%    |
-| US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, Ana Barros           | 0%    |
-| US42          | Edit questions                 | M04    | **medium** | Ricardo Fontão                       | 0%    |
-| US44          | Edit question tags             | M04    | **medium** | João Martins                         | 0%    |
-| US214         | Add bounty                     | M02    | **medium** | João Martins                         | 0%    |
-| US217         | Report user                    | M03    | **medium** | Ana Barros                           | 0%    |
+| US Identifier | Name                           | Module | Priority   | Team Members                             | State |
+|---------------|--------------------------------|--------|------------|------------------------------------------|-------|
+| US01          | View questions                 | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
+| US02          | View other profiles            | M03    | **high**   | **Ana Barros**, Ricardo Fontão           | 100%  |
+| US08          | View own profile               | M01    | **high**   | **Ana Barros**, Ricardo Fontão           | 100%  |
+| US06          | Filter topics                  | M02    | **medium** | Ana Barros, **João Martins**             | 100%  |
+| US07          | View users leaderboard         | M03    | **medium** | **Ana Barros**                           | 100%  |
+| US09          | View questions leaderboard     | M02    | **medium** | **Ana Barros**                           | 100%  |
+| US12          | Login                          | M01    | **high**   | **Ricardo Fontão**, João Costa           | 100%  |
+| US11          | Register                       | M01    | **high**   | **Ricardo Fontão**, João Costa           | 100%  |
+| US24          | Vote a question                | M02    | **high**   | **João Martins**                         | 100%  |
+| US25          | Vote an answer                 | M02    | **high**   | **João Martins**                         | 100%  |
+| US26          | Log out                        | M01    | **high**   | **Ricardo Fontão**                       | 100%  |
+| US27          | Add comment                    | M02    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US29          | Edit own comments              | M02    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US04          | Filter question                | M02    | **high**   | **Ana Barros**, João Martins             | 100%  |
+| US212         | Delete account                 | M01    | **medium** | João Costa, **João Martins**             | 100%  |
+| US43          | Edit comments                  | M04    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US51          | View reported users            | M04    | **high**   | **João Martins**                         | 100%  |
+| US53          | View topic proposals           | M04    | **medium** | **João Martins**                         | 100%  |
+| US218         | Receive achievements           | M01    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US22          | Ask question                   | M02    | **high**   | **João Martins**                         | 0%    |
+| US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 75%   |
+| US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 0%    |
+| US31          | Close question                 | M02    | **high**   | **João Martins**                         | 0%    |
+| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 90%   |
+| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 90%   |
+| US213         | Receive reputation             | M01    | **medium** | **João Costa**                           | 50%   |
+| US22          | Tag questions                  | M02    | **high**   | **João Costa**                           | 0%    |
+| US011         | Topic search                   | M02    | **high**   | João Martins, **João Costa**             | 40%   |
+| US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 0%    |
+| US219         | Edit profile picture           | M01    | **medium** | Ana Barros, **João Costa**               | 0%    |
+| US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 0%    |
+| US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 0%    |
+| US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 0%    |
+| US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 0%    |
+| US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 0%    |
+| US46          | Close question                 | M04    | **medium** | **Ana Barros**                           | 0%    |
+| US05          | View topics                    | M02    | **medium** | João Martins, **João Costa**             | 0%    |
+| US33          | Edit questions                 | M02    | **medium** | **Ricardo Fontão**                       | 0%    |
+| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 0%    |
+| US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 0%    |
+| US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 0%    |
+| US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
+| US42          | Edit questions                 | M04    | **medium** | **Ricardo Fontão**                       | 0%    |
+| US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 0%    |
+| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
 ---
 
 
