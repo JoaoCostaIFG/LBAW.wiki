@@ -50,7 +50,7 @@ requirements, and restrictions of the project are also described in this section
 ![Actors diagram](./static/actors_diagram.png)
 
 | Identifier    | Description                                                                                                                                     | Examples |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------|----------|
 | User          | Generic user that has access to public information, such as questions, answers, comments, and topics                                            | n/a      |
 | Guest         | Unauthenticated user that can register itself (sign-up) or authenticate (sign-in) into the system                                               | n/a      |
 | Authenticated | Authenticated user that can ask questions, answer questions, post comments, and suggest edits                                                   | ifg      |
@@ -66,27 +66,32 @@ actor alongside its priority for the end product.
 
 #### User
 
-| Identifier | Name             | Priority   | Description                                                                               |
-| ---------- | ---------------- | ---------- | ----------------------------------------------------------------------------------------- |
-| US01       | View questions   | **high**   | As a user, I want to be able to see all questions                                         |
-| US02       | View profile     | **high**   | As a user, I want to be able to see members' profiles                                     |
-| US03       | Search           | **high**   | As a user, I want to be able to search for questions, users, and topics                   |
-| US04       | Filter question  | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
-| US05       | View topics      | **medium** | As a user, I want to be able to see all topics                                            |
-| US06       | Filter topics    | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
-| US07       | View leaderboard | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
+| Identifier | Name                | Priority   | Description                                                                               |
+|------------|---------------------|------------|-------------------------------------------------------------------------------------------|
+| US01       | View questions      | **high**   | As a user, I want to be able to see all questions                                         |
+| US02       | View other profiles | **high**   | As a user, I want to be able to see members' profiles                                     |
+| US03       | Question search              | **high**   | As a user, I want to be able to search for questions |
+| US04       | Filter question     | **high**   | As a user, I want to be able to filter questions so that I can find one that interests me |
+| US05       | View topics         | **medium** | As a user, I want to be able to see all topics                                            |
+| US06       | Filter topics       | **medium** | As a user, I want to be able to filter topics so that I can find one that interests me    |
+| US07       | View users leaderboard    | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
+| US08       | View own profile    | **high**   | As a user, I want to be able to see my own profile                                        |
+| US09       | View questions leaderboard    | **medium** | As a user, I want to be able to see the site's top questions leaderboard                     |
+| US10       | User search              | **high**   | As a user, I want to be able to search for users                   |
+| US11       | Topic search              | **high**   | As a user, I want to be able to search for topics                   |
 
 #### Guest
 
-| Identifier | Name     | Priority | Description                                                                                        |
-| ---------- | -------- | -------- | -------------------------------------------------------------------------------------------------- |
-| US11       | Register | **high** | As a guest, I want to be able to register a new account so that I can become an authenticated user |
-| US12       | Login    | **high** | As a guest, I want to be able to login to my registered account                                    |
+| Identifier | Name              | Priority   | Description                                                                                        |
+|------------|-------------------|------------|----------------------------------------------------------------------------------------------------|
+| US11       | Register          | **high**   | As a guest, I want to be able to register a new account so that I can become an authenticated user |
+| US12       | Login             | **high**   | As a guest, I want to be able to login to my registered account                                    |
+| US13       | Password recovery | **medium** | As a guest, I want to be able to recover my password to my registered account                      |
 
 #### Authenticated
 
 | Identifier | Name                  | Priority   | Description                                                                                                                                     |
-| ---------- | --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+|------------|-----------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
 | US21       | Edit profile          | **high**   | As an authenticated user, I want to be able to edit my profile                                                                                  |
 | US22       | Ask question          | **high**   | As an authenticated user, I want to be able to ask a question so that it can be answered                                                        |
 | US23       | Post answer           | **high**   | As an authenticated user, I want to be able to answer a question                                                                                |
@@ -105,11 +110,12 @@ actor alongside its priority for the end product.
 | US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
 | US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
 | US218      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
+| US219      | Edit profile picture  | **medium** | As an authenticated user, I want to be able to edit my profile picture when I feel like it                                                      |
 
 #### Author
 
 | Identifier | Name           | Priority   | Description                                                                                               |
-| ---------- | -------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
+|------------|----------------|------------|-----------------------------------------------------------------------------------------------------------|
 | US31       | Close question | **high**   | As an author, I want to be able to mark an answer to my question as accepted, closing the question thread |
 | US22       | Tag questions  | **high**   | As an author, I want to be able to tag my questions with topics                                           |
 | US33       | Edit questions | **medium** | As an author, I want to be able to edit my questions                                                      |
@@ -118,7 +124,7 @@ actor alongside its priority for the end product.
 #### Moderator
 
 | Identifier | Name               | Priority   | Description                                                                                                |
-| ---------- | ------------------ | ---------- | ---------------------------------------------------------------------------------------------------------- |
+|------------|--------------------|------------|------------------------------------------------------------------------------------------------------------|
 | US41       | Edit answers       | **medium** | As a moderator, I want to be able to edit a user's answer                                                  |
 | US42       | Edit questions     | **medium** | As a moderator, I want to be able to edit a user's question                                                |
 | US43       | Edit comments      | **medium** | As a moderator, I want to be able to edit a user's comment                                                 |
@@ -129,7 +135,7 @@ actor alongside its priority for the end product.
 #### Administrator
 
 | Identifier | Name                           | Priority   | Description                                                                                            |
-| ---------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------ |
+|------------|--------------------------------|------------|--------------------------------------------------------------------------------------------------------|
 | US51       | View reported users            | **high**   | As an administrator, I want to be able to see a list of reported users                                 |
 | US52       | Ban User                       | **high**   | As an administrator, I want to be able to ban a reported user                                          |
 | US53       | View topic proposals           | **medium** | As an administrator, I want to be able to view all topic proposals                                     |
@@ -144,7 +150,7 @@ actor alongside its priority for the end product.
 A business rule defines or constrains one aspect of the business, to assert business structure or influence business behavior.
 
 | Identifier | Name                   | Description                                                                                                                                                                      |
-| ---------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | BR01       | Question Ownership     | Only the user who posted a question can mark an answer as accepted                                                                                                               |
 | BR02       | Closing question       | A question is only closed in three cases: it has an answer marked as correct, it was marked as duplicate or it was marked as inappropriate                                       |
 | BR03       | Single accepted answer | A question can only have one accepted answer                                                                                                                                     |
@@ -159,7 +165,7 @@ A business rule defines or constrains one aspect of the business, to assert busi
 Technical requirements are concerned with the technical aspects that the system must meet, such as performance-related issues, reliability issues, and availability issues.
 
 | Identifier | Name              | Description                                                                                                                                                        |
-| ---------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | TR01       | Availability      | The system must be available 99 percent of the time in each 24-hour period                                                                                         |
 | TR02       | **Accessibility** | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use                        |
 | TR03       | **Usability**     | The system should be simple and easy to use                                                                                                                        |
@@ -183,7 +189,7 @@ so we need to be able to keep up with the growth.
 A restriction on the design limits the degree of freedom in the search for a solution.
 
 | Identifier | Name     | Description                                                             |
-| ---------- | -------- | ----------------------------------------------------------------------- |
+|------------|----------|-------------------------------------------------------------------------|
 | C01        | Deadline | The system should be ready to be used at the end of the second semester |
 
 ---
@@ -448,8 +454,15 @@ The administration page represents an area where an admin user can apply consult
 
 Changes made to the first submission:
 
-- No changes were made since the first submission.
+- Divided US02-View profile into two user stories: US02-View other's profiles and US08-View own profile
 
+- Added US219-Edit profile picture
+
+- Added US13-Password recovery
+
+- Divided US07-View leaderboard into two user stories: US07-View users leaderboard and US09-View questions leaderboard
+
+- Divided US03-Search into two three stories: US03-Question search, US10-User search and US11-Topic search
 ---
 
 GROUP2113, 14/03/2021
