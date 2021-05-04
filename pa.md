@@ -20,15 +20,15 @@
 > Administration URL: URL  
 
 | Username | Password |
-| -------- | -------- |
+|----------|----------|
 | admin    | password |
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Password |
-| ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+| Type          | Username | Password |
+|---------------|----------|----------|
+| basic account | user 1   | password |
+| news editor   | user 1   | password |
 
 ### 3. Application Help
 
@@ -69,14 +69,52 @@
 > The owner of the user story should have the name in **bold**.
 > This table should be updated when a user story is completed and another one started. 
 
-| US Identifier | Name    | Module | Priority                       | Team Members               | State  |
-| ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | Mandatory | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Important | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Optional | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Optional | -                 |   0%  | 
+| US Identifier | Name      | Module   | Priority  | Team Members              | State |
+|---------------|-----------|----------|-----------|---------------------------|-------|
+| US01          | US Name 1 | Module A | Mandatory | **John Silva**, Ana Alice | 100%  |
+| US02          | US Name 2 | Module A | Important | **Ana Alice**, John Silva | 75%   |
+| US03          | US Name 3 | Module B | Optional  | **Francisco Alves**       | 5%    |
+| US04          | US Name 4 | Module A | Optional  | -                         | 0%    |
 
-
+| US Identifier | Name                           | Module   | Priority   | Team Members              | State |
+|---------------|--------------------------------|----------|------------|---------------------------|-------|
+| US01          | US Name 1                      | Module A | Mandatory  | **John Silva**, Ana Alice | 100%  |
+| US01          | View questions                 | Module   | **high**   |                           |       |
+| US02          | View profile                   | Module   | **high**   |                           |       |
+| US03          | Search                         | Module   | **high**   |                           |       |
+| US04          | Filter question                | Module   | **high**   |                           |       |
+| US05          | View topics                    | Module   | **medium** |                           |       |
+| US06          | Filter topics                  |          | **medium** |                           |       |
+| US07          | View leaderboard               |          | **medium** |                           |       |
+| US11          | Register                       | Module   | **high**   |                           |       |
+| US12          | Login                          | Module   | **high**   |                           |       |
+| US21          | Edit profile                   | Module   | **high**   |                           |       |
+| US22          | Ask question                   | Module   | **high**   |                           |       |
+| US23          | Post answer                    | Module   | **high**   |                           |       |
+| US24          | Vote a question                | Module   | **high**   |                           |       |
+| US25          | Vote an answer                 | Module   | **high**   |                           |       |
+| US26          | Log out                        | Module   | **high**   |                           |       |
+| US27          | Add comment                    | Module   | **medium** |                           |       |
+| US28          | Vote a comment                 | Module   | **medium** |                           |       |
+| US29          | Edit own comments              | Module   | **medium** |                           |       |
+| US210         | See notification               | Module   | **medium** |                           |       |
+| US211         | Submit topic proposal          | Module   | **medium** |                           |       |
+| US212         | Delete account                 | Module   | **medium** |                           |       |
+| US213         | Receive reputation             | Module   | **medium** |                           |       |
+| US31          | Close question                 | Module   | **high**   |                           |       |
+| US22          | Tag questions                  | Module   | **high**   |                           |       |
+| US33          | Edit questions                 | Module   | **medium** |                           |       |
+| US34          | Edit tags                      | Module   | **medium** |                           |       |
+| US41          | Edit answers                   | Module   | **medium** |                           |       |
+| US42          | Edit questions                 | Module   | **medium** |                           |       |
+| US43          | Edit comments                  | Module   | **medium** |                           |       |
+| US44          | Edit question tags             | Module   | **medium** |                           |       |
+| US45          | Accept/Reject edit             | Module   | **medium** |                           |       |
+| US46          | Close question                 | Module   | **medium** |                           |       |
+| US51          | View reported users            | Module   | **high**   |                           |       |
+| US52          | Ban User                       | Module   | **high**   |                           |       |
+| US53          | View topic proposals           | Module   | **medium** |                           |       |
+| US54          | Accept/decline topic proposals | Module   | **medium** |                           |       |
 ---
 
 
