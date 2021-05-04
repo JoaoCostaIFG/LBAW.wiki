@@ -75,13 +75,6 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 > The owner of the user story should have the name in **bold**.
 > This table should be updated when a user story is completed and another one started. 
 
-| US Identifier | Name      | Module   | Priority  | Team Members              | State |
-|---------------|-----------|----------|-----------|---------------------------|-------|
-| US01          | US Name 1 | Module A | Mandatory | **John Silva**, Ana Alice | 100%  |
-| US02          | US Name 2 | Module A | Important | **Ana Alice**, John Silva | 75%   |
-| US03          | US Name 3 | Module B | Optional  | **Francisco Alves**       | 5%    |
-| US04          | US Name 4 | Module A | Optional  | -                         | 0%    |
-
 | US Identifier | Name                           | Module | Priority   | Team Members                         | State |
 |---------------|--------------------------------|--------|------------|--------------------------------------|-------|
 | US01          | View questions                 | M02    | **high**   |                                      | 100%  |
