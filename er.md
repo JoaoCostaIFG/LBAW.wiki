@@ -77,8 +77,8 @@ actor alongside its priority for the end product.
 | US07       | View users leaderboard    | **medium** | As a user, I want to be able to see the site's reputation leaderboard                     |
 | US08       | View own profile    | **high**   | As a user, I want to be able to see my own profile                                        |
 | US09       | View questions leaderboard    | **medium** | As a user, I want to be able to see the site's top questions leaderboard                     |
-| US10       | User search              | **high**   | As a user, I want to be able to search for users                   |
-| US11       | Topic search              | **high**   | As a user, I want to be able to search for topics                   |
+| US010       | User search              | **high**   | As a user, I want to be able to search for users                   |
+| US011       | Topic search              | **high**   | As a user, I want to be able to search for topics                   |
 
 #### Guest
 
@@ -87,6 +87,7 @@ actor alongside its priority for the end product.
 | US11       | Register          | **high**   | As a guest, I want to be able to register a new account so that I can become an authenticated user |
 | US12       | Login             | **high**   | As a guest, I want to be able to login to my registered account                                    |
 | US13       | Password recovery | **medium** | As a guest, I want to be able to recover my password to my registered account                      |
+| US14       | View news              | **low**   | As a guest, I want to be able to see the site's latest news                   |
 
 #### Authenticated
 
@@ -460,9 +461,11 @@ Changes made to the first submission:
 
 - Added US13-Password recovery
 
+- Added US14-View news
+
 - Divided US07-View leaderboard into two user stories: US07-View users leaderboard and US09-View questions leaderboard
 
-- Divided US03-Search into two three stories: US03-Question search, US10-User search and US11-Topic search
+- Divided US03-Search into two three stories: US03-Question search, US010-User search and US011-Topic search
 ---
 
 GROUP2113, 14/03/2021

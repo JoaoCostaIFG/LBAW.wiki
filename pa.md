@@ -25,13 +25,13 @@ URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
 Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration  
 
 | Username | Password |
-| -------- | -------- |
+|----------|----------|
 | admin    | 123456   |
 
 #### 2.2. User Credentials
 
 | Type          | Username      | Password |
-| ------------- | ------------- | -------- |
+|---------------|---------------|----------|
 | basic account | bshakespeare3 | 123456   |
 | moderator     | kobruen1      | 123456   |
 | owner         | tjerrom0      | 123456   |
@@ -77,30 +77,30 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 | US Identifier | Name                           | Module | Priority   | Team Members                         | State |
 |---------------|--------------------------------|--------|------------|--------------------------------------|-------|
-| US01          | View questions                 | M02    | **high**   |                                      | 100%  |
-| US02          | View other profiles            | M03    | **high**   |                                      | 100%  |
-| US08          | View own profile               | M01    | **high**   |                                      | 100%  |
-| US06          | Filter topics                  | M02    | **medium** |                                      | 100%  |
-| US07          | View users leaderboard         | M03    | **medium** |                                      | 100%  |
-| US09          | View questions leaderboard     | M02    | **medium** |                                      | 100%  |
-| US12          | Login                          | M01    | **high**   |                                      | 100%  |
-| US11          | Register                       | M01    | **high**   |                                      | 100%  |
-| US24          | Vote a question                | M02    | **high**   |                                      | 100%  |
-| US25          | Vote an answer                 | M02    | **high**   |                                      | 100%  |
-| US26          | Log out                        | M01    | **high**   |                                      | 100%  |
-| US27          | Add comment                    | M02    | **medium** |                                      | 100%  |
-| US29          | Edit own comments              | M02    | **medium** |                                      | 100%  |
-| US04          | Filter question                | M02    | **high**   |                                      | 100%  |
-| US212         | Delete account                 | M01    | **medium** |                                      | 100%  |
-| US43          | Edit comments                  | M04    | **medium** |                                      | 100%  |
-| US51          | View reported users            | M04    | **high**   |                                      | 100%  |
-| US53          | View topic proposals           | M04    | **medium** |                                      | 100%  |
+| US01          | View questions                 | M02    | **high**   | Ricardo Fontão                       | 100%  |
+| US02          | View other profiles            | M03    | **high**   | Ana Barros, Ricardo Fontão           | 100%  |
+| US08          | View own profile               | M01    | **high**   | Ana Barros, Ricardo Fontão           | 100%  |
+| US06          | Filter topics                  | M02    | **medium** | Ana Barros, João Martins             | 100%  |
+| US07          | View users leaderboard         | M03    | **medium** | Ana Barros                           | 100%  |
+| US09          | View questions leaderboard     | M02    | **medium** | Ana Barros                           | 100%  |
+| US12          | Login                          | M01    | **high**   | Ricardo Fontão, João Costa           | 100%  |
+| US11          | Register                       | M01    | **high**   | Ricardo Fontão, João Costa           | 100%  |
+| US24          | Vote a question                | M02    | **high**   | João Martins                         | 100%  |
+| US25          | Vote an answer                 | M02    | **high**   | João Martins                         | 100%  |
+| US26          | Log out                        | M01    | **high**   | Ricardo Fontão                       | 100%  |
+| US27          | Add comment                    | M02    | **medium** | Ricardo Fontão                       | 100%  |
+| US29          | Edit own comments              | M02    | **medium** | Ricardo Fontão                       | 100%  |
+| US04          | Filter question                | M02    | **high**   | Ana Barros, João Martins             | 100%  |
+| US212         | Delete account                 | M01    | **medium** | João Costa, João Martins             | 100%  |
+| US43          | Edit comments                  | M04    | **medium** | Ricardo Fontão                       | 100%  |
+| US51          | View reported users            | M04    | **high**   | João Martins                         | 100%  |
+| US53          | View topic proposals           | M04    | **medium** | João Martins                         | 100%  |
+| US218         | Receive achievements           | M01    | **medium** | Ricardo Fontão                       | 100%  |
 | US03          | Question search                | M02    | **high**   | Ana Barros, João Martins, João Costa | 90%   |
-| US10          | User search                    | M03    | **high**   | Ana Barros, João Martins             | 90%   |
-| US218         | Receive achievements           | M01    | **medium** |                                      | 100%  |
+| US010         | User search                    | M03    | **high**   | Ana Barros, João Martins             | 90%   |
 | US210         | See notification               | M01    | **medium** | Ricardo Fontão                       | 75%   |
 | US213         | Receive reputation             | M01    | **medium** | João Costa                           | 50%   |
-| US11          | Topic search                   | M02    | **high**   | João Martins, João Costa             | 40%   |
+| US011         | Topic search                   | M02    | **high**   | João Martins, João Costa             | 40%   |
 | US22          | Ask question                   | M02    | **high**   | João Martins                         | 0%    |
 | US22          | Tag questions                  | M02    | **high**   | João Costa                           | 0%    |
 | US23          | Post answer                    | M02    | **high**   | Ricardo Fontão                       | 0%    |
