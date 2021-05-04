@@ -76,44 +76,44 @@
 | US03          | US Name 3 | Module B | Optional  | **Francisco Alves**       | 5%    |
 | US04          | US Name 4 | Module A | Optional  | -                         | 0%    |
 
-| US Identifier | Name                           | Module | Priority   | Team Members | State |
-|---------------|--------------------------------|--------|------------|--------------|-------|
-| US01          | View questions                 | Module | **high**   |              | 100%  |
-| US02          | View profile                   | Module | **high**   |              | 100%  |
-| US03          | Search                         | Module | **high**   |              | 90%   |
-| US04          | Filter question                | Module | **high**   |              | 100%  |
-| US05          | View topics                    | Module | **medium** |              | 0%    |
-| US06          | Filter topics                  |        | **medium** |              | 100%  |
-| US07          | View leaderboard               |        | **medium** |              | 100%  |
-| US11          | Register                       | Module | **high**   |              | 100%  |
-| US12          | Login                          | Module | **high**   |              | 90%   |
-| US21          | Edit profile                   | Module | **high**   |              | 0% |
-| US22          | Ask question                   | Module | **high**   |              | 0% |
-| US23          | Post answer                    | Module | **high**   |              |       |
-| US24          | Vote a question                | Module | **high**   |              |       |
-| US25          | Vote an answer                 | Module | **high**   |              |       |
-| US26          | Log out                        | Module | **high**   |              |       |
-| US27          | Add comment                    | Module | **medium** |              |       |
-| US28          | Vote a comment                 | Module | **medium** |              |       |
-| US29          | Edit own comments              | Module | **medium** |              |       |
-| US210         | See notification               | Module | **medium** |              |       |
-| US211         | Submit topic proposal          | Module | **medium** |              |       |
-| US212         | Delete account                 | Module | **medium** |              |       |
-| US213         | Receive reputation             | Module | **medium** |              |       |
-| US31          | Close question                 | Module | **high**   |              |       |
-| US22          | Tag questions                  | Module | **high**   |              |       |
-| US33          | Edit questions                 | Module | **medium** |              |       |
-| US34          | Edit tags                      | Module | **medium** |              |       |
-| US41          | Edit answers                   | Module | **medium** |              |       |
-| US42          | Edit questions                 | Module | **medium** |              |       |
-| US43          | Edit comments                  | Module | **medium** |              |       |
-| US44          | Edit question tags             | Module | **medium** |              |       |
-| US45          | Accept/Reject edit             | Module | **medium** |              |       |
-| US46          | Close question                 | Module | **medium** |              |       |
-| US51          | View reported users            | Module | **high**   |              |       |
-| US52          | Ban User                       | Module | **high**   |              |       |
-| US53          | View topic proposals           | Module | **medium** |              |       |
-| US54          | Accept/decline topic proposals | Module | **medium** |              |       |
+| US Identifier | Name                           | Module   | Priority   | Team Members               | State |
+|---------------|--------------------------------|----------|------------|----------------------------|-------|
+| US01          | View questions                 | M02      | **high**   |                            | 100%  |
+| US02          | View profile                   | M01, M03 | **high**   |                            | 100%  |
+| US06          | Filter topics                  | M02      | **medium** |                            | 100%  |
+| US07          | View leaderboard               | M02, M03 | **medium** |                            | 100%  |
+| US11          | Register                       | M01      | **high**   |                            | 100%  |
+| US24          | Vote a question                | M02      | **high**   |                            | 100%  |
+| US25          | Vote an answer                 | M02      | **high**   |                            | 100%  |
+| US26          | Log out                        | M01      | **high**   |                            | 100%  |
+| US27          | Add comment                    | M02      | **medium** |                            | 100%  |
+| US29          | Edit own comments              | M02      | **medium** |                            | 100%  |
+| US04          | Filter question                | M02      | **high**   |                            | 100%  |
+| US212         | Delete account                 | M01      | **medium** |                            | 100%  |
+| US43          | Edit comments                  | M04      | **medium** |                            | 100%  |
+| US51          | View reported users            | M04      | **high**   |                            | 100%  |
+| US53          | View topic proposals           | M04      | **medium** |                            | 100%  |
+| US03          | Search                         | M02, M03 | **high**   | Ana Barros                 | 90%   |
+| US210         | See notification               | M01      | **medium** | Ricardo Fontão             | 75%   |
+| US213         | Receive reputation             | M01, M02 | **medium** | João Costa                 | 50%   |
+| US22          | Ask question                   | M02      | **high**   | João Martins               | 0%    |
+| US22          | Tag questions                  | M02      | **high**   | João Costa                 | 0%    |
+| US23          | Post answer                    | M02      | **high**   | Ricardo Fontão             | 0%    |
+| US21          | Edit profile                   | M01      | **high**   | Ana Barros, João Costa     | 0%    |
+| US28          | Vote a comment                 | M02      | **medium** | João Martins               | 0%    |
+| US31          | Close question                 | M02      | **high**   | João Martins               | 0%    |
+| US12          | Login                          | M01      | **high**   | Ricardo Fontão             | 90%   |
+| US52          | Ban User                       | M04      | **high**   | João Martins               | 0%    |
+| US05          | View topics                    | M02      | **medium** | João Martins, João Costa   | 0%    |
+| US33          | Edit questions                 | M02      | **medium** | Ricardo Fontão             | 0%    |
+| US211         | Submit topic proposal          | M02      | **medium** | João Costa                 | 0%    |
+| US46          | Close question                 | M04      | **medium** | Ana Barros                 | 0%    |
+| US45          | Accept/Reject edit             | M04      | **medium** | Ana Barros                 | 0%    |
+| US54          | Accept/decline topic proposals | M04      | **medium** | Ana Barros                 | 0%    |
+| US34          | Edit tags                      | M02      | **medium** | João Costa                 | 0%    |
+| US41          | Edit answers                   | M04      | **medium** | Ricardo Fontão, Ana Barros | 0%    |
+| US42          | Edit questions                 | M04      | **medium** | Ricardo Fontão             | 0%    |
+| US44          | Edit question tags             | M04      | **medium** | João Martins               | 0%    |
 ---
 
 
