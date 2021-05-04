@@ -687,9 +687,9 @@ $$ LANGUAGE plpgsql;
 
 DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
-AFTER DELETE OR INSERT OR UPDATE
-ON vote
-FOR EACH ROW EXECUTE FUNCTION on_score_change();
+AFTER DELETE OR INSERT OR UPDATE ON vote
+FOR EACH ROW
+EXECUTE FUNCTION on_score_change();
 ```
 
 | **Trigger**     | TRIGGER02                                                |
@@ -1111,18 +1111,21 @@ EXECUTE PROCEDURE add_new_comment_notification();
 DROP RULE IF EXISTS remove_user ON "user" CASCADE;
 CREATE RULE remove_user
 AS ON DELETE TO "user"
-DO INSTEAD
+DO INSTEAD(
     UPDATE "user"
     SET
-      name = 'Deleted User',
-      username = NULL,
-      search = '',
+      name = 'Deleted User' || Old.id,
+      username = 'DeletedUser' || Old.id,
+      search = to_tsvector(''),
       password = NULL,
-      email = NULL,
+      email = 'deleteduser' || Old.id || '@segmentationfault.com',
       about = NULL,
       picture = NULL,
-      reputation = NULL
+      reputation = 0
     WHERE id = Old.id;
+    DELETE FROM "achieved" WHERE id_user = Old.id;
+    DELETE FROM "notification" WHERE id = Old.id;
+);
 ```
 
 ### 4. Transactions
@@ -1209,7 +1212,7 @@ END TRANSACTION;
 ### A.1. Database schema
 
 ```sql
--- CLEANUP
+-- CREATE
 DROP DOMAIN IF EXISTS Today CASCADE;
 DROP TYPE IF EXISTS report_state CASCADE;
 DROP TABLE IF EXISTS "user" CASCADE;
@@ -1508,10 +1511,12 @@ CREATE TABLE notification_achievement(
   id_achievement INTEGER NOT NULL,
   CONSTRAINT fk_notification
     FOREIGN KEY(id)
-      REFERENCES notification(id),
+      REFERENCES notification(id)
+      ON DELETE CASCADE,
   CONSTRAINT fk_achievement
     FOREIGN KEY(id_achievement)
       REFERENCES achievement(id)
+      ON DELETE CASCADE
 );
 
 -- R21
@@ -1520,10 +1525,12 @@ CREATE TABLE notification_post(
   id_post INTEGER NOT NULL,
   CONSTRAINT fk_notification
     FOREIGN KEY(id)
-      REFERENCES notification(id),
+      REFERENCES notification(id)
+      ON DELETE CASCADE,
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
       REFERENCES post(id)
+      ON DELETE CASCADE
 );
 
 
@@ -1568,6 +1575,7 @@ AS $$
     val := (SELECT sum(value)
             FROM post JOIN vote ON (post.id = vote.id_post)
             WHERE id = post_id);
+
 
     -- update the question score
     UPDATE post
@@ -1665,7 +1673,7 @@ END
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION vote() RETURNS TRIGGER
 AS $$
   DECLARE
     owner integer;
@@ -1680,7 +1688,7 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION notification_generalization() RETURNS TRIGGER
 AS $$
   BEGIN
       IF EXISTS (SELECT *
@@ -1693,11 +1701,11 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION post_generalization() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION post_generalization() RETURNS TRIGGER
 AS $$
   BEGIN
-      IF EXISTS (SELECT * 
-        FROM question, answer, comment  
+      IF EXISTS (SELECT *
+        FROM question, answer, comment
         WHERE question.id = New.id OR answer.id = New.id OR comment.id = New.id) THEN
         RAISE EXCEPTION 'Post must be disjoint.';
       END IF;
@@ -1707,7 +1715,7 @@ $$
 LANGUAGE plpgsql;
 
 -- Achievements
-CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION achievement_first_question() RETURNS TRIGGER
 AS $$
   DECLARE
     owner_id integer;
@@ -1715,7 +1723,7 @@ AS $$
   BEGIN
       owner_id := (SELECT post.id_owner AS owner_id FROM post JOIN question ON(post.id = question.id) WHERE post.id = NEW.id);
       question_amount := (SELECT COUNT(*) FROM post JOIN question ON(post.id = question.id) WHERE post.id_owner = owner_id);
-      
+
       IF (question_amount = 1) THEN
         IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = owner_id AND id_achievement = 1) THEN
           INSERT INTO achieved(id_user, id_achievement) VALUES (owner_id, 1);
@@ -1726,7 +1734,7 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION achievement_first_accepted_answer() RETURNS TRIGGER
 AS $$
   DECLARE
     accepted_answer_id integer;
@@ -1736,7 +1744,7 @@ AS $$
 
     IF (accepted_answer_id IS NOT NULL) THEN
       answer_owner_id := (SELECT id_owner FROM post WHERE id = accepted_answer_id);
-      IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = answer_owner_id AND id_achievement = 2) THEN 
+      IF NOT EXISTS (SELECT * FROM achieved WHERE id_user = answer_owner_id AND id_achievement = 2) THEN
         INSERT INTO achieved(id_user, id_achievement) VALUES (answer_owner_id, 2);
       END IF;
     END IF;
@@ -1745,7 +1753,7 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION achievement_reputation() RETURNS TRIGGER
 AS $$
   BEGIN
     IF (NEW.reputation < 100) THEN
@@ -1777,7 +1785,7 @@ $$
 LANGUAGE plpgsql;
 
 -- NOTIFICATIONS
-CREATE OR REPLACE FUNCTION add_achievement_notification() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION add_achievement_notification() RETURNS TRIGGER
 AS $$
   BEGIN
       INSERT INTO notification (title, body, recipient) VALUES ('New achievement', 'You have achieved: ', NEW.id_user);
@@ -1787,7 +1795,7 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION add_new_answer_notification() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION add_new_answer_notification() RETURNS TRIGGER
 AS $$
   BEGIN
       INSERT INTO notification (title, body, recipient) VALUES ('New answer', 'Someone answered your question: ', NEW.id_question);
@@ -1797,7 +1805,7 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION add_new_comment_notification() RETURNS TRIGGER 
+CREATE OR REPLACE FUNCTION add_new_comment_notification() RETURNS TRIGGER
 AS $$
   BEGIN
       IF (NEW.id_question IS NOT NULL) THEN
@@ -1822,7 +1830,7 @@ DROP TRIGGER IF EXISTS update_score ON vote CASCADE;
 CREATE TRIGGER update_score
 AFTER DELETE OR INSERT OR UPDATE
 ON vote
-EXECUTE FUNCTION on_score_change();
+FOR EACH ROW EXECUTE FUNCTION on_score_change();
 
 -- Search user
 
@@ -1870,7 +1878,7 @@ DROP TRIGGER IF EXISTS notification_achievement_generalization_trigger ON notifi
 CREATE TRIGGER notification_achievement_generalization_trigger
 BEFORE INSERT OR UPDATE ON notification_achievement
 FOR EACH ROW
-EXECUTE PROCEDURE notification_generalization(); 
+EXECUTE PROCEDURE notification_generalization();
 
 DROP TRIGGER IF EXISTS notification_post_generalization_trigger ON notification_post CASCADE;
 CREATE TRIGGER notification_post_generalization_trigger
@@ -1891,7 +1899,7 @@ DROP TRIGGER IF EXISTS post_question_generalization_trigger ON question CASCADE;
 CREATE TRIGGER post_question_generalization_trigger
 BEFORE INSERT ON question
 FOR EACH ROW
-EXECUTE PROCEDURE post_generalization(); 
+EXECUTE PROCEDURE post_generalization();
 
 DROP TRIGGER IF EXISTS post_comment_generalization_trigger ON comment CASCADE;
 CREATE TRIGGER post_comment_generalization_trigger
@@ -1902,18 +1910,21 @@ EXECUTE PROCEDURE post_generalization();
 DROP RULE IF EXISTS remove_user ON "user" CASCADE;
 CREATE RULE remove_user
 AS ON DELETE TO "user"
-DO INSTEAD
+DO INSTEAD(
     UPDATE "user"
     SET
-      name = 'Deleted User',
-      username = NULL,
-      search = '',
+      name = 'Deleted User' || Old.id,
+      username = 'DeletedUser' || Old.id,
+      search = to_tsvector(''),
       password = NULL,
-      email = NULL,
+      email = 'deleteduser' || Old.id || '@segmentationfault.com',
       about = NULL,
       picture = NULL,
-      reputation = NULL
+      reputation = 0
     WHERE id = Old.id;
+    DELETE FROM "achieved" WHERE id_user = Old.id;
+    DELETE FROM "notification" WHERE id = Old.id;
+);
 
 ---- Achievements
 
@@ -1921,7 +1932,7 @@ DROP TRIGGER IF EXISTS achievement_first_question_trigger ON question CASCADE;
 CREATE TRIGGER achievement_first_question_trigger
 AFTER INSERT ON question
 FOR EACH ROW
-EXECUTE PROCEDURE achievement_first_question(); 
+EXECUTE PROCEDURE achievement_first_question();
 
 DROP TRIGGER IF EXISTS achievement_first_accepted_answer_trigger ON question CASCADE;
 CREATE TRIGGER achievement_first_accepted_answer_trigger
@@ -1972,7 +1983,7 @@ DECLARE
 BEGIN
   INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
   -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
-  INSERT INTO question(id, accepted_answer, title, bounty, closed) 
+  INSERT INTO question(id, accepted_answer, title, bounty, closed)
   	VALUES (currval(pg_get_serial_sequence('post','id')), NULL, Title, Bounty, Closed);
 END
 $$;
@@ -2070,7 +2081,6 @@ BEGIN
   INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
 END
 $$;
-
 ```
 
 ### A.2. Database population
@@ -2214,6 +2224,7 @@ Changes made to the first submission:
 
 - Restored 'NOT NULL' constraints to username and email of each user.
 - Added 'isdeleted' boolean to users to signify deletion.
+- Updated 'remove_user' rule.
 
 ---
 
