@@ -24,7 +24,7 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 | Relation reference | Relation Compact Notation                                                                                                                                                  |
 |--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| R01                | user(**id**, name*, username* **UK**, password*, email* **UK**, about*, picture* **UK**)                                                                                   |
+| R01                | user(**id**, name*, username* **UK NN**, password*, email* **UK NN**, about*, picture* **UK**)                                                                                   |
 | R02                | moderator(**id** -> user)                                                                                                                                                  |
 | R03                | administrator(**id** -> moderator)                                                                                                                                         |
 | R04                | ban(**id_user** -> user, id_admin -> administrator, date **NN DF** Today **CK** date <= today, reason)                                                                     |
@@ -45,8 +45,6 @@ such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 | R19                | notification(**id**, date **NN DF** Today **CK** date <= today, title **NN**, body, recipient -> user **NN**)                                                              |
 | R20                | notification_achievement(**id** -> notification, id_achievement -> achievement **NN**)                                                                                     |
 | R21                | notification_post(**id** -> notification, id_post -> post **NN**)                                                                                                          |
-
-\* These are null when a user deletes its account.
 
 #### 1.1 Generalisation Mapping
 
@@ -79,6 +77,8 @@ relation schemas are accomplished.
 | **Keys**                     | { id }, { email }, { username }              |
 | **Functional Dependencies:** |                                              |
 | FD0101                       | id → {email, name, password, about, picture} |
+| FD0102                       | email → {id}                                 |
+| FD0103                       | username → {id}                              |
 | **NORMAL FORM**              | BCNF                                         |
 
 | **TABLE R02**                | moderator |
@@ -1245,13 +1245,14 @@ CREATE TYPE report_state AS ENUM ('pending', 'approved', 'rejected');
 CREATE TABLE "user"(
   id SERIAL PRIMARY KEY,
   name TEXT,
-  username TEXT UNIQUE,
+  username TEXT UNIQUE NOT NULL,
   search TSVECTOR,
   password TEXT,
-  email TEXT UNIQUE,
+  email TEXT UNIQUE NOT NULL,
   about TEXT,
   picture TEXT,
-  reputation INTEGER DEFAULT 0
+  reputation INTEGER NOT NULL DEFAULT 0,
+  isdeleted boolean NOT NULL DEFAULT false
 );
 
 -- R02
@@ -2211,7 +2212,8 @@ INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (
 
 Changes made to the first submission:
 
-None
+- Restored 'NOT NULL' constraints to username and email of each user.
+- Added 'isdeleted' boolean to users to signify deletion.
 
 ---
 
