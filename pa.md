@@ -103,7 +103,7 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US51          | View reported users            | M04    | **high**   | **João Martins**                         | 100%  |
 | US53          | View topic proposals           | M04    | **medium** | **João Martins**                         | 100%  |
 | US218         | Receive achievements           | M01    | **medium** | **Ricardo Fontão**                       | 100%  |
-| US22          | Ask question                   | M02    | **high**   | **João Martins**                         | 0%    |
+| US22          | Ask question                   | M02    | **high**   | **João Martins**                         | 100%  |
 | US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 75%   |
 | US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 0%    |
 | US31          | Close question                 | M02    | **high**   | **João Martins**                         | 0%    |
