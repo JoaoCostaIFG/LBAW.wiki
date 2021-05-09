@@ -1,89 +1,101 @@
 # PA: Product and Presentation
 
-Assembling a community-driven database of knowledge by asking and answering questions.
+Assembling a community-driven database of knowledge by asking and answering
+questions.
 
 ## A9: Product
 
-Many times, asking a question is the fastest path to get help with a problem, and
-teaching is known to be an outstanding way to learn more about a topic. Our product
-aggregates these qualities into a web service that grows over time and promotes
-sharing knowledge. Users of our web site are able to ask questions from a variety 
-of themes and have the rest of the community answer them. This knowledge exchange 
-accumulates into a knowledge database available to every one.  
+Many times, asking a question is the fastest path to get help with a problem,
+and teaching is known to be an outstanding way to learn more about a topic. Our
+product aggregates these qualities into a web service that grows over time and
+promotes sharing knowledge. Users of our web site are able to ask questions from
+a variety of themes and have the rest of the community answer them. This
+knowledge exchange accumulates into a knowledge database available to every one.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's git repository.  
-> Full Docker command to test the group's Docker Hub image using the DBM database.  
+> Link to the release with the final version of the source code in the group's
+> git repository.  
+> Full Docker command to test the group's Docker Hub image using the DBM
+> database.
 
 ### 2. Usage
 
-URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt  
+URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
 
 #### 2.1. Administration Credentials
 
-Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration  
+Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 | Username | Password |
-|----------|----------|
+| -------- | -------- |
 | admin    | 123456   |
 
 #### 2.2. User Credentials
 
 | Type          | Username      | Password |
-|---------------|---------------|----------|
+| ------------- | ------------- | -------- |
 | basic account | bshakespeare3 | 123456   |
 | moderator     | kobruen1      | 123456   |
 | owner         | tjerrom0      | 123456   |
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
+> Describe where help has been implemented, pointing to working examples.
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using HTML validation and server-side validation.  
+> Describe how input data was validated, and provide examples to scenarios using
+> HTML validation and server-side validation.
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
+> Provide the results of accessibility and usability tests (as PDF files
+> included in the submitted ZIP file on Moodle), using respectively the
+> following checklists:  
 > https://ux.sapo.pt/checklists/acessibilidade/  
-> https://ux.sapo.pt/checklists/usabilidade/  
+> https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
-> Provide the results (as PDF files included in the submitted ZIP file on Moodle) of the validation of the HTML and CSS code using the following tools:  
+> Provide the results (as PDF files included in the submitted ZIP file on
+> Moodle) of the validation of the HTML and CSS code using the following
+> tools:  
 > HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+> CSS: https://jigsaw.w3.org/css-validator/
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+> Describe the revisions made to the project since the requirements
+> specification stage.
 
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
 
 > Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
+> Include library name and reference, description of the use, and link to the
+> example where it's used in the product.
 
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
+> This subsection should include all high and medium priority user stories,
+> sorted by order of implementation. Implementation should be sequential
+> according to the order identified below.
 
 | Id  | Name                                  |
-|-----|---------------------------------------|
+| --- | ------------------------------------- |
 | M01 | Authentication and individual profile |
 | M02 | Posts                                 |
 | M03 | Other user's profiles                 |
 | M04 | Administration and static pages       |
 
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
+> If there are new user stories, also include them in this table. The owner of
+> the user story should have the name in **bold**. This table should be updated
+> when a user story is completed and another one started.
 
 | US Identifier | Name                           | Module | Priority   | Team Members                             | State |
-|---------------|--------------------------------|--------|------------|------------------------------------------|-------|
+| ------------- | ------------------------------ | ------ | ---------- | ---------------------------------------- | ----- |
 | US01          | View questions                 | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
 | US02          | View other profiles            | M03    | **high**   | **Ana Barros**, Ricardo Fontão           | 100%  |
 | US08          | View own profile               | M01    | **high**   | **Ana Barros**, Ricardo Fontão           | 100%  |
@@ -106,10 +118,10 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US22          | Ask question                   | M02    | **high**   | **João Martins**                         | 100%  |
 | US31          | Close question                 | M02    | **high**   | **João Martins**                         | 100%  |
 | US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 95%   |
-| US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 100%    |
+| US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
 | US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 70%   |
 | US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 90%   |
-| US213         | Receive reputation             | M01    | **medium** | **João Costa**                           | 50%   |
+| US213         | Receive reputation             | M01    | **medium** | **João Costa**                           | 100%  |
 | US22          | Tag questions                  | M02    | **high**   | **João Costa**                           | 0%    |
 | US011         | Topic search                   | M02    | **high**   | João Martins, **João Costa**             | 40%   |
 | US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 0%    |
@@ -129,38 +141,41 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US42          | Edit questions                 | M04    | **medium** | **Ricardo Fontão**                       | 0%    |
 | US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 0%    |
 | US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
+
 ---
 
-
 ## A10: Presentation
- 
-> This artefact (A10 - Product Presentation) must be submitted as a PDF on Moodle.
+
+> This artefact (A10 - Product Presentation) must be submitted as a PDF on
+> Moodle.
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
+> Brief presentation of the product and its main features (2 paragraphs max).
 
-URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt 
+URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbaw21gg.mp4 file  
+> Screenshot of the video plus the link to the lbaw21gg.mp4 file
 
-> - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.   
-> - The video must not exceed 2 minutes.  
-
+> - Upload the lbaw21gg.mp4 file to the video uploads'
+>   [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder").
+>   You need to use a Google U.Porto account to upload the video.
+> - The video must not exceed 2 minutes.
 
 ---
-
 
 ## Revision history
 
 - No changes were made since the first submission.
 
-***
+---
+
 GROUP2113, 30/05/2021
 
-- Ana Inês Oliveira de Barros, up201806593@fe.up.pt 
+- Ana Inês Oliveira de Barros, up201806593@fe.up.pt
 - João de Jesus Costa, up201806560@fe.up.pt (Editor)
 - João Lucas Silva Martins, up201806436@fe.up.pt
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
+
