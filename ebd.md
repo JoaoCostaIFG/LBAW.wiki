@@ -745,7 +745,7 @@ FOR EACH ROW
 EXECUTE FUNCTION on_achievement_change();
 ```
 
-| **Trigger**     | TRIGGER02                                                |
+| **Trigger**     | TRIGGER03                                                |
 | --------------- | -------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for users |
 
@@ -773,7 +773,7 @@ ON "user"
 FOR EACH ROW EXECUTE FUNCTION user_search_update();
 ```
 
-| **Trigger**     | TRIGGER03                                                    |
+| **Trigger**     | TRIGGER04                                                    |
 | --------------- | ------------------------------------------------------------ |
 | **Description** | Used in order to achieve better search results for questions |
 
@@ -813,7 +813,7 @@ ON question
 FOR EACH ROW EXECUTE FUNCTION question_search_update();
 ```
 
-| **Trigger**     | TRIGGER04                                                 |
+| **Trigger**     | TRIGGER05                                                 |
 | --------------- | --------------------------------------------------------- |
 | **Description** | Used in order to achieve better search results for topics |
 
