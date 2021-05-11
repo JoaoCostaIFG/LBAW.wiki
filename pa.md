@@ -178,4 +178,3 @@ GROUP2113, 30/05/2021
 - João de Jesus Costa, up201806560@fe.up.pt (Editor)
 - João Lucas Silva Martins, up201806436@fe.up.pt
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
-
