@@ -119,16 +119,16 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US31          | Close question                 | M02    | **high**   | **João Martins**                         | 100%  |
 | US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 95%   |
 | US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
-| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 70%   |
-| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 90%   |
+| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 95%   |
+| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 95%   |
 | US213         | Receive reputation             | M01    | **medium** | **João Costa**                           | 100%  |
 | US22          | Tag questions                  | M02    | **high**   | **João Costa**                           | 100%    |
 | US011         | Topic search                   | M02    | **high**   | João Martins, **João Costa**             | 100%   |
-| US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 0%    |
+| US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 100%    |
 | US219         | Edit profile picture           | M01    | **medium** | Ana Barros, **João Costa**               | 0%    |
 | US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 0%    |
 | US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 0%    |
-| US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 0%    |
+| US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 100%    |
 | US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 0%    |
 | US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 0%    |
 | US46          | Close question                 | M04    | **medium** | **Ana Barros**                           | 0%    |
