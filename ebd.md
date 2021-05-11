@@ -1180,11 +1180,17 @@ DO INSTEAD(
 );
 ```
 
+| **Trigger**     | TRIGGER20                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Description** | Updates the user reputation whenever their answer was accepted (if the question had a bounty) |
+
+
+
 ### 4. Transactions
 
 | SQL Reference       | Insert a new Question                                                                                                                                                                                      |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Justification       | When inserting a question, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. |
+| Justification       | When inserting a question, inserting a new Post tuple is required, due to the E/R mapping of this generalization. To avoid inconsistent data, both insertions must be captured in a transaction statement. The user's reputation will also be subtracted if the question has a set bounty. |
 | Isolation level     | REPEATABLE READ                                                                                                                                                                                            |
 | `Complete SQL Code` |                                                                                                                                                                                                            |
 
@@ -1193,6 +1199,18 @@ BEGIN TRANSACTION;
 INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
 INSERT INTO question(id, accepted_answer, title, bounty, closed)
   VALUES (currval(pg_get_serial_sequence('post','id')), NULL, Title, Bounty, Closed);
+  rep := (SELECT "user".reputation FROM "user" WHERE id = OwnerUser);
+  IF rep < Bounty THEN
+    RAISE EXCEPTION 'User has smaller reputation (%) than the question bounty (%)', rep, Bounty;
+  END IF;
+
+  UPDATE "user" SET reputation = rep - Bounty WHERE id = OwnerUser;
+
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost)
+    RETURNING id INTO inserted_id;
+  -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
+  INSERT INTO question(id, accepted_answer, title, bounty, closed)
+  	VALUES (inserted_id, NULL, Title, Bounty, Closed)
 END TRANSACTION;
 ```
 
@@ -1666,6 +1684,27 @@ AS $$
   END;
 $$ LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION on_accepting_answer()
+RETURNS TRIGGER
+AS $$
+  DECLARE
+    val_delta integer;
+    answer_owner_id integer;
+  BEGIN
+  	val_delta := NEW.bounty;
+    IF val_delta IS NULL THEN
+      val_delta := 0;
+    END IF;
+   	answer_owner_id := (SELECT post.id_owner FROM post WHERE post.id = NEW.accepted_answer);
+
+    UPDATE "user" as u
+    SET reputation = u.reputation + val_delta
+    WHERE answer_owner_id = u.id;
+
+    RETURN NULL; -- result is ignored since this is an AFTER trigger
+  END;
+$$ LANGUAGE plpgsql;
+
 CREATE OR REPLACE FUNCTION on_achievement_change()
 RETURNS TRIGGER
 AS $$
@@ -1923,6 +1962,12 @@ CREATE TRIGGER update_score_vote
 AFTER DELETE OR INSERT OR UPDATE ON vote
 FOR EACH ROW
 EXECUTE FUNCTION on_score_change();
+-- on accepting answer
+DROP TRIGGER IF EXISTS update_accepting_answer ON question CASCADE;
+CREATE TRIGGER update_accepting_answer
+AFTER INSERT OR UPDATE OF accepted_answer ON question
+FOR EACH ROW
+EXECUTE FUNCTION on_accepting_answer();
 -- on achievement
 DROP TRIGGER IF EXISTS update_score_achievement ON vote CASCADE;
 CREATE TRIGGER update_score_achievement
@@ -2078,11 +2123,21 @@ LANGUAGE plpgsql
 AS
 $$
 DECLARE
+  rep integer;
+  inserted_id integer;
 BEGIN
-  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost);
+  rep := (SELECT "user".reputation FROM "user" WHERE id = OwnerUser);
+  IF rep < Bounty THEN
+    RAISE EXCEPTION 'User has smaller reputation (%) than the question bounty (%)', rep, Bounty;
+  END IF;
+
+  UPDATE "user" SET reputation = rep - Bounty WHERE id = OwnerUser;
+
+  INSERT INTO post(id_owner, body, "date") VALUES(OwnerUser, Body, DatePost)
+    RETURNING id INTO inserted_id;
   -- INSERT INTO question(id, accepted_answer, title, bounty, closed) SELECT(1, NULL, Title, Bounty, Closed);
   INSERT INTO question(id, accepted_answer, title, bounty, closed)
-  	VALUES (currval(pg_get_serial_sequence('post','id')), NULL, Title, Bounty, Closed);
+  	VALUES (inserted_id, NULL, Title, Bounty, Closed);
 END
 $$;
 
@@ -2179,49 +2234,52 @@ BEGIN
   INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
 END
 $$;
-```
 
-### A.2. Database population
 
-```sql
+
+
+-- POPULATE
+
 -- R01
 insert into "user" (name, username, password, email, about, picture) values
-  ('Torrance Jerrom', 'tjerrom0', 'YeBGgmC', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', 'http://dummyimage.com/102x100.png/ff4444/ffffff'),
-  ('Keenan O''Bruen', 'kobruen1', 'BTFYEdJ', 'kobruen1@yolasite.com', 'Tax Accountant', 'http://dummyimage.com/135x100.png/dddddd/000000'),
-  ('Joey Kores', 'jkores2', 'hSpFcNF', 'jkores2@parallels.com', 'Administrative Officer', 'http://dummyimage.com/169x100.png/5fa2dd/ffffff'),
-  ('Berky Shakespeare', 'bshakespeare3', 'UlBGb5', 'bshakespeare3@deliciousdays.com', 'Biostatistician IV', 'http://dummyimage.com/110x100.png/dddddd/000000'),
-  ('Ives Shinn', 'ishinn4', 'ct4ESru', 'ishinn4@topsy.com', 'Programmer Analyst IV', 'http://dummyimage.com/226x100.png/cc0000/ffffff'),
-  ('Ian Franklyn', 'ifranklyn5', 'zLrS0M6kj', 'ifranklyn5@oracle.com', 'Senior Quality Engineer', 'http://dummyimage.com/231x100.png/ff4444/ffffff'),
-  ('Pernell Danelut', 'pdanelut6', 'Ev58adsWg', 'pdanelut6@shareasale.com', 'Marketing Manager', 'http://dummyimage.com/233x100.png/ff4444/ffffff'),
-  ('Malachi Rilings', 'mrilings7', 'KzNfOzPGNf0', 'mrilings7@tinypic.com', 'Nurse', 'http://dummyimage.com/248x100.png/ff4444/ffffff'),
-  ('Gill Lehrian', 'glehrian8', '5so0kMf9N7D9', 'glehrian8@sina.com.cn', 'Junior Executive', 'http://dummyimage.com/170x100.png/ff4444/ffffff'),
-  ('Baily Bernet', 'bbernet9', 'TTXdHTpMu3N', 'bbernet9@weather.com', 'Chemical Engineer', 'http://dummyimage.com/199x100.png/ff4444/ffffff'),
-  ('Miner Abazi', 'mabazia', 'EllP4J8DVM', 'mabazia@mashable.com', 'Payment Adjustment Coordinator', 'http://dummyimage.com/141x100.png/dddddd/000000'),
-  ('Kleon Olech', 'kolechb', 'Nau0PYH5ZS', 'kolechb@studiopress.com', 'Environmental Specialist', 'http://dummyimage.com/198x100.png/5fa2dd/ffffff'),
-  ('Emmy Sisley', 'esisleyc', 'VICwW4yX', 'esisleyc@noaa.gov', 'Account Representative II', 'http://dummyimage.com/174x100.png/5fa2dd/ffffff'),
-  ('Olav Zanetto', 'ozanettod', 'OJJLPwNPIIf', 'ozanettod@hostgator.com', 'Senior Developer', 'http://dummyimage.com/116x100.png/dddddd/000000'),
-  ('Paulina Habbeshaw', 'phabbeshawe', 'QZkZLn', 'phabbeshawe@time.com', 'Librarian', 'http://dummyimage.com/224x100.png/ff4444/ffffff'),
-  ('Karil Peoples', 'kpeoplesf', '9mLVnY1Fkksm', 'kpeoplesf@behance.net', 'Occupational Therapist', 'http://dummyimage.com/200x100.png/5fa2dd/ffffff'),
-  ('Daisi Worters', 'dwortersg', 'WEwGru55Bl4a', 'dwortersg@icio.us', 'Help Desk Operator', 'http://dummyimage.com/143x100.png/dddddd/000000'),
-  ('Cathee Carthy', 'ccarthyh', 'rhfqZj3kV02', 'ccarthyh@twitter.com', 'Senior Quality Engineer', 'http://dummyimage.com/177x100.png/ff4444/ffffff'),
-  ('Dusty Maxwaile', 'dmaxwailei', 'oZJFF9', 'dmaxwailei@google.nl', 'Systems Administrator II', 'http://dummyimage.com/235x100.png/ff4444/ffffff'),
-  ('Tybalt Russan', 'trussanj', '1rlJ9S3', 'trussanj@linkedin.com', 'Editor', 'http://dummyimage.com/179x100.png/ff4444/ffffff'),
-  ('Rhona Kemmett', 'rkemmettk', 'xCrizjpI', 'rkemmettk@lulu.com', 'Information Systems Manager', 'http://dummyimage.com/120x100.png/ff4444/ffffff'),
-  ('Rubetta Molesworth', 'rmolesworthl', 'HebsnJ7jD1nH', 'rmolesworthl@hexun.com', 'Geologist I', 'http://dummyimage.com/227x100.png/ff4444/ffffff'),
-  ('Magdaia Volcker', 'mvolckerm', '7B8AVrNiv7FK', 'mvolckerm@bluehost.com', 'VP Product Management', 'http://dummyimage.com/122x100.png/dddddd/000000'),
-  ('Eleen Bullin', 'ebullinn', 'LrZT0WxXi', 'ebullinn@vk.com', 'Software Engineer IV', 'http://dummyimage.com/172x100.png/5fa2dd/ffffff'),
-  ('Anallese Thoma', 'athomao', 'DBlMQm', 'athomao@flickr.com', 'Research Assistant III', 'http://dummyimage.com/150x100.png/5fa2dd/ffffff'),
-  ('Gib Kipping', 'gkippingp', 'f0GXcvW1l', 'gkippingp@joomla.org', 'Operator', 'http://dummyimage.com/120x100.png/cc0000/ffffff'),
-  ('Jasun Deverock', 'jdeverockq', 'T7ELVdowbl0', 'jdeverockq@addthis.com', 'Statistician IV', 'http://dummyimage.com/115x100.png/cc0000/ffffff'),
-  ('Jodee Burmaster', 'jburmasterr', 'mffWNq', 'jburmasterr@foxnews.com', 'Biostatistician I', 'http://dummyimage.com/148x100.png/5fa2dd/ffffff'),
-  ('Glynn Baytrop', 'gbaytrops', 'r4HP1rmMuAfo', 'gbaytrops@ed.gov', 'Sales Representative', 'http://dummyimage.com/218x100.png/5fa2dd/ffffff'),
-  ('Zilvia Marvell', 'zmarvellt', 'uudLf0', 'zmarvellt@cbslocal.com', 'Senior Quality Engineer', 'http://dummyimage.com/139x100.png/ff4444/ffffff');
+  ('Torrance Jerrom', 'tjerrom0', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'tjerrom0@deliciousdays.com', 'Dental Hygienist', '/image/a.jpg'),
+  ('Keenan O''Bruen', 'kobruen1', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'kobruen1@yolasite.com', 'Tax Accountant', 'http://dummyimage.com/135x100.png/dddddd/000000'),
+  ('Joey Kores', 'jkores2', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'jkores2@parallels.com', 'Administrative Officer', 'http://dummyimage.com/169x100.png/5fa2dd/ffffff'),
+  ('Berky Shakespeare', 'bshakespeare3', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'bshakespeare3@deliciousdays.com', 'Biostatistician IV', 'http://dummyimage.com/110x100.png/dddddd/000000'),
+  ('Ives Shinn', 'ishinn4', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'ishinn4@topsy.com', 'Programmer Analyst IV', 'http://dummyimage.com/226x100.png/cc0000/ffffff'),
+  ('Ian Franklyn', 'ifranklyn5', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'ifranklyn5@oracle.com', 'Senior Quality Engineer', 'http://dummyimage.com/231x100.png/ff4444/ffffff'),
+  ('Pernell Danelut', 'pdanelut6', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'pdanelut6@shareasale.com', 'Marketing Manager', 'http://dummyimage.com/233x100.png/ff4444/ffffff'),
+  ('Malachi Rilings', 'mrilings7', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'mrilings7@tinypic.com', 'Nurse', 'http://dummyimage.com/248x100.png/ff4444/ffffff'),
+  ('Gill Lehrian', 'glehrian8', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'glehrian8@sina.com.cn', 'Junior Executive', 'http://dummyimage.com/170x100.png/ff4444/ffffff'),
+  ('Baily Bernet', 'bbernet9', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'bbernet9@weather.com', 'Chemical Engineer', 'http://dummyimage.com/199x100.png/ff4444/ffffff'),
+  ('Miner Abazi', 'mabazia', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'mabazia@mashable.com', 'Payment Adjustment Coordinator', 'http://dummyimage.com/141x100.png/dddddd/000000'),
+  ('Kleon Olech', 'kolechb', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'kolechb@studiopress.com', 'Environmental Specialist', 'http://dummyimage.com/198x100.png/5fa2dd/ffffff'),
+  ('Emmy Sisley', 'esisleyc', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'esisleyc@noaa.gov', 'Account Representative II', 'http://dummyimage.com/174x100.png/5fa2dd/ffffff'),
+  ('Olav Zanetto', 'ozanettod', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'ozanettod@hostgator.com', 'Senior Developer', 'http://dummyimage.com/116x100.png/dddddd/000000'),
+  ('Paulina Habbeshaw', 'phabbeshawe', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'phabbeshawe@time.com', 'Librarian', 'http://dummyimage.com/224x100.png/ff4444/ffffff'),
+  ('Karil Peoples', 'kpeoplesf', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'kpeoplesf@behance.net', 'Occupational Therapist', 'http://dummyimage.com/200x100.png/5fa2dd/ffffff'),
+  ('Daisi Worters', 'dwortersg', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'dwortersg@icio.us', 'Help Desk Operator', 'http://dummyimage.com/143x100.png/dddddd/000000'),
+  ('Cathee Carthy', 'ccarthyh', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'ccarthyh@twitter.com', 'Senior Quality Engineer', 'http://dummyimage.com/177x100.png/ff4444/ffffff'),
+  ('Dusty Maxwaile', 'dmaxwailei', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'dmaxwailei@google.nl', 'Systems Administrator II', 'http://dummyimage.com/235x100.png/ff4444/ffffff'),
+  ('Tybalt Russan', 'trussanj', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'trussanj@linkedin.com', 'Editor', 'http://dummyimage.com/179x100.png/ff4444/ffffff'),
+  ('Rhona Kemmett', 'rkemmettk', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'rkemmettk@lulu.com', 'Information Systems Manager', 'http://dummyimage.com/120x100.png/ff4444/ffffff'),
+  ('Rubetta Molesworth', 'rmolesworthl', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'rmolesworthl@hexun.com', 'Geologist I', 'http://dummyimage.com/227x100.png/ff4444/ffffff'),
+  ('Magdaia Volcker', 'mvolckerm', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'mvolckerm@bluehost.com', 'VP Product Management', 'http://dummyimage.com/122x100.png/dddddd/000000'),
+  ('Eleen Bullin', 'ebullinn', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'ebullinn@vk.com', 'Software Engineer IV', 'http://dummyimage.com/172x100.png/5fa2dd/ffffff'),
+  ('Anallese Thoma', 'athomao', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'athomao@flickr.com', 'Research Assistant III', 'http://dummyimage.com/150x100.png/5fa2dd/ffffff'),
+  ('Gib Kipping', 'gkippingp', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'gkippingp@joomla.org', 'Operator', 'http://dummyimage.com/120x100.png/cc0000/ffffff'),
+  ('Jasun Deverock', 'jdeverockq', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'jdeverockq@addthis.com', 'Statistician IV', 'http://dummyimage.com/115x100.png/cc0000/ffffff'),
+  ('Jodee Burmaster', 'jburmasterr', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'jburmasterr@foxnews.com', 'Biostatistician I', 'http://dummyimage.com/148x100.png/5fa2dd/ffffff'),
+  ('Glynn Baytrop', 'gbaytrops', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'gbaytropj,s@ed.gov', 'Sales Representative', 'http://dummyimage.com/218x100.png/5fa2dd/ffffff'),
+  ('Zilvia Marvell', 'zmarvellt', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'zmarvellt@cbslocal.com', 'Senior Quality Engineer', 'http://dummyimage.com/139x100.png/ff4444/ffffff'),
+  ('1', '1', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', '1', '1', 'http://dummyimage.com/139x100.png/ff4444/ffffff'),
+  ('admin', 'admin', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'admin', 'admin', 'http://dummyimage.com/139x100.png/ff4444/ffffff');
 
 -- R02
-insert into moderator (id) values (1), (2), (3);
+insert into moderator (id) values (1), (2), (3), (32);
 
 -- R03
-insert into administrator (id) values (1);
+insert into administrator (id) values (1), (32);
 
 -- R04
 insert into ban (id_user, id_admin, "date", reason) values
@@ -2234,9 +2292,10 @@ insert into news (id, author, title, subtitle, body, date) values
   (2, 1, 'We have reached 100 members.', 'Our community is growing.', 'Thank you everyone for trusting us.', '2021-03-15');
 
 -- R06
-INSERT INTO topic_proposal (id, id_user, id_admin, topic_name, "date", reason, accepted) VALUES
-  (1, 3, NULL, 'zig', '2020-03-28', 'interesting language', false),
-  (2, 1, 1, 'c++', '2020-03-28','i like c plus plus', false);
+INSERT INTO topic_proposal (id_user, id_admin, topic_name, "date", reason, accepted) VALUES
+  (3, NULL, 'zig', '2020-03-28', 'interesting language', false),
+  (3, NULL, 'bazinga', '2021-03-03', 'big bog theorom', false),
+  (1, 1, 'c++', '2020-01-11','i like c plus plus', false);
 
 -- R07
 INSERT INTO achievement(id, title, body) VALUES
@@ -2247,14 +2306,20 @@ INSERT INTO achievement(id, title, body) VALUES
   (5, 'Reached 500 reputation', 'You have reached 500 reputation! Thank you for your contribution'),
   (6, 'Reached 1000 reputation', 'You have reached 1000 reputation! Thank you for your contribution');
 
+UPDATE "user" SET reputation = 550 WHERE id = 1;
+UPDATE "user" SET reputation = 1050 WHERE id = 2;
+UPDATE "user" SET reputation = 150 WHERE id = 3;
+UPDATE "user" SET reputation = 700 WHERE id = 5;
+UPDATE "user" SET reputation = 100 WHERE id = 12;
+
 -- CREATE OR REPLACE PROCEDURE create_question(OwnerUser INT, Body TEXT, DatePost DATE, Title TEXT, Bounty INT, Closed BOOLEAN)
 -- CREATE OR REPLACE PROCEDURE create_answer(OwnerUser INT, Body TEXT, DatePost DATE, IdQuestion INT)
--- CREATE OR REPLACE PROCEDURE create_comment(OwnerUser INT, Body TEXT, DatePost DATE, IdQuestion INT, IdAnswer INT)
+-- CREATE OR REPLACE PROCEDUR/CRE create_comment(OwnerUser INT, Body TEXT, DatePost DATE, IdQuestion INT, IdAnswer INT)
 CALL create_question(1, 'If Python does not have a ternary conditional operator, is it possible to simulate one using other language constructs?', '2008-12-17', 'Does Python have a ternary conditional operator?', 0, true);
 CALL create_comment(2, 'In the Python 3.0 official documentation referenced in a comment above, this is referred to as "conditional_expressions" and is very cryptically defined. That documentation doesn''t even include the term "ternary", so you would be hard-pressed to find it via Google unless you knew exactly what to look for. The version 2 documentation is somewhat more helpful and includes a link to "PEP 308", which includes a lot of interesting historical context related to this question.', '2013-01-10', 1, NULL);
 CALL create_answer(3, '<expression 2> if <condition> else <expression 1>', '2010-05-27', 1);
 CALL create_comment(4, 'This one emphasizes the primary intent of the ternary operator: value selection. It also shows that more than one ternary can be chained together into a single expression.', '2010-10-04', NULL, 3);
-CALL create_question(5, 'What is the difference between a function decorated with @staticmethod and one decorated with @classmethod?', '2008-09-25', 'Difference between staticmethod and classmethod', 20, false);
+CALL create_question(5, 'What is the difference between a function decorated with @staticmethod and one decorated with @classmethod?', '2008-09-25', 'Difference between staticmethod and classmethod', 50, false);
 CALL create_comment(6, 'tl;dr >> when compared to normal methods, the static methods and class methods can also be accessed using the class but unlike class methods, static methods are immutable via inheritance.', '2018-07-11', 5, NULL);
 CALL create_answer(7, 'Basically @classmethod makes a method whose first argument is the class it''s called from (rather than the class instance), @staticmethod does not have any implicit arguments.','2008-09-25', 5);
 CALL create_answer(8, '@classmethod : can be used to create a shared global access to all the instances created of that class..... like updating a record by multiple users.... I particulary found it use ful when creating singletons as well..:)\n@static method: has nothing to do with the class or instance being associated with ...but for readability can use static method', '2017-09-20', 5);
@@ -2267,14 +2332,12 @@ CALL create_comment(14, 'Exactly, the repo is also under an MIT License, which r
 CALL create_question(15, 'How do you set, clear, and toggle a bit?', '2019-08-22', 'How do you set, clear, and toggle a single bit?', 0, true);
 CALL create_answer(16, 'Use the bitwise OR operator (|) to set a bit.', '2020-09-20', 15);
 CALL create_comment(17, 'You are very dumb haha','2020-09-20', 15, NULL);
+CALL create_question(1, 'How do you post a question', '2019-08-22', 'is it here?', 0, false);
+CALL create_answer(1, 'Someone delete this please', '2021-02-21', 18);
 
 UPDATE question SET accepted_answer = 3 WHERE id = 1;
 UPDATE question SET accepted_answer = 10 WHERE id = 9;
 UPDATE question SET accepted_answer = 16 WHERE id = 15;
-
-UPDATE "user" SET reputation = 550 WHERE id = 1;
-UPDATE "user" SET reputation = 1050 WHERE id = 2;
-UPDATE "user" SET reputation = 150 WHERE id = 3;
 
 -- R14
 INSERT INTO vote(id_post, id_user, value) VALUES
@@ -2288,8 +2351,9 @@ INSERT INTO vote(id_post, id_user, value) VALUES
   (5, 11, 1);
 
 -- R15
-INSERT INTO edit_proposal(id_post, id_user, id_moderator, body) VALUES
-  (3, 5, NULL, '<expression 2> if <condition> else <expression 1>');
+INSERT INTO edit_proposal(id_post, id_user, id_moderator, body, accepted) VALUES
+  (3, 5, NULL, '<expression 2> if <condition> else <expression 1>', false),
+  (2, 2, 32, 'padoru estás disponivel para dar', false);
 
 
 -- R16
@@ -2307,11 +2371,16 @@ INSERT INTO topic_question (id_topic, id_question) VALUES (3, 9);
 INSERT INTO topic_question (id_topic, id_question) VALUES (2, 12);
 INSERT INTO topic_question (id_topic, id_question) VALUES (1, 15);
 INSERT INTO topic_question (id_topic, id_question) VALUES (4, 15);
+INSERT INTO topic_question (id_topic, id_question) VALUES (1, 18);
+INSERT INTO topic_question (id_topic, id_question) VALUES (2, 18);
+INSERT INTO topic_question (id_topic, id_question) VALUES (6, 18);
 
 -- R18
-INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES (15, 15, '2020-07-29', 'He called me dumb', 'pending', 2);
-
-
+INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES
+  (2, 1, '2020-07-29', 'He called me dumb', 'pending', 2),
+  (7, 5, '2021-01-09', 'He called me not cool', 'pending', 2),
+  (10, 10, '2020-09-20', 'He was bad', 'approved', 2),
+  (15, 15, '2020-11-12', 'He is sheldon cooper', 'rejected', 2);
 ```
 
 ---
@@ -2325,6 +2394,8 @@ Changes made to the first submission:
 - Updated 'remove_user' rule.
 - Fixed bug on reputation based on the user's posts' scores.
 - Achievements are now considered when calculating a user's reputation.
+- Added accepting answer trigger (updates reputation based on bounty)
+- Changed adding answer to subtract bounty from user's reputation
 
 ---
 
