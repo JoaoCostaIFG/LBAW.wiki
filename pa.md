@@ -119,8 +119,8 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US31          | Close question                 | M02    | **high**   | **João Martins**                         | 100%  |
 | US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 95%   |
 | US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
-| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 70%   |
-| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 90%   |
+| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 100%   |
+| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 100%   |
 | US213         | Receive reputation             | M01    | **medium** | **João Costa**                           | 100%  |
 | US22          | Tag questions                  | M02    | **high**   | **João Costa**                           | 100%    |
 | US011         | Topic search                   | M02    | **high**   | João Martins, **João Costa**             | 100%   |
@@ -178,4 +178,3 @@ GROUP2113, 30/05/2021
 - João de Jesus Costa, up201806560@fe.up.pt (Editor)
 - João Lucas Silva Martins, up201806436@fe.up.pt
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
-
