@@ -1894,6 +1894,11 @@ AS $$
       IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 3)) THEN
         INSERT INTO achieved(id_user, id_achievement) VALUES (New.id, 3);
       END IF;
+
+      -- Give moderator priveliges
+      IF (NOT EXISTS (SELECT * FROM moderator WHERE id = NEW.id)) THEN
+        INSERT INTO moderator(id) VALUES(NEW.id);
+      END IF;
     END IF;
     IF (NEW.reputation >= 200) THEN
       IF (NOT EXISTS (SELECT * FROM achieved WHERE id_user = New.id AND id_achievement = 4)) THEN
@@ -2381,7 +2386,6 @@ INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES
   (7, 5, '2021-01-09', 'He called me not cool', 'pending', 2),
   (10, 10, '2020-09-20', 'He was bad', 'approved', 2),
   (15, 15, '2020-11-12', 'He is sheldon cooper', 'rejected', 2);
-
 ```
 
 ---
@@ -2398,6 +2402,7 @@ Changes made to the first submission:
 - Added accepting answer trigger (updates reputation based on bounty)
 - Changed adding answer to subtract bounty from user's reputation
 - Changed all dates to timestamps to track time more accurately
+- Added condition to achievement trigger so that on 100 reputation a user becomes a moderator
 
 ---
 
