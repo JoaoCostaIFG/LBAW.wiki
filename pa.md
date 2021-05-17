@@ -127,7 +127,7 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 100%    |
 | US219         | Edit profile picture           | M01    | **medium** | Ana Barros, **João Costa**               | 95%    |
 | US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 0%    |
-| US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 0%    |
+| US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 100%    |
 | US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 100%    |
 | US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 100%    |
 | US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 100%    |
