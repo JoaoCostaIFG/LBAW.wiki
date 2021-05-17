@@ -1431,6 +1431,7 @@ CREATE TABLE answer(
   CONSTRAINT fk_post
     FOREIGN KEY(id)
       REFERENCES post(id)
+        ON DELETE CASCADE
 );
 
 -- R11
@@ -1446,7 +1447,8 @@ CREATE TABLE question(
   closed boolean NOT NULL DEFAULT false,
   CONSTRAINT fk_post
     FOREIGN KEY(id)
-      REFERENCES post(id),
+      REFERENCES post(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_answer
     FOREIGN KEY(accepted_answer)
       REFERENCES answer(id)
@@ -1459,10 +1461,12 @@ CREATE TABLE answer_question(
   PRIMARY KEY(id_answer, id_question),
   CONSTRAINT fk_answer
     FOREIGN KEY(id_answer)
-      REFERENCES answer(id),
+      REFERENCES answer(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_question
     FOREIGN KEY(id_question)
       REFERENCES question(id)
+        ON DELETE CASCADE
 );
 
 -- R13
@@ -1482,13 +1486,16 @@ CREATE TABLE comment(
   ),
   CONSTRAINT fk_post
     FOREIGN KEY(id)
-      REFERENCES post(id),
+      REFERENCES post(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_question
     FOREIGN KEY(id_question)
-      REFERENCES question(id),
+      REFERENCES question(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_answer
     FOREIGN KEY(id_answer)
       REFERENCES answer(id)
+        ON DELETE CASCADE
 );
 
 -- R14
@@ -1502,7 +1509,8 @@ CREATE TABLE vote(
   PRIMARY KEY (id_post, id_user),
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
-      REFERENCES post(id),
+      REFERENCES post(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_user
     FOREIGN KEY(id_user)
       REFERENCES "user"(id)
@@ -1518,7 +1526,8 @@ CREATE TABLE edit_proposal(
   accepted boolean NOT NULL DEFAULT false,
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
-      REFERENCES post(id),
+      REFERENCES post(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_user
     FOREIGN KEY(id_user)
       REFERENCES "user"(id),
@@ -1545,6 +1554,7 @@ CREATE TABLE topic_question(
   CONSTRAINT fk_question
     FOREIGN KEY(id_question)
       REFERENCES question(id)
+        ON DELETE CASCADE
 );
 
 -- R18
@@ -1558,7 +1568,8 @@ CREATE TABLE report(
   reviewer INTEGER,
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
-      REFERENCES post(id),
+      REFERENCES post(id)
+        ON DELETE CASCADE,
   CONSTRAINT fk_reporter
     FOREIGN KEY(reporter)
       REFERENCES "user"(id),
@@ -1958,6 +1969,25 @@ $$
 LANGUAGE plpgsql;
 
 
+CREATE OR REPLACE FUNCTION delete_post() RETURNS TRIGGER
+AS $$
+  BEGIN
+    DELETE FROM post WHERE id = OLD.id;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION delete_answer() RETURNS TRIGGER
+AS $$
+  BEGIN
+    DELETE FROM answer WHERE id = OLD.id_answer;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
+
 -- TRIGGERS
 
 -- Update score
@@ -2054,6 +2084,34 @@ CREATE TRIGGER post_comment_generalization_trigger
 BEFORE INSERT OR UPDATE ON comment
 FOR EACH ROW
 EXECUTE PROCEDURE post_generalization();
+
+
+-- DELETE POSTS IF A QUESTION, QUESTION OR COMMENT IS DELETED
+DROP TRIGGER IF EXISTS delete_post_trigger ON comment CASCADE;
+CREATE TRIGGER delete_post_trigger
+AFTER DELETE ON comment
+FOR EACH ROW
+EXECUTE PROCEDURE delete_post();
+
+DROP TRIGGER IF EXISTS delete_post_trigger ON answer CASCADE;
+CREATE TRIGGER delete_post_trigger
+AFTER DELETE ON answer
+FOR EACH ROW
+EXECUTE PROCEDURE delete_post();
+
+DROP TRIGGER IF EXISTS delete_post_trigger ON question CASCADE;
+CREATE TRIGGER delete_post_trigger
+AFTER DELETE ON question
+FOR EACH ROW
+EXECUTE PROCEDURE delete_post();
+
+-- DELETE QUESTION WHEN ANSWER_QUESTION IS DELETED
+DROP TRIGGER IF EXISTS delete_answer_trigger ON answer_question CASCADE;
+CREATE TRIGGER delete_answer_trigger
+AFTER DELETE ON answer_question
+FOR EACH ROW
+EXECUTE PROCEDURE delete_answer();
+
 
 DROP RULE IF EXISTS remove_user ON "user" CASCADE;
 CREATE RULE remove_user
@@ -2357,8 +2415,8 @@ INSERT INTO vote(id_post, id_user, value) VALUES
 
 -- R15
 INSERT INTO edit_proposal(id_post, id_user, id_moderator, body, accepted) VALUES
-  (3, 5, NULL, '<expression 2> if <condition> else <expression 1>', false),
-  (2, 2, 32, 'padoru estás disponivel para dar', false);
+  (3, 5, NULL, '<expression 1> if <condition> else <expression 2>', false),
+  (2, 2, NULL, 'Example Proposal', false);
 
 
 -- R16
@@ -2403,7 +2461,9 @@ Changes made to the first submission:
 - Changed adding answer to subtract bounty from user's reputation
 - Changed all dates to timestamps to track time more accurately
 - Added condition to achievement trigger so that on 100 reputation a user becomes a moderator
-
+- Added on delete cascade to comment table to account for answer deletion
+- Added trigger to delete the post when a comment, answer or question are deleted
+- Added trigger to delete answer when an answer_question is deleted
 ---
 
 GROUP2113, 18/04/2021
