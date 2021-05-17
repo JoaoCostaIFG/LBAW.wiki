@@ -129,8 +129,8 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 0%    |
 | US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 0%    |
 | US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 100%    |
-| US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 0%    |
-| US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 0%    |
+| US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 100%    |
+| US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 100%    |
 | US46          | Close question                 | M04    | **medium** | **Ana Barros**                           | 0%    |
 | US05          | View topics                    | M02    | **medium** | João Martins, **João Costa**             | 0%    |
 | US33          | Edit questions                 | M02    | **medium** | **Ricardo Fontão**                       | 0%    |
