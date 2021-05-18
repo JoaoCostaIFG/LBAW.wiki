@@ -1987,6 +1987,15 @@ AS $$
 $$
 LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION delete_notification() RETURNS TRIGGER
+AS $$
+  BEGIN
+    DELETE FROM notification WHERE id = OLD.id;
+    RETURN NEW;
+  END
+$$
+LANGUAGE plpgsql;
+
 
 -- TRIGGERS
 
@@ -2111,6 +2120,19 @@ CREATE TRIGGER delete_answer_trigger
 AFTER DELETE ON answer_question
 FOR EACH ROW
 EXECUTE PROCEDURE delete_answer();
+
+--DELETE NOTICATION WHEN A CHILD NOTIFICATION IS REMOVED
+DROP TRIGGER IF EXISTS delete_notification_trigger ON notification_achievement CASCADE;
+CREATE TRIGGER delete_notification_trigger
+AFTER DELETE ON notification_achievement
+FOR EACH ROW
+EXECUTE PROCEDURE delete_notification();
+
+DROP TRIGGER IF EXISTS delete_notification_trigger ON notification_post CASCADE;
+CREATE TRIGGER delete_notification_trigger
+AFTER DELETE ON notification_post
+FOR EACH ROW
+EXECUTE PROCEDURE delete_notification();
 
 
 DROP RULE IF EXISTS remove_user ON "user" CASCADE;
@@ -2464,6 +2486,7 @@ Changes made to the first submission:
 - Added on delete cascade to comment table to account for answer deletion
 - Added trigger to delete the post when a comment, answer or question are deleted
 - Added trigger to delete answer when an answer_question is deleted
+- Added trigger to delete notifications when a notification_post or notification_achievement is deleted
 ---
 
 GROUP2113, 18/04/2021
