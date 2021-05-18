@@ -116,23 +116,23 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US218         | Receive achievements           | M01    | **medium** | **Ricardo Fontão**                       | 100%  |
 | US22          | Ask question                   | M02    | **high**   | **João Martins**                         | 100%  |
 | US31          | Close question                 | M02    | **high**   | **João Martins**                         | 100%  |
-| US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 95%   |
+| US210         | See notification               | M01    | **medium** | **Ricardo Fontão**                       | 100%   |
 | US23          | Post answer                    | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
-| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 95%   |
-| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 95%   |
+| US03          | Question search                | M02    | **high**   | Ana Barros, **João Martins**, João Costa | 100%   |
+| US010         | User search                    | M03    | **high**   | **Ana Barros**, João Martins             | 100%   |
 | US213         | Receive reputation             | M01    | **medium** | **João Costa**                           | 100%  |
-| US22          | Tag questions                  | M02    | **high**   | **João Costa**                           | 100%    |
-| US011         | Topic search                   | M02    | **high**   | João Martins, **João Costa**             | 100%   |
-| US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 100%    |
-| US219         | Edit profile picture           | M01    | **medium** | Ana Barros, **João Costa**               | 95%    |
-| US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 100%    |
-| US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 100%    |
-| US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 100%    |
-| US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 100%    |
-| US46          | Close question                 | M04    | **medium** | **Ana Barros**                           | 100%    |
-| US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 0%    |
+| US22          | Tag questions                  | M02    | **high**   | **João Costa**                           | 100%  |
+| US011         | Topic search                   | M02    | **high**   | João Martins, **João Costa**             | 100%  |
+| US21          | Edit profile                   | M01    | **high**   | **Ana Barros**, João Costa               | 100%  |
+| US219         | Edit profile picture           | M01    | **medium** | Ana Barros, **João Costa**               | 100%   |
+| US28          | Vote a comment                 | M02    | **medium** | **João Martins**                         | 100%  |
+| US52          | Ban User                       | M04    | **high**   | **João Martins**                         | 100%  |
+| US45          | Accept/Reject edit             | M04    | **medium** | **Ana Barros**                           | 100%  |
+| US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 100%  |
+| US46          | Close question                 | M04    | **medium** | **Ana Barros**                           | 100%  |
+| US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 100%    |
 | US05          | View topics                    | M02    | **medium** | João Martins, **João Costa**             | 0%    |
-| US33          | Edit questions                 | M02    | **medium** | **Ricardo Fontão**                       | 0%    |
+| US33          | Edit questions                 | M02    | **medium** | **Ricardo Fontão**                       | 100%    |
 | US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 0%    |
 | US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 0%    |
 | US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 0%    |
