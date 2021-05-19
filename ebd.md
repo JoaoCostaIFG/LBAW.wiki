@@ -1310,6 +1310,7 @@ DROP TABLE IF EXISTS report CASCADE;
 DROP TABLE IF EXISTS notification CASCADE;
 DROP TABLE IF EXISTS notification_achievement CASCADE;
 DROP TABLE IF EXISTS notification_post CASCADE;
+DROP TABLE IF EXISTS password_resets CASCADE;
 
 
 -- DOMAINS
@@ -1329,7 +1330,8 @@ CREATE TABLE "user"(
   about TEXT,
   picture TEXT,
   reputation INTEGER NOT NULL DEFAULT 0,
-  isdeleted boolean NOT NULL DEFAULT false
+  isdeleted boolean NOT NULL DEFAULT false,
+  remember_token TEXT
 );
 
 -- R02
@@ -1564,7 +1566,7 @@ CREATE TABLE report(
   "date" Today NOT NULL CHECK ("date" <= CURRENT_TIMESTAMP), -- reports can't be made in the future
   reason TEXT,
   PRIMARY KEY(id_post, reporter),
-  "state" report_state,
+  "state" report_state DEFAULT 'pending',
   reviewer INTEGER,
   CONSTRAINT fk_post
     FOREIGN KEY(id_post)
@@ -1616,6 +1618,13 @@ CREATE TABLE notification_post(
     FOREIGN KEY(id_post)
       REFERENCES post(id)
       ON DELETE CASCADE
+);
+
+-- PASSWORD RESET TABLE REQUIRED BY LARAVEL
+CREATE TABLE password_resets(
+  email TEXT PRIMARY KEY,
+  token TEXT NOT NULL,
+  created_at TIMESTAMP
 );
 
 
@@ -2148,7 +2157,8 @@ DO INSTEAD(
       email = 'deleteduser' || Old.id || '@segmentationfault.com',
       about = NULL,
       picture = NULL,
-      reputation = 0
+      reputation = 0,
+      isdeleted = true
     WHERE id = Old.id;
     DELETE FROM "achieved" WHERE id_user = Old.id;
     DELETE FROM "notification" WHERE id = Old.id;
@@ -2358,7 +2368,7 @@ insert into "user" (name, username, password, email, about, picture) values
   ('Glynn Baytrop', 'gbaytrops', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'gbaytropj,s@ed.gov', 'Sales Representative', 'default.jpg'),
   ('Zilvia Marvell', 'zmarvellt', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'zmarvellt@cbslocal.com', 'Senior Quality Engineer', 'default.jpg'),
   ('1', '1', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', '1', '1', 'default.jpg'),
-  ('admin', 'admin', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'admin', 'admin', 'default.jpg');
+  ('admin', 'admin', '$2y$10$VTbK/xpteDPvaoxGuuyN8ulxU26mz/xJEwlE.Wx724.xGwou4tjzO', 'up201806317@edu.fe.up.pt', 'admin', 'default.jpg');
 
 -- R02
 insert into moderator (id) values (1), (2), (3), (32);
@@ -2466,8 +2476,6 @@ INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES
   (7, 5, '2021-01-09', 'He called me not cool', 'pending', 2),
   (10, 10, '2020-09-20', 'He was bad', 'approved', 2),
   (15, 15, '2020-11-12', 'He is sheldon cooper', 'rejected', 2);
-```
-
 ---
 
 ## Revision history
@@ -2487,6 +2495,7 @@ Changes made to the first submission:
 - Added trigger to delete the post when a comment, answer or question are deleted
 - Added trigger to delete answer when an answer_question is deleted
 - Added trigger to delete notifications when a notification_post or notification_achievement is deleted
+- Added password_reset table for laravel reset password function and remember_token field to user table
 ---
 
 GROUP2113, 18/04/2021
