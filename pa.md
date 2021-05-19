@@ -28,13 +28,13 @@ URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
 Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 | Username | Password |
-|----------|----------|
+| -------- | -------- |
 | admin    | 123456   |
 
 #### 2.2. User Credentials
 
 | Type          | Username      | Password |
-|---------------|---------------|----------|
+| ------------- | ------------- | -------- |
 | basic account | bshakespeare3 | 123456   |
 | moderator     | kobruen1      | 123456   |
 | owner         | tjerrom0      | 123456   |
@@ -50,16 +50,19 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
+> Provide the results of accessibility and usability tests using the following
+> checklists. Include the results as PDF files in the group's repository. Add
+> individual links to those files here.
 >
 > Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/  
-
+> Usability: https://ux.sapo.pt/checklists/usabilidade/
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->   
+> Provide the results of the validation of the HTML and CSS code using the
+> following tools. Include the results as PDF files in the group's repository.
+> Add individual links to those files here.
+>
 > HTML: https://validator.w3.org/nu/  
 > CSS: https://jigsaw.w3.org/css-validator/
 
@@ -83,7 +86,7 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 > according to the order identified below.
 
 | Id  | Name                                  |
-|-----|---------------------------------------|
+| --- | ------------------------------------- |
 | M01 | Authentication and individual profile |
 | M02 | Posts                                 |
 | M03 | Other user's profiles                 |
@@ -94,7 +97,7 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 > when a user story is completed and another one started.
 
 | US Identifier | Name                           | Module | Priority   | Team Members                             | State |
-|---------------|--------------------------------|--------|------------|------------------------------------------|-------|
+| ------------- | ------------------------------ | ------ | ---------- | ---------------------------------------- | ----- |
 | US01          | View questions                 | M02    | **high**   | **Ricardo Fontão**                       | 100%  |
 | US02          | View other profiles            | M03    | **high**   | **Ana Barros**, Ricardo Fontão           | 100%  |
 | US08          | View own profile               | M01    | **high**   | **Ana Barros**, Ricardo Fontão           | 100%  |
@@ -131,14 +134,14 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US54          | Accept/decline topic proposals | M04    | **medium** | **Ana Barros**                           | 100%  |
 | US46          | Close question                 | M04    | **medium** | **Ana Barros**                           | 100%  |
 | US214         | Add bounty                     | M02    | **medium** | **João Martins**                         | 100%  |
-| US05          | View topics                    | M02    | **medium** | João Martins, **João Costa**             | 0%    |
+| US05          | View topics                    | M02    | **medium** | João Martins, **João Costa**             | 100%  |
 | US33          | Edit questions                 | M02    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US42          | Edit questions                 | M04    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
 | US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 0%    |
 | US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 0%    |
 | US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 0%    |
 | US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
-| US42          | Edit questions                 | M04    | **medium** | **Ricardo Fontão**                       | 0%    |
-| US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
 | US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
 
 ---
@@ -149,20 +152,22 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
+> Brief presentation of the product and its main features (2 paragraphs max).
 >
-> URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt  
+> URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
 >
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+> Slides used during the presentation should be added, as a PDF file, to the
+> group's repository and linked to here.
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbaw21gg.mp4 file  
+> Screenshot of the video plus the link to the lbaw21gg.mp4 file
 
-> - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.   
+> - Upload the lbaw21gg.mp4 file to the video uploads'
+>   [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder").
+>   You need to use a Google U.Porto account to upload the video.
 > - The video must not exceed 2 minutes.
 > - Include a link to the video on the Google Drive folder.
-
 
 ---
 
@@ -178,3 +183,4 @@ GROUP2113, 30/05/2021
 - João de Jesus Costa, up201806560@fe.up.pt (Editor)
 - João Lucas Silva Martins, up201806436@fe.up.pt
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
+
