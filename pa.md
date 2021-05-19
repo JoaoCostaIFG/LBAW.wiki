@@ -138,7 +138,7 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 0%    |
 | US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
 | US42          | Edit questions                 | M04    | **medium** | **Ricardo Fontão**                       | 0%    |
-| US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 0%    |
+| US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
 | US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
 
 ---
