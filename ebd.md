@@ -2317,7 +2317,6 @@ CREATE OR REPLACE PROCEDURE ban_user
 (
   idUser INT,
   idAdmin INT,
-  date TEXT,
   reason TEXT
 )
 LANGUAGE plpgsql
@@ -2326,7 +2325,7 @@ $$
 DECLARE
 BEGIN
   DELETE FROM "user" WHERE id=idUser;
-  INSERT INTO ban(id_user, id_admin, "date", reason) VALUES(idUser, idAdmin, date, reason);
+  INSERT INTO ban(id_user, id_admin, reason) VALUES(idUser, idAdmin, reason);
 END
 $$;
 
@@ -2496,6 +2495,7 @@ Changes made to the first submission:
 - Added trigger to delete answer when an answer_question is deleted
 - Added trigger to delete notifications when a notification_post or notification_achievement is deleted
 - Added password_reset table for laravel reset password function and remember_token field to user table
+- Removed date from ban_user procedure
 ---
 
 GROUP2113, 18/04/2021
