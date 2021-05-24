@@ -43,7 +43,9 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.
+Throughout the website, we added help popovers that, on click, help the users regarding features and information displayed on the current page. 
+
+![Help Popover](./static/help.png)
 
 ### 4. Input Validation
 
