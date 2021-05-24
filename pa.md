@@ -74,21 +74,48 @@ of rules and restrictions.
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the
-> following tools. Include the results as PDF files in the group's repository.
-> Add individual links to those files here.
->
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/
+#### HTML
+
+The HTML was validated [here](https://validator.w3.org). The following reports
+were produced:
+
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/search_page_html_report.pdf)
+  for the [search page](http://lbaw2113.lbaw-prod.fe.up.pt/search)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/question_html_report.pdf)
+  for the
+  [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/Does-Python-have-a-ternary-conditional-operator)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/profile_html_report.pdf)
+  for the [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/profile/tjerrom0)
+
+On the search page, there was an error reported. We believe this error is a
+mistake, because we followed the example
+[here](https://www.w3.org/TR/xhtml-role/). In this page, there were also two
+warnings. These warnings are part of [Bootstrap's](https://getbootstrap.com/)
+internal code, so we can't do anything about it.
+
+#### CSS
+
+The CSS was validated [here](https://jigsaw.w3.org/css-validator/). The report
+for the `style.css` file can be found
+[here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/css_validator.pdf).
+
+The errors reported are caused by the inability of the validator to use CSS's
+`calc`, and not knowing about the Firefox specific `scrollbar-width` property.  
+The warnings reported are, once again, caused by a lack of feature support by
+the validator. It warns against the use of properties defined for compatibility
+reasons and CSS variables.
 
 ### 7. Revisions to the Project
 
-- Divided US02-View profile into two user stories: US02-View other's profiles and US08-View own profile
+- Divided US02-View profile into two user stories: US02-View other's profiles
+  and US08-View own profile
 - Added US219-Edit profile picture
 - Added US13-Password recovery
 - Added US14-View news
-- Divided US07-View leaderboard into two user stories: US07-View users leaderboard and US09-View questions leaderboard
-- Divided US03-Search into two three stories: US03-Question search, US010-User search and US011-Topic search
+- Divided US07-View leaderboard into two user stories: US07-View users
+  leaderboard and US09-View questions leaderboard
+- Divided US03-Search into two three stories: US03-Question search, US010-User
+  search and US011-Topic search
 - Restored 'NOT NULL' constraints to username and email of each user.
 - Added 'isdeleted' boolean to users to signify deletion.
 - Updated 'remove_user' rule.
@@ -97,21 +124,28 @@ of rules and restrictions.
 - Added accepting answer trigger (updates reputation based on bounty)
 - Changed adding answer to subtract bounty from user's reputation
 - Changed all dates to timestamps to track time more accurately
-- Added condition to achievement trigger so that on 100 reputation a user becomes a moderator
+- Added condition to achievement trigger so that on 100 reputation a user
+  becomes a moderator
 - Added on delete cascade to comment table to account for answer deletion
-- Added trigger to delete the post when a comment, answer or question are deleted
+- Added trigger to delete the post when a comment, answer or question are
+  deleted
 - Added trigger to delete answer when an answer_question is deleted
-- Added trigger to delete notifications when a notification_post or notification_achievement is deleted
-- Added password_reset table for laravel reset password function and remember_token field to user table
+- Added trigger to delete notifications when a notification_post or
+  notification_achievement is deleted
+- Added password_reset table for laravel reset password function and
+  remember_token field to user table
 - Removed date from ban_user procedure
 
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the
-> example where it's used in the product.
+- [Remarkable](https://github.com/jonschlinkert/remarkable) - used to render
+  markdown in questions and answers. Example
+  [here](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/Does-Python-have-a-ternary-conditional-operator).
+- [StackEdit](https://benweet.github.io/stackedit.js) - editor used to insert
+  questions in the website. Example
+  [here](http://lbaw2113.lbaw-prod.fe.up.pt/ask).
 
 #### 8.2 User Stories
 
