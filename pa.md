@@ -14,14 +14,16 @@ knowledge exchange accumulates into a knowledge database available to every one.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's
-> git repository.  
-> Full Docker command to test the group's Docker Hub image using the DBM
-> database.
+The project is available as a docker image. To pull and run it, use the following
+command:
+
+```sh
+docker run -it -p 8000:80 -e DB_DATABASE="postgres" -e DB_USERNAME="postgres" -e DB_PASSWORD="pg!lol!2021" lbaw2113/lbaw2113
+```
 
 ### 2. Usage
 
-URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
+[URL to the product](http://lbaw2113.lbaw-prod.fe.up.pt)
 
 #### 2.1. Administration Credentials
 
