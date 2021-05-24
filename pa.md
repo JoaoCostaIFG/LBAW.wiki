@@ -12,6 +12,13 @@ promotes sharing knowledge. Users of our web site are able to ask questions from
 a variety of themes and have the rest of the community answer them. This
 knowledge exchange accumulates into a knowledge database available to every one.
 
+The site will have a multi-criteria search tool, where users or guests (no account
+needed) can find questions filtered by topics. Users will also be able
+to answer, vote for answers/questions, earn or set bounties for a question and
+create new topics through a moderated process. User participation and good
+conduct will be rewarded through an “achievement“ system ranking the most active
+and helpful users on top of the leaderboards.
+
 ### 1. Installation
 
 The project is available as a docker image. To pull and run it, use the
