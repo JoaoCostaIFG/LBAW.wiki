@@ -45,12 +45,23 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 Throughout the website, we added help popovers that, on click, help the users regarding features and information displayed on the current page. 
 
+Example of help popover on "Add Question" page:
 ![Help Popover](./static/help.png)
 
 ### 4. Input Validation
 
+Laravel provides several different approaches to validate our application's incoming data. From Laravel, we used both the validate method available on incoming HTTP requests and the validation rules that provide the ability to validate if values are unique in a given database table. To improve the qua
+
+HTML form validation is a process of examining the HTML form page’s contents to avoid errored-out data being sent to the server. This process is a significant step in developing HTML-based web applications, as it can easily improve the quality of the web page or the web application. There are two ways to perform the HTML form Validation, and they are by Using HTML5 built-in functionality and by Using JavaScript. 
+
+For HTML form validation, we used HTML5 built-in functionality by adding validation attributes to form elements to specify various kinds
+of rules and restrictions.
+
+
 > Describe how input data was validated, and provide examples to scenarios using
 > HTML validation and server-side validation.
+
+
 
 ### 5. Check Accessibility and Usability
 
