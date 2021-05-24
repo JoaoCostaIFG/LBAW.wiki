@@ -2475,7 +2475,7 @@ INSERT INTO report (id_post, reporter, "date", reason, state, reviewer) VALUES
   (7, 5, '2021-01-09', 'He called me not cool', 'pending', 2),
   (10, 10, '2020-09-20', 'He was bad', 'approved', 2),
   (15, 15, '2020-11-12', 'He is sheldon cooper', 'rejected', 2);
----
+```
 
 ## Revision history
 

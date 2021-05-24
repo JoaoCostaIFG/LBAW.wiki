@@ -14,8 +14,8 @@ knowledge exchange accumulates into a knowledge database available to every one.
 
 ### 1. Installation
 
-The project is available as a docker image. To pull and run it, use the following
-command:
+The project is available as a docker image. To pull and run it, use the
+following command:
 
 ```sh
 docker run -it -p 8000:80 -e DB_DATABASE="postgres" -e DB_USERNAME="postgres" -e DB_PASSWORD="pg!lol!2021" lbaw2113/lbaw2113
@@ -70,8 +70,27 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements
-> specification stage.
+- Divided US02-View profile into two user stories: US02-View other's profiles and US08-View own profile
+- Added US219-Edit profile picture
+- Added US13-Password recovery
+- Added US14-View news
+- Divided US07-View leaderboard into two user stories: US07-View users leaderboard and US09-View questions leaderboard
+- Divided US03-Search into two three stories: US03-Question search, US010-User search and US011-Topic search
+- Restored 'NOT NULL' constraints to username and email of each user.
+- Added 'isdeleted' boolean to users to signify deletion.
+- Updated 'remove_user' rule.
+- Fixed bug on reputation based on the user's posts' scores.
+- Achievements are now considered when calculating a user's reputation.
+- Added accepting answer trigger (updates reputation based on bounty)
+- Changed adding answer to subtract bounty from user's reputation
+- Changed all dates to timestamps to track time more accurately
+- Added condition to achievement trigger so that on 100 reputation a user becomes a moderator
+- Added on delete cascade to comment table to account for answer deletion
+- Added trigger to delete the post when a comment, answer or question are deleted
+- Added trigger to delete answer when an answer_question is deleted
+- Added trigger to delete notifications when a notification_post or notification_achievement is deleted
+- Added password_reset table for laravel reset password function and remember_token field to user table
+- Removed date from ban_user procedure
 
 ### 8. Implementation Details
 
@@ -83,20 +102,12 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories,
-> sorted by order of implementation. Implementation should be sequential
-> according to the order identified below.
-
 | Id  | Name                                  |
 | --- | ------------------------------------- |
 | M01 | Authentication and individual profile |
 | M02 | Posts                                 |
 | M03 | Other user's profiles                 |
 | M04 | Administration and static pages       |
-
-> If there are new user stories, also include them in this table. The owner of
-> the user story should have the name in **bold**. This table should be updated
-> when a user story is completed and another one started.
 
 | US Identifier | Name                           | Module | Priority   | Team Members                             | State |
 | ------------- | ------------------------------ | ------ | ---------- | ---------------------------------------- | ----- |
@@ -140,8 +151,8 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 | US33          | Edit questions                 | M02    | **medium** | **Ricardo Fontão**                       | 100%  |
 | US42          | Edit questions                 | M04    | **medium** | **Ricardo Fontão**                       | 100%  |
 | US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
-| US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 100%    |
-| US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 100%    |
+| US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 100%  |
+| US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 100%  |
 | US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 0%    |
 | US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
 | US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
@@ -185,4 +196,3 @@ GROUP2113, 30/05/2021
 - João de Jesus Costa, up201806560@fe.up.pt (Editor)
 - João Lucas Silva Martins, up201806436@fe.up.pt
 - Ricardo Jorge Cruz Fontão, up201806317@fe.up.pt
-
