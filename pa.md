@@ -5,6 +5,8 @@ questions.
 
 ## A9: Product
 
+This artifact describes the final product implementation of our project.
+
 Many times, asking a question is the fastest path to get help with a problem,
 and teaching is known to be an outstanding way to learn more about a topic. Our
 product aggregates these qualities into a web service that grows over time and
