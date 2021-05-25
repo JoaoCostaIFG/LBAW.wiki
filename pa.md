@@ -60,7 +60,7 @@ Example of help popover:
 
 ### 4. Input Validation
 
-Laravel provides several different approaches to validate our application's incoming data. From Laravel, we used both the validate method available on incoming HTTP requests and the validation rules that provide the ability to validate if values are unique in a given database table. To improve the qua
+Laravel provides several different approaches to validate our application's incoming data. From Laravel, we used both the validate method available on incoming HTTP requests and the validation rules that provide the ability to validate if values are unique in a given database table.
 
 HTML form validation is a process of examining the HTML form page’s contents to avoid errored-out data being sent to the server. This process is a significant step in developing HTML-based web applications, as it can easily improve the quality of the web page or the web application. There are two ways to perform the HTML form Validation, and they are by Using HTML5 built-in functionality and by Using JavaScript. 
 
