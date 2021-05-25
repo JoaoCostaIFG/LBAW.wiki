@@ -32,7 +32,7 @@ docker run -it -p 8000:80 -e DB_DATABASE="postgres" -e DB_USERNAME="postgres" -e
 
 ### 2. Usage
 
-[URL to the product](http://lbaw2113.lbaw-prod.fe.up.pt)
+[URL to the product](http://lbaw2113.lbaw-prod.fe.up.pt)  
 [URL to the source code](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113)
 
 #### 2.1. Administration Credentials
