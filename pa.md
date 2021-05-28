@@ -74,13 +74,15 @@ of rules and restrictions.
 
 Examples of input validation:
 
+The input requires a valid email.
+
 ![Email validation](./static/validation_example.png)
 
-On the picture above, the input requires a valid email.
 
-![Bounty validation](./static/validation_example2.png)
+When registering an account, the password must pass the restrictions.
 
-When registering an account, the password must be at least 6 characters long.
+![Password validation](./static/validation_example2.png)
+
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests using the following
