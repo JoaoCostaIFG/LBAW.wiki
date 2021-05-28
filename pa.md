@@ -53,11 +53,15 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 ### 3. Application Help
 
-Throughout the website, we added help popovers that, on click, help the users regarding features and information displayed on the current page. 
+Throughout the website, we added help popovers and tooltips that help the users regarding features and information displayed on the current page. 
 
 Example of help popover:
 
 ![Help Popover](./static/help.png)
+
+Example of a tooltip:
+
+![Tooltip](./static/tooltip.png)
 
 ### 4. Input Validation
 
@@ -76,7 +80,7 @@ On the picture above, the input requires a valid email.
 
 ![Bounty validation](./static/validation_example2.png)
 
-When submitting a question, the bounty is limited by the owner's reputation.
+When registering an account, the password must be at least 6 characters long.
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests using the following
@@ -214,9 +218,9 @@ reasons and CSS variables.
 | US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
 | US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 100%  |
 | US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 100%  |
-| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 0%    |
+| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 100%    |
 | US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
-| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
+| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 100%    |
 
 ---
 
