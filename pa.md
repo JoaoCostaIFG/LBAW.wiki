@@ -220,9 +220,9 @@ reasons and CSS variables.
 | US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
 | US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 100%  |
 | US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 100%  |
-| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 100%    |
-| US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
-| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 100%    |
+| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 100%  |
+| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 100%  |
 
 ---
 
