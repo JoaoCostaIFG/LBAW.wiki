@@ -94,12 +94,11 @@ When registering an account, the password must pass the restrictions.
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following
-> checklists. Include the results as PDF files in the group's repository. Add
-> individual links to those files here.
->
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/
+The following two files show the results of the checklists for the accessibility
+and usability tests.
+
+- [Accessibility](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/accessibility_report.pdf)
+- [Usability](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/usability_report.pdf)
 
 ### 6. HTML & CSS Validation
 
@@ -137,34 +136,34 @@ reasons and CSS variables.
 ### 7. Revisions to the Project
 
 - Divided US02-View profile into two user stories: US02-View other's profiles
-  and US08-View own profile
-- Added US219-Edit profile picture
-- Added US13-Password recovery
-- Added US14-View news
+  and US08-View own profile;
+- Added US219-Edit profile picture;
+- Added US13-Password recovery;
+- Added US14-View news;
 - Divided US07-View leaderboard into two user stories: US07-View users
-  leaderboard and US09-View questions leaderboard
+  leaderboard and US09-View questions leaderboard;
 - Divided US03-Search into two three stories: US03-Question search, US010-User
-  search and US011-Topic search
-- Updated US priority from low to medium: US214, US217, US218
-- Restored 'NOT NULL' constraints to username and email of each user.
-- Added 'isdeleted' boolean to users to signify deletion.
-- Updated 'remove_user' rule.
-- Fixed bug on reputation based on the user's posts' scores.
-- Achievements are now considered when calculating a user's reputation.
-- Added accepting answer trigger (updates reputation based on bounty)
-- Changed adding answer to subtract bounty from user's reputation
-- Changed all dates to timestamps to track time more accurately
+  search and US011-Topic search;
+- Updated US priority from low to medium: US214, US217, US218;
+- Restored 'NOT NULL' constraints to username and email of each user;
+- Added 'isdeleted' boolean to users to signify deletion;
+- Updated 'remove_user' rule;
+- Fixed bug on reputation based on the user's posts' scores;
+- Achievements are now considered when calculating a user's reputation;
+- Added accepting answer trigger (updates reputation based on bounty);
+- Changed adding answer to subtract bounty from user's reputation;
+- Changed all dates to timestamps to track time more accurately;
 - Added condition to achievement trigger so that on 100 reputation a user
-  becomes a moderator
-- Added on delete cascade to comment table to account for answer deletion
+  becomes a moderator;
+- Added on delete cascade to comment table to account for answer deletion;
 - Added trigger to delete the post when a comment, answer or question are
-  deleted
-- Added trigger to delete answer when an answer_question is deleted
+  deleted;
+- Added trigger to delete answer when an answer_question is deleted;
 - Added trigger to delete notifications when a notification_post or
-  notification_achievement is deleted
+  notification_achievement is deleted;
 - Added password_reset table for laravel reset password function and
-  remember_token field to user table
-- Removed date from ban_user procedure
+  remember_token field to user table;
+- Removed date from ban_user procedure.
 
 ### 8. Implementation Details
 
@@ -247,16 +246,17 @@ and a demonstration video.
 Our product is a web app that allows users to ask and answer others' questions
 with support for rich text editing. The app focuses on questions about computer
 science and engineering, and provides its users with the tools needed to share
-and acquire new knowledge. It is also very important for us that all this
-information is available freely to anyone that needs it, so in order to read the
-contents of our website, an account isn't needed.
+and acquire new knowledge. It is also important for us that all this information
+is available freely to anyone that needs it, so in order to read the contents of
+our website, an account isn't needed.
 
-We strive for an open platform of knowledge and collaboration. Our users are
-incentivized to share what they know by an achievement and reputation system.
-Users can spend their acquired reputation to place bounties on the questions
-that they want answered the fastest. The user that has the accepted answer on a
-bountied question, receives the bounty as bonus reputation. The users that have
-the highest reputations are presented in the leaderboard.
+We strive for an open platform of knowledge and collaboration. Searching for the
+information you need is easy and quick. Our users are incentivized to share what
+they know by an achievement and reputation system. Users can spend their
+acquired reputation to place bounties on the questions that they want answered
+the fastest. The user that has the accepted answer on a bountied question,
+receives the bounty as bonus reputation. The users that have the highest
+reputations are presented in the leaderboard.
 
 URL to the product: [lbaw2113](http://lbaw2113.lbaw-prod.fe.up.pt/)
 
