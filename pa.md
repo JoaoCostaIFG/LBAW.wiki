@@ -32,7 +32,8 @@ docker run -it -p 8000:80 -e DB_DATABASE="postgres" -e DB_USERNAME="postgres" -e
 
 ### 2. Usage
 
-[URL to the product](http://lbaw2113.lbaw-prod.fe.up.pt)
+[URL to the product](http://lbaw2113.lbaw-prod.fe.up.pt)  
+[URL to the source code](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113)
 
 #### 2.1. Administration Credentials
 
@@ -59,12 +60,16 @@ Example of help popover:
 
 ![Help Popover](./static/help.png)
 
+Example of a tooltip:
+
+![Tooltip](./static/tooltip.png)
+
 ### 4. Input Validation
 
 Laravel provides several different approaches to validate our application's
 incoming data. From Laravel, we used both the validate method available on
 incoming HTTP requests and the validation rules that provide the ability to
-validate if values are unique in a given database table. To improve the qua
+validate if values are unique in a given database table.
 
 HTML form validation is a process of examining the HTML form page’s contents to
 avoid errored-out data being sent to the server. This process is a significant
@@ -79,13 +84,13 @@ restrictions.
 
 Examples of input validation:
 
+The input requires a valid email.
+
 ![Email validation](./static/validation_example.png)
 
-On the picture above, the input requires a valid email.
+When registering an account, the password must pass the restrictions.
 
-![Bounty validation](./static/validation_example2.png)
-
-When submitting a question, the bounty is limited by the owner's reputation.
+![Password validation](./static/validation_example2.png)
 
 ### 5. Check Accessibility and Usability
 
@@ -224,23 +229,36 @@ reasons and CSS variables.
 | US44          | Edit question tags             | M04    | **medium** | **João Martins**                         | 100%  |
 | US211         | Submit topic proposal          | M02    | **medium** | **João Costa**                           | 100%  |
 | US34          | Edit tags                      | M02    | **medium** | **João Costa**                           | 100%  |
-| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 0%    |
-| US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 0%    |
-| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 0%    |
+| US13          | Password recovery              | M01    | **medium** | **Ricardo Fontão**                       | 100%  |
+| US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 100%  |
+| US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 100%  |
 
 ---
 
 ## A10: Presentation
 
 This artefact holds the information about and materials used on the final
-presentation of the product.
+presentation of the product. These materials include the presentation's slides
+and a demonstration video.
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).
->
-> URL to the product: http://lbaw2113.lbaw-prod.fe.up.pt
->
+Our product is a web app that allows users to ask and answer others' questions
+with support for rich text editing. The app focuses on questions about computer
+science and engineering, and provides its users with the tools needed to share
+and acquire new knowledge. It is also very important for us that all this
+information is available freely to anyone that needs it, so in order to read the
+contents of our website, an account isn't needed.
+
+We strive for an open platform of knowledge and collaboration. Our users are
+incentivized to share what they know by an achievement and reputation system.
+Users can spend their acquired reputation to place bounties on the questions
+that they want answered the fastest. The user that has the accepted answer on a
+bountied question, receives the bounty as bonus reputation. The users that have
+the highest reputations are presented in the leaderboard.
+
+URL to the product: [lbaw2113](http://lbaw2113.lbaw-prod.fe.up.pt/)
+
 > Slides used during the presentation should be added, as a PDF file, to the
 > group's repository and linked to here.
 
