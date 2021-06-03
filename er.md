@@ -118,7 +118,7 @@ actor alongside its priority for the end product.
 | Identifier | Name           | Priority   | Description                                                                                               |
 |------------|----------------|------------|-----------------------------------------------------------------------------------------------------------|
 | US31       | Close question | **high**   | As an author, I want to be able to mark an answer to my question as accepted, closing the question thread |
-| US22       | Tag questions  | **high**   | As an author, I want to be able to tag my questions with topics                                           |
+| US32       | Tag questions  | **high**   | As an author, I want to be able to tag my questions with topics                                           |
 | US33       | Edit questions | **medium** | As an author, I want to be able to edit my questions                                                      |
 | US34       | Edit tags      | **medium** | As an author, I want to be able to edit my question's tags                                                |
 
