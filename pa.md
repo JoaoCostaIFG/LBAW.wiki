@@ -108,12 +108,12 @@ When registering an account, the password must pass the restrictions.
 The HTML was validated [here](https://validator.w3.org). The following reports
 were produced:
 
-- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/search_page_html_report.pdf)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/search_page_html_report.pdf)
   for the [search page](http://lbaw2113.lbaw-prod.fe.up.pt/search)
-- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/question_html_report.pdf)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/question_html_report.pdf)
   for the
   [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/Does-Python-have-a-ternary-conditional-operator)
-- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/profile_html_report.pdf)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/profile_html_report.pdf)
   for the [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/profile/tjerrom0)
 
 On the search page, there was an error reported. We believe this error is a
@@ -126,7 +126,7 @@ internal code, so we can't do anything about it.
 
 The CSS was validated [here](https://jigsaw.w3.org/css-validator/). The report
 for the `style.css` file can be found
-[here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/css_validator.pdf).
+[here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/css_validator.pdf).
 
 The errors reported are caused by the inability of the validator to use CSS's
 `calc`, and not knowing about the Firefox specific `scrollbar-width` property.  
