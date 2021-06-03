@@ -145,6 +145,7 @@ reasons and CSS variables.
   leaderboard and US09-View questions leaderboard
 - Divided US03-Search into two three stories: US03-Question search, US010-User
   search and US011-Topic search
+- Updated US priority from low to medium: US214, US217, US218
 - Restored 'NOT NULL' constraints to username and email of each user.
 - Added 'isdeleted' boolean to users to signify deletion.
 - Updated 'remove_user' rule.

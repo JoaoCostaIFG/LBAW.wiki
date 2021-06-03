@@ -106,11 +106,11 @@ actor alongside its priority for the end product.
 | US211      | Submit topic proposal | **medium** | As an authenticated user, I want to be able to submit a topic proposal so that a missing topic can be created                                   |
 | US212      | Delete account        | **medium** | As an authenticated user, I want to be able to delete my account                                                                                |
 | US213      | Receive reputation    | **medium** | As an authenticated user, I want to be able to receive 'reputation' points for participating in question threads and getting my content upvoted |
-| US214      | Add bounty            | **low**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
+| US214      | Add bounty            | **medium**    | As an authenticated user, I want to be able to add a bounty to **any** question using my reputation                                             |
 | US215      | Propose answer edit   | **low**    | As an authenticated user, I want to be able to propose an edit to another user's answer                                                         |
 | US216      | Propose comment edit  | **low**    | As an authenticated user, I want to be able to propose an edit to another user's comment                                                        |
-| US217      | Report user           | **low**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
-| US218      | Receive achievements  | **low**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
+| US217      | Report user           | **medium**    | As an authenticated user, I want to be able to report a misbehaving user                                                                        |
+| US218      | Receive achievements  | **medium**    | As an authenticated user, I want to be able to receive achievements when I reach meaningful milestones                                          |
 | US219      | Edit profile picture  | **medium** | As an authenticated user, I want to be able to edit my profile picture when I feel like it                                                      |
 
 #### Author
@@ -466,6 +466,8 @@ Changes made to the first submission:
 - Divided US07-View leaderboard into two user stories: US07-View users leaderboard and US09-View questions leaderboard
 
 - Divided US03-Search into two three stories: US03-Question search, US010-User search and US011-Topic search
+
+- Updated US priority from low to medium: US214, US217, US218
 ---
 
 GROUP2113, 14/03/2021
