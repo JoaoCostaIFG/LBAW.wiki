@@ -5,7 +5,7 @@ questions.
 
 ## A9: Product
 
-This artifact describes the final product implementation of our project.
+This artefact describes the final product implementation of our project.
 
 Many times, asking a question is the fastest path to get help with a problem,
 and teaching is known to be an outstanding way to learn more about a topic. Our
@@ -14,8 +14,8 @@ promotes sharing knowledge. Users of our web site are able to ask questions from
 a variety of themes and have the rest of the community answer them. This
 knowledge exchange accumulates into a knowledge database available to every one.
 
-The site will have a multi-criteria search tool, where users or guests (no account
-needed) can find questions filtered by topics. Users will also be able
+The site will have a multi-criteria search tool, where users or guests (no
+account needed) can find questions filtered by topics. Users will also be able
 to answer, vote for answers/questions, earn or set bounties for a question and
 create new topics through a moderated process. User participation and good
 conduct will be rewarded through an “achievement“ system ranking the most active
@@ -52,7 +52,8 @@ Administration URL: http://lbaw2113.lbaw-prod.fe.up.pt/administration
 
 ### 3. Application Help
 
-Throughout the website, we added help popovers that, on click, help the users regarding features and information displayed on the current page. 
+Throughout the website, we added help popovers that, on click, help the users
+regarding features and information displayed on the current page.
 
 Example of help popover:
 
@@ -60,12 +61,21 @@ Example of help popover:
 
 ### 4. Input Validation
 
-Laravel provides several different approaches to validate our application's incoming data. From Laravel, we used both the validate method available on incoming HTTP requests and the validation rules that provide the ability to validate if values are unique in a given database table. To improve the qua
+Laravel provides several different approaches to validate our application's
+incoming data. From Laravel, we used both the validate method available on
+incoming HTTP requests and the validation rules that provide the ability to
+validate if values are unique in a given database table. To improve the qua
 
-HTML form validation is a process of examining the HTML form page’s contents to avoid errored-out data being sent to the server. This process is a significant step in developing HTML-based web applications, as it can easily improve the quality of the web page or the web application. There are two ways to perform the HTML form Validation, and they are by Using HTML5 built-in functionality and by Using JavaScript. 
+HTML form validation is a process of examining the HTML form page’s contents to
+avoid errored-out data being sent to the server. This process is a significant
+step in developing HTML-based web applications, as it can easily improve the
+quality of the web page or the web application. There are two ways to perform
+the HTML form Validation, and they are by Using HTML5 built-in functionality and
+by Using JavaScript.
 
-For HTML form validation, we used HTML5 built-in functionality by adding validation attributes to form elements to specify various kinds
-of rules and restrictions.
+For HTML form validation, we used HTML5 built-in functionality by adding
+validation attributes to form elements to specify various kinds of rules and
+restrictions.
 
 Examples of input validation:
 
@@ -76,6 +86,7 @@ On the picture above, the input requires a valid email.
 ![Bounty validation](./static/validation_example2.png)
 
 When submitting a question, the bounty is limited by the owner's reputation.
+
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests using the following
@@ -221,7 +232,8 @@ reasons and CSS variables.
 
 ## A10: Presentation
 
-> This artefact corresponds to the presentation of the product.
+This artefact holds the information about and materials used on the final
+presentation of the product.
 
 ### 1. Product presentation
 
