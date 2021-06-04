@@ -140,7 +140,7 @@ were produced:
   for the [register page](http://lbaw2113.lbaw-prod.fe.up.pt/register) - no
   reports.
 - [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_reset_password.pdf)
-  for the register page (only accessible with a token
+  for the reset password page (only accessible with a token
   [here](http://lbaw2113.lbaw-prod.fe.up.pt/reset-password)) - no reports.
 - [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_home.pdf)
   for the [home page](http://lbaw2113.lbaw-prod.fe.up.pt) - no reports.
