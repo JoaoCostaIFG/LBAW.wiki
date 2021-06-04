@@ -107,13 +107,53 @@ and usability tests.
 The HTML was validated [here](https://validator.w3.org). The following reports
 were produced:
 
-- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/search_page_html_report.pdf)
-  for the [search page](http://lbaw2113.lbaw-prod.fe.up.pt/search)
-- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/question_html_report.pdf)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_about.pdf)
+  for the [about page](http://lbaw2113.lbaw-prod.fe.up.pt/about) - no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_ask.pdf)
+  for the [ask question page](http://lbaw2113.lbaw-prod.fe.up.pt/ask) - no
+  reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_admin.pdf)
+  for the [admin page](http://lbaw2113.lbaw-prod.fe.up.pt/administration) - no
+  reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_edit_question.pdf)
   for the
-  [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/Does-Python-have-a-ternary-conditional-operator)
-- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/profile_html_report.pdf)
-  for the [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/profile/tjerrom0)
+  [edit question page](http://lbaw2113.lbaw-prod.fe.up.pt/question/18/edit) - no
+  reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_forgot_password.pdf)
+  for the
+  [forgot password page](http://lbaw2113.lbaw-prod.fe.up.pt/forgot-password) -
+  no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_login.pdf)
+  for the [login page](http://lbaw2113.lbaw-prod.fe.up.pt/login) - no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_propose_edit_answer.pdf)
+  for the
+  [propose answer edit page](http://lbaw2113.lbaw-prod.fe.up.pt/post/1/edit_proposal) -
+  no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_propose_edit_question.pdf)
+  for the
+  [propose question edit page](http://lbaw2113.lbaw-prod.fe.up.pt/post/3/edit_proposal) -
+  no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_question.pdf)
+  for the
+  [question page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/Does-Python-have-a-ternary-conditional-operator)
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_register.pdf)
+  for the [register page](http://lbaw2113.lbaw-prod.fe.up.pt/register) - no
+  reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_reset_password.pdf)
+  for the register page (only accessible with a token
+  [here](http://lbaw2113.lbaw-prod.fe.up.pt/reset-password)) - no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_home.pdf)
+  for the [home page](http://lbaw2113.lbaw-prod.fe.up.pt) - no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_leaderboard.pdf)
+  for the [leaderboard page](http://lbaw2113.lbaw-prod.fe.up.pt/leaderboard) -
+  no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_news.pdf)
+  for the [news page](http://lbaw2113.lbaw-prod.fe.up.pt/news) - no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_profile.pdf)
+  for the [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/profile/glehrian8) -
+  no reports.
+- [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_search.pdf)
+  for the [search page](http://lbaw2113.lbaw-prod.fe.up.pt/search) - 3 reports.
 
 On the search page, there was an error reported. We believe this error is a
 mistake, because we followed the example
