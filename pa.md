@@ -273,6 +273,17 @@ reasons and CSS variables.
 | US41          | Edit answers                   | M04    | **medium** | Ricardo Fontão, **Ana Barros**           | 100%  |
 | US217         | Report user                    | M03    | **medium** | **Ana Barros**                           | 100%  |
 
+### 9. Implementation Problems
+
+- Missing argument in leaderboard user cards leads to missing profile pictures
+  in user leaderboard.
+- When reporting users, the reason is missing in the administration page. This
+  is caused by not passing the reason form input to the report creation, thus
+  setting it as empty (default value).
+- When searching for/clicking a tag, the page shows an exception. This is caused
+  by a missing variable with no importance (the variable needs to be made
+  optional).
+
 ---
 
 ## A10: Presentation
