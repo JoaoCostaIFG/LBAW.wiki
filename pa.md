@@ -302,7 +302,7 @@ URL to the product: [lbaw2113](http://lbaw2113.lbaw-prod.fe.up.pt/)
 
 ### 2. Video presentation
 
-[!video screenshot](./static/lbaw2113_screenshot.jpg)
+![video screenshot](./static/lbaw2113_screenshot.jpg)
 
 [Product presentation video](https://drive.google.com/file/d/1_yqHPNZzwUB0-LXgl_Qdpih-4f66Qx28/view?usp=sharing)
 
