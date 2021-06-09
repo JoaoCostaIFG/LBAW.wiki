@@ -300,18 +300,11 @@ reputations are presented in the leaderboard.
 
 URL to the product: [lbaw2113](http://lbaw2113.lbaw-prod.fe.up.pt/)
 
-> Slides used during the presentation should be added, as a PDF file, to the
-> group's repository and linked to here.
-
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbaw21gg.mp4 file
+[!video screenshot](./static/lbaw2113_screenshot.jpg)
 
-> - Upload the lbaw21gg.mp4 file to the video uploads'
->   [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder").
->   You need to use a Google U.Porto account to upload the video.
-> - The video must not exceed 2 minutes.
-> - Include a link to the video on the Google Drive folder.
+[Product presentation video](https://drive.google.com/file/d/1_yqHPNZzwUB0-LXgl_Qdpih-4f66Qx28/view?usp=sharing)
 
 ---
 
