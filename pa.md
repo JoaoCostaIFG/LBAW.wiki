@@ -10,9 +10,9 @@ This artefact describes the final product implementation of our project.
 Many times, asking a question is the fastest path to get help with a problem,
 and teaching is known to be an outstanding way to learn more about a topic. Our
 product aggregates these qualities into a web service that grows over time and
-promotes sharing knowledge. Users of our web site are able to ask questions from
+promotes sharing knowledge. Users of our website can ask questions from
 a variety of themes and have the rest of the community answer them. This
-knowledge exchange accumulates into a knowledge database available to every one.
+knowledge exchange accumulates into a knowledge database available to everyone.
 
 The site will have a multi-criteria search tool, where users or guests (no
 account needed) can find questions filtered by topics. Users will also be able
@@ -157,7 +157,7 @@ were produced:
 
 On the search page, there was an error reported. We believe this error is a
 mistake, because we followed the example
-[here](https://www.w3.org/TR/xhtml-role/). In this page, there were also two
+[here](https://www.w3.org/TR/xhtml-role/). On this page, there were also two
 warnings. These warnings are part of [Bootstrap's](https://getbootstrap.com/)
 internal code, so we can't do anything about it.
 
@@ -182,7 +182,7 @@ reasons and CSS variables.
 - Added US14-View news;
 - Divided US07-View leaderboard into two user stories: US07-View users
   leaderboard and US09-View questions leaderboard;
-- Divided US03-Search into two three stories: US03-Question search, US010-User
+- Divided US03-Search into two stories: US03-Question search, US010-User
   search and US011-Topic search;
 - Updated US priority from low to medium: US214, US217, US218;
 - Restored 'NOT NULL' constraints to username and email of each user;
@@ -191,10 +191,9 @@ reasons and CSS variables.
 - Fixed bug on reputation based on the user's posts' scores;
 - Achievements are now considered when calculating a user's reputation;
 - Added accepting answer trigger (updates reputation based on bounty);
-- Changed adding answer to subtract bounty from user's reputation;
+- Changed adding an answer to subtract bounty from user's reputation;
 - Changed all dates to timestamps to track time more accurately;
-- Added condition to achievement trigger so that on 100 reputation a user
-  becomes a moderator;
+- Added condition to achievement trigger so that on reaching 100 reputation points a user becomes a moderator;
 - Added on delete cascade to comment table to account for answer deletion;
 - Added trigger to delete the post when a comment, answer or question are
   deleted;
@@ -275,14 +274,9 @@ reasons and CSS variables.
 
 ### 9. Implementation Problems
 
-- Missing argument in leaderboard user cards leads to missing profile pictures
-  in user leaderboard.
-- When reporting users, the reason is missing in the administration page. This
-  is caused by not passing the reason form input to the report creation, thus
-  setting it as empty (default value).
-- When searching for/clicking a tag, the page shows an exception. This is caused
-  by a missing variable with no importance (the variable needs to be made
-  optional).
+- Missing argument in leaderboard user cards leads to missing profile pictures in user leaderboard.
+- When reporting users, the reason is missing on the administration page. This is caused by not passing the reason form input to the report creation, thus setting it as empty (default value).
+- When searching for/clicking a tag, the page shows an exception. This is caused by a missing variable with no importance (the variable needs to be made optional).
 
 ---
 
@@ -296,7 +290,7 @@ and a demonstration video.
 
 Our product is a web app that allows users to ask and answer others' questions
 with support for rich text editing. The app focuses on questions about computer
-science and engineering, and provides its users with the tools needed to share
+science and engineering and provides its users with the tools needed to share
 and acquire new knowledge. It is also important for us that all this information
 is available freely to anyone that needs it, so in order to read the contents of
 our website, an account isn't needed.
@@ -304,10 +298,10 @@ our website, an account isn't needed.
 We strive for an open platform of knowledge and collaboration. Searching for the
 information you need is easy and quick. Our users are incentivized to share what
 they know by an achievement and reputation system. Users can spend their
-acquired reputation to place bounties on the questions that they want answered
+acquired reputation to place bounties on the questions that they want to get answered
 the fastest. The user that has the accepted answer on a bountied question,
-receives the bounty as bonus reputation. The users that have the highest
-reputations are presented in the leaderboard.
+receives the bounty as a bonus reputation. The users that have the highest
+reputations are presented on the leaderboard.
 
 URL to the product: [lbaw2113](http://lbaw2113.lbaw-prod.fe.up.pt/)
 
