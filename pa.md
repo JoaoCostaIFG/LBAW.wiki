@@ -117,7 +117,7 @@ were produced:
   reports.
 - [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_edit_question.pdf)
   for the
-  [edit question page](http://lbaw2113.lbaw-prod.fe.up.pt/question/18/edit) - no
+  [edit question page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/edit) - no
   reports.
 - [report](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/html_report_forgot_password.pdf)
   for the
