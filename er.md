@@ -47,7 +47,7 @@ requirements, and restrictions of the project are also described in this section
 
 ### 1. Actors
 
-![Actors diagram](./static/actors_diagram.png)
+![Actors diagram](./static/actors_diagram.jpg)
 
 | Identifier    | Description                                                                                                                                     | Examples |
 |---------------|-------------------------------------------------------------------------------------------------------------------------------------------------|----------|
@@ -205,7 +205,7 @@ This artefact aims to prototype the user interfaces and show how they interact w
 
 **Segmentation fault** is a web application based on HTML5, JavaScript and CSS. The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
 
-![Interface Guidelines](./static/interface_guidelines.png)
+![Interface Guidelines](./static/interface_guidelines.jpg)
 
 1. Header Area
 2. Main Navigation Area
@@ -229,7 +229,7 @@ In this picture, we highlighted the common characteristics of all pages:
 
 This is a visual representation of the relationship between the different pages of a website.
 
-![Sitemap](./static/sitemap.png)
+![Sitemap](./static/sitemap.jpg)
 
 Figure 2: Sitemap.
 
@@ -237,19 +237,19 @@ Figure 2: Sitemap.
 
 The wireflows were designed in [InVision](https://projects.invisionapp.com/freehand/document/bUAqJAeLm?).
 
-![Admin area Wireflow](./static/wireflows/navigation_options.png)
+![Admin area Wireflow](./static/wireflows/navigation_options.jpg)
 
 Figure 3: Wireflow for navigation within the website.
 
-![Authentication Wireflow](./static/wireflows/authentication_options.png)
+![Authentication Wireflow](./static/wireflows/authentication_options.jpg)
 
 Figure 4: Wireflow for authentication.
 
-![Admin area Wireflow](./static/wireflows/admin_options.png)
+![Admin area Wireflow](./static/wireflows/admin_options.jpg)
 
 Figure 5: Wireflow centered on the admin area.
 
-![User area Wireflow](./static/wireflows/user_options.png)
+![User area Wireflow](./static/wireflows/user_options.jpg)
 
 Figure 6: Wireflow centered on the user area.
 
@@ -272,21 +272,21 @@ Figure 6: Wireflow centered on the user area.
 
 **Guest Vision:**
 
-![Home Page](./static/interfaces/home.png)
+![Home Page](./static/interfaces/home.jpg)
 
 Figure 7: [Home Page - Desktop Guest Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
-![Home Page Mobile](./static/interfaces/home_mobile.png)
+![Home Page Mobile](./static/interfaces/home_mobile.jpg)
 
 Figure 8: [Home Page - Mobile Guest Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 **Administrator Vision:**
 
-![Home Page](./static/interfaces/home_auth.png)
+![Home Page](./static/interfaces/home_auth.jpg)
 
 Figure 9: [Home Page - Desktop Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home_auth.php)
 
-![Home Page Mobile](./static/interfaces/home_auth_mobile.png)
+![Home Page Mobile](./static/interfaces/home_auth_mobile.jpg)
 
 Figure 10: [Home Page - Mobile Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/home_auth.php)
 
@@ -297,11 +297,11 @@ When the user is logged in, the login and sign-up buttons disappear. An authenti
 
 #### UI02: About
 
-![About Page](./static/interfaces/about.png)
+![About Page](./static/interfaces/about.jpg)
 
 Figure 11: [About Page - Desktop](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php)
 
-![About Page Mobile](./static/interfaces/about_mobile.png)
+![About Page Mobile](./static/interfaces/about_mobile.jpg)
 
 Figure 12: [About Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/about.php)
 
@@ -310,11 +310,11 @@ The about page contains more detailed information about the website and its deve
 
 #### UI03: News
 
-![News Page](./static/interfaces/news.png)
+![News Page](./static/interfaces/news.jpg)
 
 Figure 13: [News Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php)
 
-![News Page Mobile](./static/interfaces/news_mobile.png)
+![News Page Mobile](./static/interfaces/news_mobile.jpg)
 
 Figure 14: [News Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/news.php)
 
@@ -325,31 +325,31 @@ The news page is a way for users to keep up with the latest news related to the 
 
 **Profile - About Tab**
 
-![Profile Page - About Tab](./static/interfaces/profile_about.png)
+![Profile Page - About Tab](./static/interfaces/profile_about.jpg)
 
 Figure 15: [Profile Page - Desktop About Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
-![Profile Page - About Tab Mobile](./static/interfaces/profile_about_mobile.png)
+![Profile Page - About Tab Mobile](./static/interfaces/profile_about_mobile.jpg)
 
 Figure 16: [Profile Page - Mobile About Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
 **Profile - Activity Tab**
 
-![Profile Page - Activity Tab](./static/interfaces/profile_activity.png)
+![Profile Page - Activity Tab](./static/interfaces/profile_activity.jpg)
 
 Figure 17: [Profile Page - Desktop Activity Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
-![Profile Page - Activity Tab Mobile](./static/interfaces/profile_activity_mobile.png)
+![Profile Page - Activity Tab Mobile](./static/interfaces/profile_activity_mobile.jpg)
 
 Figure 18: [Profile Page - Mobile Activity Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
 **Profile - Achievements Tab**
 
-![Profile Page - Achievements Tab](./static/interfaces/profile_achievements.png)
+![Profile Page - Achievements Tab](./static/interfaces/profile_achievements.jpg)
 
 Figure 19: [Profile Page - Desktop Achievements Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
-![Profile Page - Achievements Tab Mobile](./static/interfaces/profile_achievements_mobile.png)
+![Profile Page - Achievements Tab Mobile](./static/interfaces/profile_achievements_mobile.jpg)
 
 Figure 20: [Profile Page - Desktop Achievements Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
@@ -358,11 +358,11 @@ The profile page presents the public information (about, activity, achievements)
 
 #### UI05: Leaderboard
 
-![Leaderboard Page](./static/interfaces/leaderboard.png)
+![Leaderboard Page](./static/interfaces/leaderboard.jpg)
 
 Figure 21: [Leaderboard Page](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php)
 
-![Leaderboard Page Mobile](./static/interfaces/leaderboard_mobile.png)
+![Leaderboard Page Mobile](./static/interfaces/leaderboard_mobile.jpg)
 
 Figure 22: [Leaderboard Page Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/leaderboard.php)
 
@@ -373,21 +373,21 @@ The leaderboard shows the current top users and questions on the website.
 
 **Authenticated Vision:**
 
-![Question Page](./static/interfaces/question.png)
+![Question Page](./static/interfaces/question.jpg)
 
 Figure 23: [Question Page - Desktop Authenticated Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)
 
-![Question Page Mobile](./static/interfaces/question_mobile.png)
+![Question Page Mobile](./static/interfaces/question_mobile.jpg)
 
 Figure 24: [Question Page - Mobile Authenticated Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question.php)
 
 **Administrator Vision:**
 
-![Question Page](./static/interfaces/question_admin.png)
+![Question Page](./static/interfaces/question_admin.jpg)
 
 Figure 25: [Question Page - Desktop Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php)
 
-![Question Page Mobile](./static/interfaces/question_admin_mobile.png)
+![Question Page Mobile](./static/interfaces/question_admin_mobile.jpg)
 
 Figure 26: [Question Page - Mobile Administrator Vision](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/question_admin.php)
 
@@ -404,11 +404,11 @@ A question's page shows the information about a question:
 
 #### UI07: Add/Edit Question
 
-![Add/Edit Question Page](./static/interfaces/add_edit_question.png)
+![Add/Edit Question Page](./static/interfaces/add_edit_question.jpg)
 
 Figure 27: [Add/Edit Question Page - Desktop](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php)
 
-![Add/Edit Question Page Mobile](./static/interfaces/add_edit_question_mobile.png)
+![Add/Edit Question Page Mobile](./static/interfaces/add_edit_question_mobile.jpg)
 
 Figure 28: [Add/Edit Question Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/add_question.php)
 
@@ -417,19 +417,19 @@ The add questions page is the page where the user inputs the question informatio
 
 #### UI08: Search Results
 
-![Search Results Page - Questions Tab](./static/interfaces/search_questions.png)
+![Search Results Page - Questions Tab](./static/interfaces/search_questions.jpg)
 
 Figure 29: [Search Results Page - Desktop Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions)
 
-![Search Results Page - Questions Tab Mobile](./static/interfaces/search_questions_mobile.png)
+![Search Results Page - Questions Tab Mobile](./static/interfaces/search_questions_mobile.jpg)
 
 Figure 30: [Search Results Page - Mobile Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#questions)
 
-![Search Results Page - Users Tab](./static/interfaces/search_users.png)
+![Search Results Page - Users Tab](./static/interfaces/search_users.jpg)
 
 Figure 31: [Search Results Page - Desktop Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#users)
 
-![Search Results Page - Users Tab Mobile](./static/interfaces/search_users_mobile.png)
+![Search Results Page - Users Tab Mobile](./static/interfaces/search_users_mobile.jpg)
 
 Figure 32: [Search Results Page - Mobile Questions Tab](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/search_results.php#users)
 
@@ -438,11 +438,11 @@ The search results page presents the users and questions that match a user's inp
 
 #### UI09: Administration
 
-![Administration Page](./static/interfaces/administration.png)
+![Administration Page](./static/interfaces/administration.jpg)
 
 Figure 33: [Administration Page - Desktop](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
-![Administration Page Mobile](./static/interfaces/administration_mobile.png)
+![Administration Page Mobile](./static/interfaces/administration_mobile.jpg)
 
 Figure 34: [Administration Page - Mobile](https://lbaw2113-piu.lbaw-prod.fe.up.pt/pages/administration.php).
 
