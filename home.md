@@ -1,6 +1,7 @@
 # Segmentation Fault
 
-Assembling a community driven database of knowledge by asking and answering questions.
+Assembling a community driven database of knowledge by asking and answering
+questions.
 
 ## Project Components
 
@@ -11,8 +12,7 @@ Assembling a community driven database of knowledge by asking and answering ques
 
 ## Artefacts Checklist
 
-- The artefacts checklist is available
-  [here](https://docs.google.com/spreadsheets/d/1pw_zx0Asqz7oiPMiQiSGcD2cBgPlKklt1C7syBsxltI/edit#gid=1001235933)
+- The artefacts checklist is available [here](static/checklist.xlsx)
 
 ## Team
 
