@@ -41,7 +41,7 @@ features.
 OpenAPI specification in YAML format to describe the web application's web
 resources.
 
-[Link to the OpenAPI `.yaml` file](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113/-/blob/master/doc/a7_openapi.yaml).
+[Link to the OpenAPI `.yaml` file](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/a7_openapi.yaml).
 
 [Swagger generated documentation](https://app.swaggerhub.com/apis-docs/LBAW2113/SegmentationFault/1.0).
 
@@ -989,7 +989,7 @@ Credentials:
 - moderator user: kobruen1/123456
 - regular user: bshakespeare3/123456
 
-The code is available [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2113)
+The code is available [here](https://gitlab.com/JoaoCostaIFG/lbaw)
 
 ---
 
