@@ -108,46 +108,53 @@ and usability tests.
 The HTML was validated [here](https://validator.w3.org). The following reports
 were produced:
 
-- [report](../blob/master/Proj/doc/html_report_about.pdf) for the
-  [about page](http://lbaw2113.lbaw-prod.fe.up.pt/about) - no reports.
-- [report](../blob/master/Proj/doc/html_report_ask.pdf) for the
-  [ask question page](http://lbaw2113.lbaw-prod.fe.up.pt/ask) - no reports.
-- [report](../blob/master/Proj/doc/html_report_admin.pdf) for the
-  [admin page](http://lbaw2113.lbaw-prod.fe.up.pt/administration) - no reports.
-- [report](../blob/master/Proj/doc/html_report_edit_question.pdf) for the
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_about.pdf)
+  for the [about page](http://lbaw2113.lbaw-prod.fe.up.pt/about) - no reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_ask.pdf)
+  for the [ask question page](http://lbaw2113.lbaw-prod.fe.up.pt/ask) - no
+  reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_admin.pdf)
+  for the [admin page](http://lbaw2113.lbaw-prod.fe.up.pt/administration) - no
+  reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_edit_question.pdf)
+  for the
   [edit question page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/edit) - no
   reports.
-- [report](../blob/master/Proj/doc/html_report_forgot_password.pdf) for the
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_forgot_password.pdf)
+  for the
   [forgot password page](http://lbaw2113.lbaw-prod.fe.up.pt/forgot-password) -
   no reports.
-- [report](../blob/master/Proj/doc/html_report_login.pdf) for the
-  [login page](http://lbaw2113.lbaw-prod.fe.up.pt/login) - no reports.
-- [report](../blob/master/Proj/doc/html_report_propose_edit_answer.pdf) for the
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_login.pdf)
+  for the [login page](http://lbaw2113.lbaw-prod.fe.up.pt/login) - no reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_propose_edit_answer.pdf)
+  for the
   [propose answer edit page](http://lbaw2113.lbaw-prod.fe.up.pt/post/1/edit_proposal) -
   no reports.
-- [report](../blob/master/Proj/doc/html_report_propose_edit_question.pdf) for
-  the
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_propose_edit_question.pdf)
+  for the
   [propose question edit page](http://lbaw2113.lbaw-prod.fe.up.pt/post/3/edit_proposal) -
   no reports.
-- [report](../blob/master/Proj/doc/html_report_question.pdf) for the
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_question.pdf)
+  for the
   [question page](http://lbaw2113.lbaw-prod.fe.up.pt/question/1/Does-Python-have-a-ternary-conditional-operator)
-- [report](../blob/master/Proj/doc/html_report_register.pdf) for the
-  [register page](http://lbaw2113.lbaw-prod.fe.up.pt/register) - no reports.
-- [report](../blob/master/Proj/doc/html_report_reset_password.pdf) for the reset
-  password page (only accessible with a token
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_register.pdf)
+  for the [register page](http://lbaw2113.lbaw-prod.fe.up.pt/register) - no
+  reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_reset_password.pdf)
+  for the reset password page (only accessible with a token
   [here](http://lbaw2113.lbaw-prod.fe.up.pt/reset-password)) - no reports.
-- [report](../blob/master/Proj/doc/html_report_home.pdf) for the
-  [home page](http://lbaw2113.lbaw-prod.fe.up.pt) - no reports.
-- [report](../blob/master/Proj/doc/html_report_leaderboard.pdf) for the
-  [leaderboard page](http://lbaw2113.lbaw-prod.fe.up.pt/leaderboard) - no
-  reports.
-- [report](../blob/master/Proj/doc/html_report_news.pdf) for the
-  [news page](http://lbaw2113.lbaw-prod.fe.up.pt/news) - no reports.
-- [report](../blob/master/Proj/doc/html_report_profile.pdf) for the
-  [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/profile/glehrian8) - no
-  reports.
-- [report](../blob/master/Proj/doc/html_report_search.pdf) for the
-  [search page](http://lbaw2113.lbaw-prod.fe.up.pt/search) - 3 reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_home.pdf)
+  for the [home page](http://lbaw2113.lbaw-prod.fe.up.pt) - no reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_leaderboard.pdf)
+  for the [leaderboard page](http://lbaw2113.lbaw-prod.fe.up.pt/leaderboard) -
+  no reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_news.pdf)
+  for the [news page](http://lbaw2113.lbaw-prod.fe.up.pt/news) - no reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_profile.pdf)
+  for the [profile page](http://lbaw2113.lbaw-prod.fe.up.pt/profile/glehrian8) -
+  no reports.
+- [report](https://gitlab.com/JoaoCostaIFG/lbaw/-/blob/master/Proj/doc/html_report_search.pdf)
+  for the [search page](http://lbaw2113.lbaw-prod.fe.up.pt/search) - 3 reports.
 
 On the search page, there was an error reported. We believe this error is a
 mistake, because we followed the example
